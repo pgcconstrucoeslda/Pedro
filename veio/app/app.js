@@ -75,7 +75,7 @@ function vProjetos() {
   <section class="band clara"><div class="pilha"><div class="linha entre"><h2>Escolhe um projeto</h2><div class="linha"><label class="c"><input type="checkbox" id="f-minhas" ${prefs.soMinhas ? 'checked' : ''}>Só com as minhas ferramentas</label><label style="width:190px"><select id="f-cat" aria-label="Tipo de projeto"><option value="">Todos os tipos</option>${Object.entries(Projetos.CAT).map(([i, n]) => `<option value="${i}" ${i === prefs.cat ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label style="width:170px"><select id="f-nivel" aria-label="Nível máximo">${['Todos os níveis', 'Até iniciante', 'Até intermédio', 'Até avançado'].map((x, i) => `<option value="${i}" ${i === prefs.nivel ? 'selected' : ''}>${x}</option>`).join('')}</select></label></div></div>
   <div class="fila" id="fila">${cartoes()}</div><details ${prefs.soMinhas ? 'open' : ''}><summary>As minhas ferramentas</summary><div class="linha" style="gap:0 24px">${Object.entries(Projetos.FERR).map(([i, n]) => `<label class="c"><input type="checkbox" id="fe-${i}" data-ferr="${i}" ${prefs.ferr.includes(i) ? 'checked' : ''}>${n}</label>`).join('')}</div></details></div></section>
   <section class="band"><div class="meia"><div class="pilha"><h2>Peças</h2><div id="pecas"></div><h3>Ferramentas</h3><p>${t.ferr.map(f => Projetos.FERR[f] + (prefs.ferr.includes(f) ? '' : ' (em falta)')).join(', ')}. Óculos, proteção auditiva e máscara de pó em todos os cortes.</p></div>
-  <div class="pilha"><h2>Como fazer</h2>${guardada ? `<p class="sub">Progresso guardado em “${esc(guardada.nome)}”.</p>` : '<p class="sub">Cria a obra para guardar o progresso.</p>'}<ol class="passos">${t.passos.map((p, i) => `<li><label class="c"><input type="checkbox" id="p-${i}" data-passo="${i}" ${guardada?.feitos?.includes(i) ? 'checked' : ''} ${guardada ? '' : 'disabled'}><span>${p}</span></label></li>`).join('')}</ol></div></div></section>
+  <div class="pilha"><h2>Como fazer</h2>${guardada ? `<p class="sub">Progresso guardado em “${esc(guardada.nome)}”.</p>` : '<p class="sub">Cria a obra para guardar o progresso.</p>'}<ol class="passos" id="passos"></ol></div></div></section>
   <section class="band clara" id="zona-ajuda" ${sample ? '' : 'hidden'}><div class="pilha"><h2>Dúvidas sobre este projeto</h2><form id="f-ajuda" class="linha"><label style="flex:1 1 280px"><input id="pergunta" placeholder="Posso usar pinho em vez de contraplacado?" aria-label="Pergunta" maxlength="600"></label><button class="p">Perguntar</button></form><p id="resposta" class="res" aria-live="polite"></p><p class="sub">Resposta gerada por IA. Confirma cargas, segurança e produtos antes de avançar.</p></div></section>`;
   pintaProj();
 }
@@ -83,6 +83,7 @@ function pintaProj() {
   const t = Projetos.de(tpl), g = Projetos.gerar(t, par);
   $('#des').innerHTML = svgDes(g, explode / 100, true, 'des', `${t.nome}, vista explodida com as peças identificadas por letra`);
   $('#pecas').innerHTML = `<table><thead><tr><th>Peça</th><th class="num">Qtd.</th><th class="num">Medidas (${prefs.un})</th></tr></thead><tbody>${g.pecas.map((p, i) => `<tr><td><span class="ref">${Motor.letra(i)}</span> ${p.nome}<br><span class="sub">${Projetos.MAT[p.mat].nome}</span></td><td class="num">${p.q}</td><td class="num">${med(p.L)}\u00a0×\u00a0${med(p.W)} ×\u00a0${med(Projetos.MAT[p.mat].T)}</td></tr>`).join('')}</tbody></table>`;
+  const guardada = obras[ativa]?.tpl === tpl ? obras[ativa] : null; $('#passos').innerHTML = `${Projetos.passos(t, guardada ? Projetos.completo(t, guardada.par) : par).map((p, i) => `<li><label class="c"><input type="checkbox" id="p-${i}" data-passo="${i}" ${guardada?.feitos?.includes(i) ? 'checked' : ''} ${guardada ? '' : 'disabled'}><span>${p}</span></label></li>`).join('')}`;
   const n = t.nota?.(par); $('#nota').innerHTML = n ? `<p class="${n.mau ? 'mal' : ''}">${n.txt}${n.mau ? ' Reduz a largura ou acrescenta um apoio a meio.' : ''}</p>` : '';
 }
 
@@ -170,7 +171,7 @@ async function porFoto(f) {
 }
 async function perguntar(q) {
   const r = $('#resposta'), t = Projetos.de(tpl), g = Projetos.gerar(t, par), b = $('#f-ajuda button'); r.textContent = 'A pensar…'; b.disabled = true;
-  try { await sample(`És um carpinteiro experiente que ajuda um amador em Portugal. Responde em português de Portugal, em texto simples sem Markdown, até 150 palavras. Se a pergunta envolver segurança ou carga, diz o que confirmar. Projeto: ${t.nome}. Peças (mm): ${g.pecas.map(p => `${p.q}× ${p.nome} ${p.L}×${p.W} em ${Projetos.MAT[p.mat].nome}`).join('; ')}. Passos: ${t.passos.join(' ')}\n\nPergunta: ${q}`, { cache: false, onText: ({ text }) => r.textContent = text }); } catch (e) { r.textContent = e?.text || erroIA(e); }
+  try { await sample(`És um carpinteiro experiente que ajuda um amador em Portugal. Responde em português de Portugal, em texto simples sem Markdown, até 150 palavras. Se a pergunta envolver segurança ou carga, diz o que confirmar. Projeto: ${t.nome}. Peças (mm): ${g.pecas.map(p => `${p.q}× ${p.nome} ${p.L}×${p.W} em ${Projetos.MAT[p.mat].nome}`).join('; ')}. Passos: ${Projetos.passos(t, par).join(' ')}\n\nPergunta: ${q}`, { cache: false, onText: ({ text }) => r.textContent = text }); } catch (e) { r.textContent = e?.text || erroIA(e); }
   b.disabled = false;
 }
 
@@ -211,7 +212,7 @@ function pdf(o) {
     p.bins.forEach((b, i) => { const e = Math.min(182 / p.mat.L, 240 / (p.tipo === 'painel' ? p.mat.W : 1)), h = p.tipo === 'painel' ? p.mat.W * e : 10, tr = p.mat.trim || 0; cab(h + 8); tx(`N.º ${i + 1}`, 14, 9); y += 2; d.setFillColor(225, 220, 214); d.rect(14, y, p.mat.L * e, h, 'FD');
       b.itens.forEach(q => { const x = 14 + (q.x + tr) * e, yy = p.tipo === 'painel' ? y + (q.y + tr) * e : y, w = (p.tipo === 'painel' ? q.w : q.L) * e, hh = p.tipo === 'painel' ? q.h * e : 10; d.setFillColor(249, 233, 203); d.rect(x, yy, w, hh, 'FD'); const s = `${q.ref} ${q.L}${p.tipo === 'painel' ? 'x' + q.W : ''}`; d.setFont('helvetica', 'bold'); d.setFontSize(8); const v = hh > w * 1.5, a = v ? hh : w, c = v ? w : hh; if (c > 3 && a > 3) d.text(a > d.getTextWidth(s) + 1 ? s : q.ref, v ? x + w / 2 + 1 : x + 1, v ? yy + hh - 1 : yy + hh / 2 + 1, v ? { angle: 90 } : {}); }); y += h + 5; });
   }
-  if (t) { y += 6; cab(20); tx('Montagem', 14, 14, 1); y += 6; t.passos.forEach((s, i) => { d.setFont('helvetica', 'normal'); d.setFontSize(10); const l = d.splitTextToSize(T(`${i + 1}. ${s}`), 180); cab(l.length * 5); d.text(l, 14, y); y += l.length * 5 + 1; }); }
+  if (t) { y += 6; cab(20); tx('Montagem', 14, 14, 1); y += 6; Projetos.passos(t, Projetos.completo(t, o.par)).forEach((s, i) => { d.setFont('helvetica', 'normal'); d.setFontSize(10); const l = d.splitTextToSize(T(`${i + 1}. ${s}`), 180); cab(l.length * 5); d.text(l, 14, y); y += l.length * 5 + 1; }); }
   return d.output('arraybuffer');
 }
 async function exportar(t) { avisar('A preparar o ficheiro…'); const o = obra(); try { if (t === 'xlsx') { await carregar('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'); await entregar(nomeFich(o, '.xlsx'), livro(o)); } else { await carregar('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'); await entregar(nomeFich(o, '.pdf'), pdf(o)); } } catch (e) { console.warn(e); avisar('Não foi possível criar o ficheiro. Verifica a ligação e tenta de novo.'); } }
@@ -221,7 +222,7 @@ const aba = () => VISTAS.some(v => v[0] === location.hash.slice(1)) ? location.h
 function mostrar() { const a = aba(); $('#nav').innerHTML = VISTAS.map(([i, n]) => `<a href="#${i}" ${i === a ? 'aria-current="page"' : ''}>${n}</a>`).join(''); ({ projetos: vProjetos, corte: vCorte, orcamento: vOrc, identificar: vIdent, madeiras: vMad })[a](); }
 const ir = a => { if (aba() === a) mostrar(); else location.hash = a; };
 addEventListener('hashchange', () => { mostrar(); scrollTo(0, 0); });
-const mudaTpl = id => { tpl = id; par = Projetos.base(Projetos.de(id)); if (obras[ativa]?.tpl === id) par = { ...obras[ativa].par }; };
+const mudaTpl = id => { tpl = id; par = Projetos.base(Projetos.de(id)); if (obras[ativa]?.tpl === id) par = Projetos.completo(Projetos.de(id), obras[ativa].par); };
 const novaObra = o => { obras[o.id] = o; ativa = o.id; guardar(o.id); };
 const semLinha = (l, i) => { const o = mudou(), x = o[l].splice(i, 1)[0]; guardar(o.id); mostrar(); avisar('Linha removida.', 'Anular', () => { if (!obras[o.id]) return; obras[o.id][l].splice(i, 0, x); guardar(o.id); mostrar(); }); };
 const ACOES = {
@@ -299,7 +300,7 @@ async function ligar() {
   }, () => { clearTimeout(lim); if (armaz === 'a ligar') { col = null; semNuvem(); } });
 }
 let pintado = '';
-function arrancar(h) { if (h?.tpl && Projetos.de(h.tpl)) { tpl = h.tpl; par = h.par; explode = h.explode; ativa = h.ativa; if (h.o) { obras[h.o.id] = h.o; } } mostrar(); ligar(); }
+function arrancar(h) { if (h?.tpl && Projetos.de(h.tpl)) { tpl = h.tpl; par = Projetos.completo(Projetos.de(tpl), h.par); explode = h.explode; ativa = h.ativa; if (h.o) { obras[h.o.id] = h.o; } } mostrar(); ligar(); }
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ tpl, par, explode, ativa, o: obras[ativa] || null }));
 if (hot?.ready) hot.ready(arrancar); else arrancar(hot?.data);
 }

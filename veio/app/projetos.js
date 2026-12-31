@@ -102,21 +102,28 @@ const Projetos = (() => {
       build({ L, n }, b) { for (let i = 0; i < n; i++) b('Ripa (em bruto)', 'F40', 0, i * 40, 0, L + 20, 40, 30, 'x'); },
       hw: () => [h('colad4', 1), h('alim', 1), h('borr', 4)],
       passos: ['Corta as ripas e dispõe-nas com os anéis alternados, para reduzir o empeno.', 'Passa a plaina nas faces de colagem até não se ver luz entre elas.', 'Confirma no rótulo que a cola serve para contacto alimentar. Aplica em todas as juntas e aperta com grampos por cima e por baixo.', 'Raspa o excesso ao fim de 30 minutos e respeita o tempo de cura indicado na cola.', 'Aplaina as faces, corta as pontas à medida final e boleia as arestas.', 'Lixa até grão 220, humedece, deixa secar e volta a lixar.', 'Aplica o óleo até a madeira deixar de absorver.'] },
-    { id: 'engraxar', cat: 'interior', nome: 'Caixa de engraxar', nivel: 2, horas: 4, ferr: ['esquadria', 'berbequim', 'lixadora', 'grampos'],
-      desc: 'Um lado para escovas e outro para latas e frascos, com tampa encaixada e apoio para o pé.',
-      par: [['L', 'Comprimento', 350, 320, 420]],
-      build({ L }, b) {
+    { id: 'engraxar', cat: 'interior', nome: 'Caixa de engraxar', nivel: 1, horas: 3, ferr: ['esquadria', 'berbequim', 'lixadora', 'grampos'],
+      desc: 'Um lado para escovas e outro para latas de pomada, com tampa encaixada. Podes fazê-la mais alta e juntar um apoio para o pé.',
+      par: [['L', 'Comprimento', 360, 320, 420], ['n', 'Tábuas em altura', 1, 1, 2, 1], ['a', 'Apoio do pé (0 não, 1 sim)', 0, 0, 1, 1]],
+      antes: { n: 2, a: 1 },
+      build({ L, n, a }, b) {
+        const t = 12 + n * 92, baixa = n === 1 && !a;
         for (const y of [0, 92]) b('Tábua do fundo', 'R12', 0, y, 0, L, 92, 12, 'x');
-        for (const z of [12, 104]) { for (const y of [0, 172]) b('Tábua do lado', 'R12', 0, y, z, L, 12, 92, 'x'); for (const x of [0, L - 12]) b('Tábua do topo', 'R12', x, 12, z, 12, 160, 92, 'y'); }
-        for (const x of [12, L - 52]) for (const y of [12, 150]) b('Reforço de canto', 'R22', x, y, 12, 40, 22, 160, 'z');
+        for (let i = 0; i < n; i++) { const z = 12 + i * 92; for (const y of [0, 172]) b('Tábua do lado', 'R12', 0, y, z, L, 12, 92, 'x'); for (const x of [0, L - 12]) b('Tábua do topo', 'R12', x, 12, z, 12, 160, 92, 'y'); }
+        if (n > 1) for (const x of [12, L - 52]) for (const y of [12, 150]) b('Reforço de canto', 'R22', x, y, 12, 40, 22, 160, 'z');
         b('Divisória', 'R12', L - 134, 12, 12, 12, 160, 92, 'y');
-        for (const y of [0, 92]) b('Tábua da tampa', 'R12', 0, y, 196, L, 92, 12, 'x');
-        for (const x of [14, L - 54]) b('Travessa da tampa', 'R22', x, 14, 174, 40, 156, 22, 'y');
-        for (const x of [60, L - 82]) b('Calço do apoio', 'R22', x, 46, 208, 22, 92, 40, 'y'); b('Apoio do pé', 'R12', 50, 46, 248, L - 100, 92, 12, 'x');
+        for (const y of [0, 92]) b('Tábua da tampa', 'R12', 0, y, t, L, 92, 12, 'x');
+        if (baixa) for (const x of [14, L - 106]) b('Travessa da tampa', 'R12', x, 14, t - 12, 92, 156, 12, 'y'); else for (const x of [14, L - 54]) b('Travessa da tampa', 'R22', x, 14, t - 22, 40, 156, 22, 'y');
+        if (a) { for (const x of [60, L - 82]) b('Calço do apoio', 'R22', x, 46, t + 12, 22, 92, 40, 'y'); b('Apoio do pé', 'R12', 50, 46, t + 52, L - 100, 92, 12, 'x'); }
       },
-      hw: () => [h('p330', 60), h('cola', 1), h('verniz', 1)],
-      nota: ({ L }) => ({ txt: `Espaço para escovas: ${L - 146} × 160 mm. Espaço para latas e frascos: 110 × 160 mm. Altura livre de 184 mm, ou 162 mm debaixo das travessas da tampa. Os reforços ocupam 40 × 22 mm em cada canto. Mede a escova mais comprida e o frasco mais alto. O apoio serve para pousar o pé estando sentado, não para subir.`, mau: false }),
-      passos: ['Corta tudo menos as travessas da tampa. Separa os pares e confirma que têm o mesmo comprimento.', 'Monta os dois lados: duas tábuas encostadas, coladas na junta e aparafusadas a um reforço em cada ponta, recuado 12 mm da ponta e faceado por baixo. Dois parafusos por tábua em cada ponta.', 'Junta as tábuas dos topos entre os dois lados, com cola e dois parafusos por ponta. Desencontra-os em altura dos parafusos dos lados, para não baterem dentro do reforço.', 'Quando as diagonais forem iguais, cola o fundo e fixa cada tábua com quatro parafusos, com furo prévio de 2 mm.', 'Coloca a divisória e prende-a com dois parafusos por lado. Antes, experimenta as tuas escovas e latas: podes chegá-la para um lado ou outro.', 'Mede a largura interior, desconta 4 mm e corta as travessas. Cola-as e aparafusa-as às tábuas da tampa, duas fixações por tábua.', 'Aparafusa os calços por baixo da tampa e depois o apoio por cima, com as cabeças bem escareadas para não riscarem o sapato.', 'Boleia as arestas, lixa e enverniza por dentro e por fora. A graxa mancha a madeira em bruto.', 'Levanta a caixa sempre por baixo: a tampa é só encaixada e sai se pegares pelo apoio.'] },
+      hw: ({ n, a }) => [h('p330', n > 1 ? 52 + a * 8 : 20 + a * 16), ...(n === 1 && !a ? [h('p320', 8)] : []), h('cola', 1), h('verniz', 1)],
+      nota: ({ L, n, a }) => ({ txt: `Espaço para escovas: ${L - 146} × 160 mm. Espaço para latas: 110 × 160 mm. Altura livre de ${n * 92} mm, ou ${n * 92 - (n === 1 && !a ? 12 : 22)} mm debaixo das travessas da tampa.${n > 1 ? ' Os reforços ocupam 40 × 22 mm em cada canto.' : ''}${a ? ' O apoio serve para pousar o pé estando sentado, não para subir.' : ''}`, mau: false }),
+      passos: ({ n, a }) => [n > 1 ? 'Corta tudo menos as travessas da tampa. Separa os pares e confirma que têm o mesmo comprimento.' : 'Corta tudo menos as travessas da tampa. Separa os pares, confirma que têm o mesmo comprimento e lixa já as faces de dentro.',
+        ...(n > 1 ? ['Monta os dois lados: duas tábuas encostadas, coladas na junta e aparafusadas a um reforço em cada ponta, recuado 12 mm da ponta e faceado por baixo. Dois parafusos por tábua em cada ponta.', 'Junta as tábuas dos topos entre os dois lados, com cola e dois parafusos por ponta. Desencontra-os em altura dos parafusos dos lados, para não baterem dentro do reforço.']
+          : ['Cola os topos entre os lados e aperta com grampos. Quando as diagonais forem iguais, põe dois parafusos de 30 mm em cada canto, com furo prévio de 2 mm e escareado.']),
+        'Confere outra vez as diagonais, cola o fundo e fixa cada tábua com quatro parafusos de 30 mm, com furo prévio de 2 mm, ao centro da espessura dos lados.', 'Experimenta as escovas e as latas e acerta a posição da divisória, sem a pôr debaixo das travessas da tampa. Prende-a com dois parafusos de 30 mm por lado.',
+        `Mede a largura interior, desconta 4 mm e corta as travessas. Cola-as e aparafusa-as às tábuas da tampa, duas fixações por tábua${n === 1 && !a ? ', com os parafusos de 20 mm. Os de 30 mm furam a tampa' : ''}.`,
+        ...(a ? ['Aparafusa os calços por baixo da tampa e depois o apoio por cima, com as cabeças bem escareadas para não riscarem o sapato.'] : []), 'Boleia as arestas, lixa e enverniza por dentro e por fora. A graxa mancha a madeira em bruto.', 'Levanta a caixa sempre por baixo: a tampa é só encaixada.'] },
     { id: 'banco', cat: 'jardim', nome: 'Banco de jardim', nivel: 2, horas: 5, ferr: ['esquadria', 'berbequim', 'lixadora', 'grampos'],
       desc: 'Assento de réguas de deck com folga para a água escorrer.',
       par: [['W', 'Largura', 1200, 700, 1800], ['H', 'Altura', 450, 400, 500], ['n', 'Réguas do assento', 3, 3, 4, 1]],
@@ -254,6 +261,9 @@ const Projetos = (() => {
   const material = id => { const { cor, est, ...m } = MAT[id]; return { id, ...m, conf: false }; };
   const artigo = (id, q) => ({ ...h(id, q), conf: false });
   const base = t => Object.fromEntries(t.par.map(p => [p[0], p[2]]));
-  return { MAT, FERR, CAT, lista, gerar, base, material, artigo, de: id => lista.find(t => t.id === id) };
+  /* Obras guardadas antes de um projeto ganhar parâmetros mantêm o desenho com que foram criadas */
+  const completo = (t, par) => ({ ...base(t), ...t.antes, ...par });
+  const passos = (t, par) => typeof t.passos === 'function' ? t.passos(par) : t.passos;
+  return { MAT, FERR, CAT, completo, passos, lista, gerar, base, material, artigo, de: id => lista.find(t => t.id === id) };
 })();
 if (typeof module !== 'undefined') module.exports = Projetos;

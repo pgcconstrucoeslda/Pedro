@@ -52,7 +52,7 @@ A lista de projetos da WoodSense não é pública. Os tipos vêm da App Store, d
 | Abrigo de alpendre | Arrumo de alpendre (zona coberta) |
 | Épocas festivas e presentes | Árvore de ripas, Lanterna, Caixa para oferecer |
 | Tábuas de cozinha (referidas numa avaliação) | Tábua de cozinha |
-| Acrescentado por nós | Secretária de painel |
+| Acrescentado por nós | Secretária de painel, Caixa de engraxar |
 
 ## Preços Leroy Merlin
 Recolhidos em 2026-12-31 nos resultados de pesquisa do site leroymerlin.pt; o site recusa leitura automática das páginas e isso foi respeitado.

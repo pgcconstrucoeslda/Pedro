@@ -1,0 +1,22 @@
+feature,area,priority,original,clone,notes
+Biblioteca de projetos passo a passo,projetos,must,yes,yes,8 projetos originais; a app de referência anuncia centenas
+Lista de peças e ferramentas por projeto,projetos,must,yes,yes,
+Medidas ajustáveis com desenho 3D explodido,projetos,must,não confirmado,yes,melhoria
+Filtro por nível e ferramentas disponíveis,projetos,should,parcial,yes,utilizador queixa-se de o filtro de ferramentas não funcionar
+Preferências editáveis a qualquer momento,projetos,should,no,yes,queixa em avaliação da App Store
+Progresso por passos,projetos,should,não confirmado,yes,
+Assistente IA por projeto,projetos,should,yes,yes,
+Lista de corte com exportação,corte,must,yes,yes,PDF e Excel; pago no original
+Otimização de corte de painéis e barras,corte,must,não confirmado,yes,verificação automática de sobreposições
+Unidades mm e cm,corte,should,parcial,yes,polegadas não incluídas
+Lista de compras,orçamento,must,yes,yes,copiar ou Excel
+Orçamento em euros com IVA e estado do preço,orçamento,must,não confirmado,yes,preços iniciais são exemplos
+Identificação de madeira por foto,identificar,must,yes,yes,indicativa; usa a conta Claude do utilizador
+Estilo e época de móveis por foto,identificar,should,yes,yes,indicativa
+Fichas de espécies,madeiras,must,yes,yes,17 espécies
+Guias de restauro,projetos,could,yes,no,
+Coleções sazonais,projetos,could,yes,no,
+Planos em vídeo ou fotografia,projetos,could,yes,no,exige produzir conteúdo próprio
+Várias línguas,geral,could,yes,no,só português
+Marca textos imagens e planos do original,geral,could,yes,skip,pertencem ao autor; a Veio usa conteúdo próprio
+Subscrição e pagamentos,geral,could,yes,skip,desnecessário em uso pessoal

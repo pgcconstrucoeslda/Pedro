@@ -1,0 +1,11 @@
+# Veio: projetos, corte e orçamento em madeira
+Aplicação web original, com funções equivalentes às da WoodSense (ver `replica/`), sem reutilizar marca, textos ou planos.
+
+- `app/motor.js`: otimização de corte, verificação e orçamento
+- `app/projetos.js`: projetos paramétricos (a lista de peças sai da geometria 3D)
+- `app/madeiras.js`: fichas de espécies
+- `app/app.js`, `estilo.css`, `index.html`: interface
+
+Testes: `node testes/testar.js`, `node testes/ecra.js <saída>`, `node testes/plataforma.js <saída> <pasta com xlsx.js e pdf.js>`.
+
+Abrir `app/index.html` diretamente funciona, mas a identificação por foto, a exportação e a sincronização só existem na página do claude.ai.

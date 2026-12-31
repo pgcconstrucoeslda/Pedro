@@ -58,4 +58,5 @@ A lista de projetos da WoodSense não é pública. Os tipos vêm da App Store, d
 Recolhidos em 2026-12-31 nos resultados de pesquisa do site leroymerlin.pt; o site recusa leitura automática das páginas e isso foi respeitado.
 - Contraplacado 18 mm: apareceram 86,99 e 59,99 euros para a mesma referência; usado o mais alto.
 - Painéis: o título diz 2500 × 1220, mas a ficha do de 5 mm indica 2440; usado 2440 em todos.
+- Ripa 92 × 12: 6,79 e 6,59 euros; parafusos 3,5 × 30: 6,29 e 5,59 euros. Usado o mais alto.
 - Sem preço encontrado: ripa de faia, cola D4, corrediças de outras medidas, pés de borracha, agrafos, buchas e luz LED. São estimativas, assinaladas na aplicação.

@@ -214,14 +214,16 @@ const Projetos = (() => {
       hw: () => [h('p440', 8), h('cola', 1), h('pano', 1)],
       passos: ['Corta as quatro colunas com o mesmo batente, para a tampa ficar nivelada.', 'Marca a posição das colunas na base e copia-a para a tampa.', 'Fura e escareia por fora, cola e aparafusa.', 'Lixa e aplica velatura ou tinta.', 'Coloca a luz LED. O contraplacado não resiste a uma chama.'] },
     { id: 'prenda', cat: 'festas', nome: 'Caixa para oferecer', nivel: 1, horas: 2, ferr: ['esquadria', 'berbequim', 'lixadora', 'grampos'],
-      desc: 'Caixa com tampa encaixada, para vinho, chá ou lembranças.',
-      par: [['L', 'Comprimento', 300, 200, 420]],
+      desc: 'Caixa com tampa encaixada, toda na mesma régua. Com 350 mm leva duas garrafas de vinho deitadas.',
+      par: [['L', 'Comprimento', 350, 200, 420]],
       build({ L }, b) {
-        b('Fundo', 'CP5', 0, 0, 0, L, 184, 5, 'x'); for (const y of [0, 172]) b('Lado', 'R12', 0, y, 5, L, 12, 92, 'x'); for (const x of [0, L - 12]) b('Topo', 'R12', x, 12, 5, 12, 160, 92, 'y');
-        for (const y of [0, 92]) b('Tábua da tampa', 'R12', 0, y, 97, L, 92, 12, 'x'); for (const x of [40, L - 80]) b('Travessa da tampa', 'R22', x, 14, 75, 40, 156, 22, 'y');
+        for (const y of [0, 92]) b('Tábua do fundo', 'R12', 0, y, 0, L, 92, 12, 'x');
+        for (const y of [0, 172]) b('Lado', 'R12', 0, y, 12, L, 12, 92, 'x'); for (const x of [0, L - 12]) b('Topo', 'R12', x, 12, 12, 12, 160, 92, 'y');
+        for (const y of [0, 92]) b('Tábua da tampa', 'R12', 0, y, 104, L, 92, 12, 'x'); for (const x of L < 240 ? [L / 2 - 46] : [14, L - 106]) b('Travessa da tampa', 'R12', x, 14, 92, 92, 156, 12, 'y');
       },
-      hw: () => [h('p316', 24), h('cola', 1), h('verniz', 1)],
-      passos: ['Corta lados e topos e confirma os pares.', 'Cola lados e topos e mantém a esquadria com grampos.', 'Cola e aparafusa o fundo.', 'Une as duas tábuas da tampa com as travessas, recuadas 2 mm de cada lado para entrarem na caixa.', 'Lixa as arestas, aplica o acabamento por fora e deixa arejar antes de oferecer.'] },
+      hw: ({ L }) => [h('p330', 16), h('p320', L < 240 ? 4 : 8), h('cola', 1), h('verniz', 1)],
+      nota: ({ L }) => ({ txt: `Por dentro ficam ${L - 24} × 160 mm, com 80 mm de altura livre debaixo das travessas da tampa. ${L >= 330 ? 'Cabem duas garrafas com até 80 mm de diâmetro e ' + (L - 24) + ' mm de altura: mede as tuas. As de espumante são mais largas e não cabem.' : 'É curta para uma garrafa de vinho de 300 mm: para isso usa pelo menos 330 mm.'}`, mau: false }),
+      passos: ['Corta as peças pelo plano de corte e confirma os pares: dois lados, dois topos, duas tábuas de fundo e duas de tampa com o mesmo comprimento.', 'Lixa já as faces que ficam por dentro, a grão 120 e depois 180.', 'Cola os topos entre os lados e aperta com grampos. Quando as diagonais forem iguais, põe dois parafusos de 30 mm em cada canto, com furo prévio de 2 mm e escareado.', 'Cola as duas tábuas do fundo à moldura e fixa cada uma com quatro parafusos de 30 mm, ao centro da espessura dos lados.', 'Mede o interior real. Junta as tábuas da tampa viradas para baixo e centra as travessas: devem ficar 2 mm recuadas de cada lado para entrarem na caixa.', 'Cola e fixa as travessas com parafusos de 20 mm, dois por tábua. Não uses os de 30 mm aqui, porque furam a tampa.', 'Experimenta a tampa, boleia as arestas e aplica o acabamento por fora. Deixa arejar antes de oferecer.'] },
   ];
   function gerar(t, par) {
     const caixas = [], pecas = [];

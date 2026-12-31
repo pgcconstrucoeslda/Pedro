@@ -13,13 +13,15 @@ const Precos = (() => {
     P44: { nome: 'Casquinha aplainada 44 × 44', tipo: 'barra', L: 2400, W: 44, T: 44, trim: 0, preco: 9.49, url: R, cor: '#e6b878' },
     R27: { nome: 'Casquinha aplainada 44 × 27', tipo: 'barra', L: 2400, W: 44, T: 27, trim: 0, preco: 6.45, url: R, cor: '#d9a562' },
     R22: { nome: 'Pinho aplainado 40 × 22', tipo: 'barra', L: 2600, W: 40, T: 22, trim: 0, preco: 3.99, url: R + 'ripas-de-pinho-aplainadas-p.html', cor: '#e2b36f' },
-    R12: { nome: 'Casquinha aplainada 92 × 12', tipo: 'barra', L: 2400, W: 92, T: 12, trim: 0, preco: 6.79, url: R, cor: '#ecc88d' },
+    R12: { nome: 'Casquinha aplainada 92 × 12', tipo: 'barra', L: 2400, W: 92, T: 12, trim: 0, preco: 6.79, ref: '17579814', url: S + 'ripa-de-madeira-aplainada-casquinha-branca-12x92x2400mm-17579814.html', cor: '#ecc88d' },
     D120: { nome: 'Régua de deck pinho classe 4, 120 × 21', tipo: 'barra', L: 2400, W: 120, T: 21, trim: 0, preco: 9.89, url: S + 'pavimentos-e-revestimentos/pavimentos-e-revestimentos-exteriores/decks-para-exterior/deck-de-madeira-pinho-p.html', cor: '#d8a765' },
     V28: { nome: 'Varão faia envernizado Ø28', tipo: 'barra', L: 2000, W: 28, T: 28, trim: 0, preco: 4.79, ref: '17900715', url: S + 'varao-para-cortinado-inspire-madeira-envernizada-d28mm-2m-faia-17900715.html', cor: '#c98d5a' },
     F40: { nome: 'Ripa faia aplainada 40 × 30', tipo: 'barra', L: 2000, W: 40, T: 30, trim: 0, preco: 12, est: true, cor: '#e0ab7c' },
   };
   const ART = {
     p316: { nome: 'Parafusos 3 × 16 mm', un: 'un', emb: 50, preco: 1.59, url: F + 'parafusos-para-madeira/parafusos-para-madeira-standers-p.html' },
+    p330: { nome: 'Parafusos 3,5 × 30 mm', un: 'un', emb: 250, preco: 6.29, ref: '82231846', url: S + '250-parafusos-standers-plano-oval-pz-cromado-3-5x30-82231846.html' },
+    p320: { nome: 'Parafusos inox A2 3 × 20 mm', un: 'un', emb: 35, preco: 2.79, url: F + 'parafusos-inox/' },
     p430: { nome: 'Parafusos 4 × 30 mm', un: 'un', emb: 250, preco: 6.69, url: F + 'parafusos-para-madeira/parafusos-para-madeira-standers-p.html' },
     p440: { nome: 'Parafusos 4 × 40 mm', un: 'un', emb: 150, preco: 6.09, url: F + 'parafusos-para-madeira/parafusos-para-madeira-standers-p.html' },
     p450: { nome: 'Parafusos 4 × 50 mm', un: 'un', emb: 200, preco: 11.89, url: F + 'parafusos-pretos-para-madeira-p.html' },

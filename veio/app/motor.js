@@ -116,14 +116,16 @@ const Motor = (() => {
   }
 
   const r2 = v => Math.round((v + Number.EPSILON) * 100) / 100;
+  /* As ferragens compram-se em embalagens inteiras. Com ivaInc, os preços de loja já têm IVA e só a mão de obra o acrescenta. */
   function orcamento(obra, plano) {
+    const tx = (+obra.iva || 0) / 100;
     const mats = plano.planos.map(p => ({ id: p.mat.id, nome: p.mat.nome, q: p.compra, un: p.mat.tipo === 'painel' ? 'painel' : 'barra', preco: +p.mat.preco || 0, conf: !!p.mat.conf, total: r2(p.compra * (+p.mat.preco || 0)) }));
-    const ferr = obra.ferr.map(f => ({ ...f, total: r2((+f.q || 0) * (+f.preco || 0)) }));
+    const ferr = obra.ferr.map(f => { const compra = Math.ceil((+f.q || 0) / (+f.emb || 1) - 1e-9); return { ...f, compra, total: r2(compra * (+f.preco || 0)) }; });
     const sMat = r2(mats.reduce((s, x) => s + x.total, 0)), sFerr = r2(ferr.reduce((s, x) => s + x.total, 0));
-    const sMao = r2((+obra.horas || 0) * (+obra.taxa || 0)), sub = r2(sMat + sFerr + sMao);
-    const imp = r2(sub * (+obra.imprev || 0) / 100), base = r2(sub + imp), iva = r2(base * (+obra.iva || 0) / 100);
+    const mao = r2((+obra.horas || 0) * (+obra.taxa || 0)), ivaMao = obra.ivaInc ? r2(mao * tx) : 0, sMao = r2(mao + ivaMao), sub = r2(sMat + sFerr + sMao);
+    const imp = r2(sub * (+obra.imprev || 0) / 100), base = r2(sub + imp), iva = obra.ivaInc ? r2(base - base / (1 + tx)) : r2(base * tx);
     const porConf = mats.filter(x => x.q && !x.conf).length + ferr.filter(x => +x.q && !x.conf).length;
-    return { mats, ferr, sMat, sFerr, sMao, sub, imp, base, iva, total: r2(base + iva), porConf };
+    return { mats, ferr, sMat, sFerr, mao, ivaMao, sMao, sub, imp, base, iva, total: obra.ivaInc ? base : r2(base + iva), porConf };
   }
 
   /* Flecha a meio vão de prateleira simplesmente apoiada, carga uniforme q em kg/m. */

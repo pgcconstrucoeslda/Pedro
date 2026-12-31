@@ -5,6 +5,7 @@ html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,5vw,48px)}h2{font-size:28px}h3{font-size:20px}p{margin:0;max-width:68ch}
+a{color:var(--azul)}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--linha);display:flex;align-items:center;gap:24px;padding:8px max(4vw,16px)}
 .marca{display:flex;align-items:center;gap:10px;font:700 24px "Barlow Semi Condensed",sans-serif;color:var(--ink);text-decoration:none}.marca svg{width:36px}
 nav{display:flex;gap:4px;margin-left:auto}nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600}nav a[aria-current]{background:var(--azul);color:var(--sobre)}

@@ -1,7 +1,7 @@
 /* node testes/testar.js */
-global.Motor = require('../app/motor.js'); const M = global.Motor, P = require('../app/projetos.js'), assert = require('assert');
+global.Motor = require('../app/motor.js'); global.Precos = require('../app/precos.js'); const M = global.Motor, P = require('../app/projetos.js'), assert = require('assert');
 let n = 0; const t = (nome, f) => { f(); n++; console.log('ok', nome); };
-const obra = g => ({ kerf: 3.2, pecas: g.pecas, mats: g.mats, ferr: g.ferr, horas: 0, taxa: 0, imprev: 10, iva: 23 });
+const obra = g => ({ kerf: 3.2, pecas: g.pecas, mats: g.mats, ferr: g.ferr, horas: 0, taxa: 0, ivaInc: true, imprev: 10, iva: 23 });
 const cruza = (a, b) => ['x', 'y', 'z'].every(k => a[k] + a['d' + k] > b[k] + .01 && b[k] + b['d' + k] > a[k] + .01);
 for (const p of P.lista) t('projeto ' + p.id + ': mínimos, padrão, máximos e aleatórios', () => {
   const casos = [2, 3, 4].map(i => Object.fromEntries(p.par.map(q => [q[0], q[i]])));
@@ -21,6 +21,8 @@ t('painel: 4 peças exatas num painel sem fio de serra', () => { const q = [{ no
 t('painel: só roda quando permitido', () => { const m = { id: 'p', tipo: 'painel', L: 1000, W: 500, T: 18 }; assert.equal(pl([{ nome: 'x', mat: 'p', L: 400, W: 900, q: 1 }], [m], 3).fora.length, 1); assert.equal(pl([{ nome: 'x', mat: 'p', L: 400, W: 900, q: 1, roda: true }], [m], 3).fora.length, 0); });
 t('peça grande demais é assinalada, não omitida', () => { const r = pl([{ nome: 'x', mat: 'b', L: 1200, W: 50, q: 2 }], [barra], 3); assert.equal(r.fora.length, 2); assert(!r.conf.ok); });
 t('orçamento conferido à mão', () => { const o = { kerf: 0, pecas: [{ nome: 'x', mat: 'b', L: 600, W: 50, q: 2 }], mats: [{ ...barra, preco: 10 }], ferr: [{ q: 5, preco: 2 }], horas: 2, taxa: 15, imprev: 10, iva: 23 }; const r = M.orcamento(o, M.planear(o)); assert.deepEqual([r.sMat, r.sFerr, r.sMao, r.sub, r.imp, r.base, r.iva, r.total], [20, 10, 30, 60, 6, 66, 15.18, 81.18]); assert.equal(r.porConf, 2); });
+t('orçamento com IVA incluído e embalagens', () => { const o = { ivaInc: true, kerf: 0, pecas: [{ nome: 'x', mat: 'b', L: 600, W: 50, q: 2 }], mats: [{ ...barra, preco: 10 }], ferr: [{ q: 51, emb: 50, preco: 2 }, { q: 50, emb: 50, preco: 1 }], horas: 2, taxa: 50, imprev: 10, iva: 23 }; const r = M.orcamento(o, M.planear(o)); assert.deepEqual([r.sMat, r.sFerr, r.sMao, r.sub, r.imp, r.total, r.iva], [20, 5, 123, 148, 14.8, 162.8, 30.44]); });
+t('dados dos projetos e da base completos', () => { assert.equal(new Set(P.lista.map(p => p.id)).size, 20); for (const p of P.lista) { assert(P.CAT[p.cat] && p.passos.length >= 5 && p.ferr.every(f => P.FERR[f]), p.id); } for (const b of [...Object.values(Precos.MAT), ...Object.values(Precos.ART)]) assert(b.preco > 0 && (b.est ? !b.url : /^https:\/\/www\.leroymerlin\.pt\//.test(b.url)), b.nome); });
 t('flecha: 764 mm, 280 × 18, 30 kg/m', () => assert(Math.abs(M.flecha(764, 280, 18, 30) - 1.6) < .1));
 console.log(n + ' testes passaram');
 for (const p of P.lista) { const g = P.gerar(p, P.base(p)), o = obra(g), x = M.planear(o), r = M.orcamento(o, x); console.log(p.id.padEnd(11), x.planos.map(q => `${q.mat.id}:${q.compra}(mín ${q.min}, ${(q.desperdicio * 100).toFixed(0)}%)`).join(' '), r.total); }

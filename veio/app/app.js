@@ -251,6 +251,12 @@ document.addEventListener('input', e => {
   else if (t.id === 'explode') { explode = +t.value; pintaProj(); }
   else if (t.id === 'mq' || t.id === 'mu') { filtro = { q: $('#mq').value, uso: $('#mu').value }; $('#esp').innerHTML = listaMad(); }
 });
+/* Redesenhar só depois de largar o ponteiro: senão o botão clicado foge debaixo do dedo e o clique perde-se */
+let premido = false, espera = null;
+const correr = () => { const f = espera; espera = null; if (f && aba() === f.a) f.f(); };
+const repintar = f => { espera = { f, a: aba() }; if (!premido) correr(); };
+addEventListener('pointerdown', () => { premido = true; }, true);
+for (const x of ['pointerup', 'pointercancel']) addEventListener(x, () => { premido = false; setTimeout(correr, 30); }, true);
 document.addEventListener('change', e => {
   const t = e.target, d = t.dataset, liga = t.checked;
   if (d.par) { t.value = par[d.par] / d.f; return; }
@@ -267,9 +273,9 @@ document.addEventListener('change', e => {
     const o = mudou(), x = d.p ? o.pecas[+d.p] : d.m ? o.mats[+d.m] : o.ferr[+d.h], c = d.c;
     x[c] = c === 'roda' ? liga : dim.includes(c) ? ler(t.value) : c === 'q' && d.p ? Math.min(500, Math.max(0, parseInt(t.value) || 0)) : c === 'emb' ? Math.max(1, parseFloat(t.value) || 1) : c === 'q' || c === 'preco' ? Math.max(0, parseFloat(t.value) || 0) : t.value;
     if (c === 'preco') x.conf = true;
-    if (aba() === 'orcamento') pintaOrc(); else { if (d.m && c === 'nome') o.pecas.forEach((_, i) => { $(`#pm-${i}`).options[+d.m].text = x.nome; }); pintaCorte(); }
-  } else if (d.o) { mudou()[d.o] = Math.max(0, parseFloat(t.value) || 0); pintaOrc(); }
-  else if (t.id === 'kerf') { mudou().kerf = ler(t.value); pintaCorte(); }
+    if (aba() === 'orcamento') repintar(pintaOrc); else { if (d.m && c === 'nome') o.pecas.forEach((_, i) => { $(`#pm-${i}`).options[+d.m].text = x.nome; }); repintar(pintaCorte); }
+  } else if (d.o) { mudou()[d.o] = Math.max(0, parseFloat(t.value) || 0); repintar(pintaOrc); }
+  else if (t.id === 'kerf') { mudou().kerf = ler(t.value); repintar(pintaCorte); }
   else if (t.id === 'o-nome') { const o = mudou(); o.nome = t.value.trim() || 'Sem nome'; $('#sel-obra').innerHTML = opObras(); }
 });
 

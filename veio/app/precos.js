@@ -37,12 +37,18 @@ const Precos = (() => {
     esq: { nome: 'Esquadros zincados 40 × 40 mm', un: 'un', emb: 12, preco: 5.99, ref: '94885826', url: S + '12-esquadros-reforcados-40x40x15x2mm-zincado-94885826.html' },
     niv: { nome: 'Pés niveladores M8', un: 'un', emb: 4, preco: 2.85, ref: '14892402', url: S + 'ferragens/ferragens-para-moveis/pes-para-moveis/4-niveladores-para-pes-m8-4-unidades-14892402.html' },
     corr: { nome: 'Corrediças de esferas 350 mm', un: 'par', emb: 1, preco: 7.49, ref: '88794743', url: S + 'conjunto-de-corredicas-de-rolamentos-de-esferas-pk44-gamet-para-uma-gaveta-extensao-total-carga-maxima-30-kg-l-350-mm-88794743.html' },
+    roda: { nome: 'Rodízio giratório com travão, 75 mm, 50 kg', un: 'un', emb: 1, preco: 5.09, ref: '82629515', url: S + 'roda-com-travao-standers-360-75mm-50kg-preto-82629515.html' },
+    dobc: { nome: 'Dobradiça retangular 20 × 60 mm', un: 'un', emb: 1, preco: 1.49, ref: '15041061', url: S + 'dobradica-retangular-20x60mm-15041061.html' },
     geo: { nome: 'Manta geotêxtil, rolo 1 × 10 m', un: 'm²', emb: 10, preco: 11.49, ref: '93509502', url: S + 'malha-anti-ervas-geotextil-1x10-m-93509502.html' },
     colad4: { nome: 'Cola D4 para junta colada', un: 'frasco', emb: 1, preco: 9, est: true },
     corrx: { nome: 'Corrediças de esferas, outra medida', un: 'par', emb: 1, preco: 9, est: true },
     borr: { nome: 'Pés de borracha', un: 'un', emb: 4, preco: 3, est: true },
     agr: { nome: 'Agrafos inox', un: 'caixa', emb: 1, preco: 4, est: true },
     buchas: { nome: 'Buchas e parafusos para parede', un: 'un', emb: 10, preco: 4, est: true },
+    dobp: { nome: 'Dobradiça reforçada de portão', un: 'un', emb: 1, preco: 6, est: true },
+    ancora: { nome: 'Ancoragem metálica M10 × 120 para betão', un: 'un', emb: 1, preco: 3, est: true },
+    corda: { nome: 'Corda de 6 mm, 5 m', un: 'un', emb: 1, preco: 4, est: true },
+    abrac: { nome: 'Abraçadeiras largas para mangueira', un: 'un', emb: 2, preco: 5, est: true },
     pano: { nome: 'Luz LED a pilhas', un: 'un', emb: 1, preco: 5, est: true },
   };
   const fonte = x => x.est ? 'Estimativa, sem preço encontrado' : `Leroy Merlin, ${x.ref ? 'ref. ' + x.ref + ', ' : ''}visto em ${DATA}`;

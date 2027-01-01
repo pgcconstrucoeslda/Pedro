@@ -60,3 +60,26 @@ Recolhidos em 2026-12-31 nos resultados de pesquisa do site leroymerlin.pt; o si
 - Painéis: o título diz 2500 × 1220, mas a ficha do de 5 mm indica 2440; usado 2440 em todos.
 - Ripa 92 × 12: 6,79 e 6,59 euros; parafusos 3,5 × 30: 6,29 e 5,59 euros. Usado o mais alto.
 - Sem preço encontrado: ripa de faia, cola D4, corrediças de outras medidas, pés de borracha, agrafos, buchas e luz LED. São estimativas, assinaladas na aplicação.
+
+## Anúncio "15 projetos de oficina" (captura enviada pelo utilizador, 2027-01-01)
+Só a ideia de cada modelo foi aproveitada. As medidas do anúncio têm incoerências (por exemplo, prateleira de 156 cm numa mesa de 122 cm) e não foram usadas.
+
+| n.º | anúncio | na Veio |
+| --- | --- | --- |
+| 1 | Armário para aparafusadoras (título cortado) | Armário para aparafusadoras |
+| 2 | Painel para grampos (título cortado) | Painel para grampos |
+| 3 | Carrinho para retalhos (título cortado) | Carrinho para retalhos |
+| 4 | Carrinho para chapas | Carrinho para chapas |
+| 5 | Painel com french cleat | Painel de encaixe (french cleat) |
+| 6 | Gaveteiro para ferragens | Gaveteiro para ferragens |
+| 7 | Organizador de discos de lixa | Organizador de discos de lixa |
+| 8 | Mesa de montagem móvel | Mesa de montagem móvel |
+| 9 | Cavaletes dobráveis | Par de cavaletes dobráveis |
+| 10 | Suporte de madeira para teto | Suporte de madeira para teto |
+| 11 | Armário para fresas de tupia | Armário para fresas |
+| 12 | Braço para mangueira de pó | Braço para mangueira de pó |
+| 13 | Organizador para cola | Organizador para colas |
+| 14 | Organizador de retalhos | Organizador de retalhos |
+| 15 | Extensão para estação de esquadria | Extensão para serra de esquadria |
+
+Preços novos: rodízio 75 mm com travão 5,09 euros (ref. 82629515) e dobradiça 20 × 60 a 1,49 euros (ref. 15041061), vistos nos resultados de pesquisa. Dobradiça de portão, ancoragem M10, corda e abraçadeiras são estimativas.

@@ -45,13 +45,18 @@ function tom(c, f) { return '#' + [1, 3, 5].map(i => Math.round(parseInt(c.slice
 function desenho(caixas, e, letras) {
   const lim = a => [Math.min(...caixas.map(c => c[a])), Math.max(...caixas.map(c => c[a] + c['d' + a]))], cen = ['x', 'y', 'z'].map(a => (lim(a)[0] + lim(a)[1]) / 2);
   const cx = caixas.map(c => { const o = { ...c };['x', 'y', 'z'].forEach((a, i) => o[a] += (c[a] + c['d' + a] / 2 - cen[i]) * e); return o; });
-  const E = .05, tras = (a, b) => a.x + a.dx <= b.x + E || a.y + a.dy <= b.y + E || a.z + a.dz <= b.z + E;
-  const iv = (c, a, b) => [c[a] - c[b] - c['d' + b], c[a] + c['d' + a] - c[b]], toca = (p, q) => [['x', 'y'], ['x', 'z'], ['y', 'z']].every(([a, b]) => { const u = iv(p, a, b), v = iv(q, a, b); return u[0] < v[1] - E && v[0] < u[1] - E; });
+  const E = .05, reto = (a, b) => a.x + a.dx <= b.x + E || a.y + a.dy <= b.y + E || a.z + a.dz <= b.z + E;
+  const tras = (a, b) => a.pol || b.pol ? Projetos.folgas(a, b).some(f => { const d = f.n[0] + f.n[1] + f.n[2]; return (d > 1e-6 && f.ab >= -E) || (d < -1e-6 && f.ba >= -E); }) : reto(a, b);
+  const iv = (c, a, b) => { if (!c.pol) return [c[a] - c[b] - c['d' + b], c[a] + c['d' + a] - c[b]]; const K = { x: 0, y: 1, z: 2 }, f = Projetos.faces(c), l = [...f[0].v, ...f[1].v].map(p => p[K[a]] - p[K[b]]); return [Math.min(...l), Math.max(...l)]; }, toca = (p, q) => [['x', 'y'], ['x', 'z'], ['y', 'z']].every(([a, b]) => { const u = iv(p, a, b), v = iv(q, a, b); return u[0] < v[1] - E && v[0] < u[1] - E; });
   const n = cx.length, antes = cx.map(() => []); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (toca(cx[i], cx[j])) { if (tras(cx[i], cx[j])) antes[j].push(i); else if (tras(cx[j], cx[i])) antes[i].push(j); }
   const ordem = [], v = new Set(), vis = i => { if (v.has(i)) return; v.add(i); antes[i].forEach(vis); ordem.push(cx[i]); }; cx.forEach((_, i) => vis(i));
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const P = (...a) => { const [x, y] = iso(...a); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); return x.toFixed(1) + ',' + y.toFixed(1); };
   const rot = {}; let s = '';
   for (const c of ordem) {
+    if (c.pol) {
+      let maior = 0; for (const f of Projetos.faces(c)) { const [a, b, d] = f.n, luz = a + b + d; if (luz < 1e-6) continue; s += `<polygon fill="${tom(Projetos.MAT[c.mat].cor, Math.min(1, .64 * a * a + .84 * b * b + d * d))}" points="${f.v.map(p => P(...p)).join(' ')}"/>`; const q = f.v.map(p => iso(...p)), ar = Math.abs(q.reduce((t, p, k) => { const r = q[(k + 1) % q.length]; return t + p[0] * r[1] - r[0] * p[1]; }, 0)); if (ar > maior) { maior = ar; rot[c.i] = [0, 1].map(k => q.reduce((t, p) => t + p[k], 0) / q.length); } }
+      continue;
+    }
     const { x, y, z } = c, X = x + c.dx, Y = y + c.dy, Z = z + c.dz, cor = Projetos.MAT[c.mat].cor;
     s += `<polygon fill="${cor}" points="${P(x, y, Z)} ${P(X, y, Z)} ${P(X, Y, Z)} ${P(x, Y, Z)}"/><polygon fill="${tom(cor, .84)}" points="${P(x, Y, z)} ${P(X, Y, z)} ${P(X, Y, Z)} ${P(x, Y, Z)}"/><polygon fill="${tom(cor, .64)}" points="${P(X, y, z)} ${P(X, Y, z)} ${P(X, Y, Z)} ${P(X, y, Z)}"/>`;
     const f = [[c.dx * c.dy, [x + c.dx / 2, y + c.dy / 2, Z]], [c.dx * c.dz, [x + c.dx / 2, Y, z + c.dz / 2]], [c.dy * c.dz, [X, y + c.dy / 2, z + c.dz / 2]]].sort((a, b) => b[0] - a[0])[0][1]; rot[c.i] = iso(...f);

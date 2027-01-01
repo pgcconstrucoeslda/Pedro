@@ -33,6 +33,21 @@ for (const p of P.lista) t('montagem ' + p.id + ': todas as peças entram uma ve
   casos.forEach((c, k) => { const f = Mo.figuras(p, c), tag = p.id + JSON.stringify(c); assert.deepEqual(f.porUsar, [], tag); assert.deepEqual(f.presas, [], 'presas ' + tag); if (!k) assert.deepEqual(f.vazias, [], tag); assert.equal(f.figs.reduce((s, x) => Math.max(s, x.passo), 0) < P.passos(p, c).length, true, tag); assert(f.figs.every((x, i) => !i || x.passo >= f.figs[i - 1].passo), 'ordem ' + tag); if (p.id !== 'tear') assert.deepEqual(f.soltos, [], tag); f.figs.forEach(x => Mo.cena(x)); });
 });
 t('geometria inclinada: colisão e medida de corte', () => { const cubo = (x, y, z) => ({ x, y, z, dx: 10, dy: 10, dz: 10 }), tri = { x: 0, y: 0, z: 0, dx: 10, dy: 10, dz: 10, eixo: 'x', pol: [[0, 0], [0, 10], [10, 0]] }; assert(!cruza(tri, cubo(0, 5, 5)), 'encosta na face inclinada'); assert(cruza(tri, cubo(0, 4.9, 4.9))); const e = P.gerar(P.de('braco'), { A: 1000, H: 600 }).pecas.find(q => q.nome.startsWith('Escora')); assert(Math.abs(e.L - 450 * Math.SQRT2) < .1 && Math.abs(e.W - 70) < .1); });
+/* Parafusos: atravessam a peça de fora, ficam dentro da que os recebe, longe das arestas, e a conta bate com a lista de compras */
+for (const p of P.lista.filter(p => Mo.FUROS[p.id])) t('parafusos ' + p.id + ': posições, pontas e quantidades', () => {
+  const casos = [P.base(p)]; for (const q of p.par) for (const v of [q[3], q[4]]) casos.push({ ...P.base(p), [q[0]]: v });
+  for (const c of casos) {
+    const cx = P.gerar(p, c).caixas, l = Mo.furos(p, c).flatMap(x => x.parafusos), at = (s, k) => s.p.map((v, i) => v - s.n[i] * k), dentro = (b, q) => Math.max(...P.faces(b).map(f => (q[0] - f.v[0][0]) * f.n[0] + (q[1] - f.v[0][1]) * f.n[1] + (q[2] - f.v[0][2]) * f.n[2]));
+    for (const s of l) {
+      assert(Math.abs(dentro(cx[s.de], s.p)) < .1, 'cabeça à face'); let a = 0; while (dentro(cx[s.de], at(s, a + .5)) < 0) a += .5;
+      assert(Math.abs(dentro(cx[s.para], at(s, a + .5))) < 1, 'encosta ao pé'); assert(s.L - a >= 5.5 * s.d, 'penetração ' + (s.L - a)); assert(dentro(cx[s.para], at(s, s.L)) < -5, 'ponta dentro');
+      assert(dentro(cx[s.de], at(s, a / 2)) <= -3 * s.d + .1, 'aresta da travessa'); assert(dentro(cx[s.para], at(s, a + 13)) <= -3 * s.d + .1, 'aresta do pé');
+      cx.forEach((b, i) => { if (i !== s.de && i !== s.para) assert(dentro(b, at(s, s.L)) > 0, 'não entra noutra peça'); });
+    }
+    for (const art of new Set(l.map(s => s.art))) assert.equal(l.filter(s => s.art === art).length, p.hw(c).filter(h => h.art === art).reduce((a, h) => a + h.q, 0), art);
+    l.forEach((a, i) => l.slice(i + 1).forEach(b => assert(Math.hypot(...a.p.map((v, k) => v - b.p[k])) >= 5 * a.d, 'afastamento')));
+  }
+});
 t('flecha: 764 mm, 280 × 18, 30 kg/m', () => assert(Math.abs(M.flecha(764, 280, 18, 30) - 1.6) < .1));
 console.log(n + ' testes passaram');
 for (const p of P.lista) { const g = P.gerar(p, P.base(p)), o = obra(g), x = M.planear(o), r = M.orcamento(o, x); console.log(p.id.padEnd(11), x.planos.map(q => `${q.mat.id}:${q.compra}(mín ${q.min}, ${(q.desperdicio * 100).toFixed(0)}%)`).join(' '), r.total); }

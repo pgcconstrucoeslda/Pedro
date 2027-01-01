@@ -19,7 +19,7 @@ const Projetos = (() => {
   /* Estrutura leve de 44 × 44 com travessas de 44 × 27: mesa de centro e banco alto */
   const leve = (b, W, D, t, baixo) => {
     for (const x of [30, W - 74]) for (const y of [30, D - 74]) b('Perna', 'P44', x, y, 0, 44, 44, t, 'z');
-    for (const z of [baixo, t - 44]) { for (const x of [74, W - 101]) b('Travessa curta', 'R27', x, 30, z, 27, D - 60, 44, 'y'); for (const y of [30, D - 57]) b('Travessa longa', 'R27', 101, y, z, W - 202, 27, 44, 'x'); }
+    for (const z of [baixo, t - 44]) { for (const x of [74, W - 101]) b('Travessa curta', 'R27', x, 30, z, 27, D - 60, 44, 'y'); for (const y of [74, D - 101]) b('Travessa longa', 'R27', 101, y, z, W - 202, 27, 44, 'x'); }
   };
   const costas = z => 219 - (z - 315) * Math.tan(Math.PI / 12); // eixo das costas da poltrona, a 15° da vertical
   const vagas = W => Math.floor((W - 36 - 75) / 120);
@@ -36,7 +36,7 @@ const Projetos = (() => {
         const v = (H - 36 - n * 18) / (n + 1);
         for (let i = 1; i <= n; i++) b('Prateleira', 'CP18', 18, 5, 18 + i * v + (i - 1) * 18, W - 36, D, 18, 'x');
       },
-      hw: ({ n }) => [h('p450', (n + 2) * 6), h('p316', 24), h('cola', 1), h('verniz', 1), h('esq', 2), h('buchas', 2)],
+      hw: ({ n }) => [h('cola', 1), h('verniz', 1), h('esq', 2), h('buchas', 2)],
       nota: ({ W, D }) => { const v = W - 36, f = Motor.flecha(v, D, 18, 30); return { txt: `Prateleira com vão de ${v} mm e 30 kg/m: flecha estimada de ${f.toFixed(1).replace('.', ',')} mm, para um limite de ${(v / 300).toFixed(1).replace('.', ',')} mm (L/300). Admite apoio simples, E = 6000 MPa e não conta a fluência.`, mau: f > v / 300 }; },
       passos: ['Corta as peças pelo plano de corte e marca cada uma com a sua letra.', 'Marca nas duas ilhargas, encostadas uma à outra, a posição de todas as prateleiras. Assim ficam iguais.', 'Fura as ilhargas com broca de 4 mm e escareia por fora.', 'Cola e aparafusa base, topo e prateleiras a uma ilharga. Fecha com a outra e aperta com grampos.', 'Mede as duas diagonais. Quando forem iguais, fixa as costas, que mantêm a esquadria.', ACAB, 'Fixa a estante à parede pelo topo, com bucha adequada ao suporte. Evita que tombe.'] },
     { id: 'armario', cat: 'interior', nome: 'Armário baixo com portas', nivel: 3, horas: 10, ferr: ['serra', 'berbequim', 'lixadora', 'grampos'],
@@ -48,7 +48,7 @@ const Projetos = (() => {
         b('Prateleira', 'CP18', 18, 5, H / 2 - 9, W - 36, D - 25, 18, 'x');
         b('Porta', 'CP18', 1.5, D + 5, 2, W / 2 - 3, 18, H - 4, 'z'); b('Porta', 'CP18', W / 2 + 1.5, D + 5, 2, W / 2 - 3, 18, H - 4, 'z');
       },
-      hw: () => [h('p450', 20), h('p316', 40), h('dobr', 4), h('pux', 2), h('niv', 4), h('cola', 1), h('verniz', 1), h('esq', 2), h('buchas', 2)],
+      hw: () => [h('dobr', 4), h('pux', 2), h('niv', 4), h('cola', 1), h('verniz', 1), h('esq', 2), h('buchas', 2)],
       passos: ['Corta as peças e confirma que as duas portas têm a mesma medida.', 'Marca a prateleira nas duas ilhargas ao mesmo tempo, cola e aparafusa o corpo.', 'Iguala as diagonais e fixa as costas.', 'Abre nas portas os furos de 35 mm para as dobradiças, com a distância à aresta indicada pelo fabricante. Experimenta primeiro numa sobra.', 'Monta as portas com 3 mm de folga ao centro e afina nas dobradiças.', ACAB, 'Monta puxadores e pés e fixa o armário à parede.'] },
     { id: 'secretaria', cat: 'interior', nome: 'Secretária de painel', nivel: 1, horas: 5, ferr: ['serra', 'berbequim', 'lixadora', 'grampos'],
       desc: 'Tampo, duas ilhargas e duas travessas. Sai quase toda de um só painel.',
@@ -58,7 +58,7 @@ const Projetos = (() => {
         b('Ilharga', 'CP18', 40, 20, 0, 18, D - 40, H - 18, 'z'); b('Ilharga', 'CP18', W - 58, 20, 0, 18, D - 40, H - 18, 'z');
         b('Travessa traseira', 'CP18', 58, 60, H - 318, W - 116, 18, 300, 'x'); b('Travessa frontal', 'CP18', 58, D - 78, H - 78, W - 116, 18, 60, 'x');
       },
-      hw: () => [h('p450', 20), h('p316', 24), h('esq', 6), h('cola', 1), h('niv', 4), h('verniz', 1)],
+      hw: () => [h('esq', 6), h('cola', 1), h('niv', 4), h('verniz', 1)],
       passos: ['Corta as peças. Deixa o fio do tampo ao longo da largura.', 'Marca nas ilhargas a posição das travessas: a traseira a 40 mm da aresta, a frontal a 40 mm da frente.', 'Cola e aparafusa as travessas entre as ilhargas, sobre uma superfície plana.', 'Confere as diagonais vistas de trás e deixa a cola secar com grampos.', 'Assenta o tampo com 40 mm de balanço de cada lado e fixa-o por baixo com os esquadros.', 'Boleia as arestas do tampo com lixa de grão 120, lixa tudo a 180 e aplica o acabamento.'] },
     { id: 'cabeceira', cat: 'interior', nome: 'Mesa de cabeceira', nivel: 3, horas: 9, ferr: ['serra', 'berbequim', 'lixadora', 'grampos'],
       desc: 'Uma gaveta sobre corrediças e um nicho aberto por baixo.',
@@ -73,14 +73,14 @@ const Projetos = (() => {
         b('Lado da gaveta', 'CP18', 31, y0, z0 + 20, 18, len, 100, 'y'); b('Lado da gaveta', 'CP18', 31 + bw - 18, y0, z0 + 20, 18, len, 100, 'y');
         b('Topo da gaveta', 'CP18', 49, y0, z0 + 20, bw - 36, 18, 100, 'x'); b('Topo da gaveta', 'CP18', 49, D - 36, z0 + 20, bw - 36, 18, 100, 'x');
       },
-      hw: ({ D }) => { const l = Math.floor((D - 33) / 50) * 50; return [l === 350 ? h('corr', 1) : h('corrx', 1, `Corrediças de esferas ${l} mm`), h('pux', 1), h('p440', 32), h('p316', 30), h('cola', 1), h('verniz', 1)]; },
-      passos: ['Confirma a folga das corrediças que compraste. O desenho conta com 13 mm de cada lado.', 'Corta o corpo e monta ilhargas, base e divisória com cola e parafusos.', 'Fixa o tampo e, com as diagonais iguais, as costas.', 'Monta a caixa da gaveta e aparafusa o fundo por baixo. Mede a largura real antes de seguir.', 'Aparafusa as corrediças ao corpo e à gaveta, niveladas e recuadas 18 mm da frente.', 'Coloca a frente com 2 mm de folga em toda a volta, usando calços, e aparafusa-a por dentro.', 'Lixa, aplica o acabamento e monta o puxador no fim.'] },
+      hw: ({ D }) => { const l = Math.floor((D - 33) / 50) * 50; return [l === 350 ? h('corr', 1) : h('corrx', 1, `Corrediças de esferas ${l} mm`), h('pux', 1), h('cola', 1), h('verniz', 1)]; },
+      passos: ['Confirma a folga das corrediças que compraste. O desenho conta com 13 mm de cada lado.', 'Corta o corpo e monta ilhargas, base e divisória com cola e parafusos.', 'Aparafusa o tampo por cima, com as cabeças escareadas e tapadas, e, com as diagonais iguais, fixa as costas.', 'Monta a caixa da gaveta e aparafusa o fundo por baixo. Mede a largura real antes de seguir.', 'Aparafusa as corrediças ao corpo e à gaveta, niveladas e recuadas 18 mm da frente.', 'Coloca a frente com 2 mm de folga em toda a volta, usando calços. Prende-a por dentro com cola e parafusos de 30 mm, que não a atravessam.', 'Lixa, aplica o acabamento e monta o puxador no fim.'] },
     { id: 'centro', cat: 'interior', nome: 'Mesa de centro', nivel: 2, horas: 6, ferr: ['serra', 'esquadria', 'berbequim', 'lixadora', 'grampos'],
       desc: 'Tampo de contraplacado e prateleira de ripas por baixo, para revistas e mantas.',
       par: [['W', 'Largura', 1000, 700, 1300], ['D', 'Profundidade', 550, 400, 700], ['H', 'Altura', 420, 350, 500]],
-      build({ W, D, H }, b) { b('Tampo', 'CP18', 0, 0, H - 18, W, D, 18, 'x'); leve(b, W, D, H - 18, 90); fila(101, W - 101, 40, 30, x => b('Ripa da prateleira', 'R22', x, 30, 134, 40, D - 60, 22, 'y')); },
-      hw: ({ W }) => [h('p450', 32), h('p440', Math.floor((W - 172) / 70) * 2), h('p316', 24), h('esq', 6), h('cola', 1), h('verniz', 1)],
-      passos: ['Corta pernas, travessas e ripas. Agrupa as peças iguais e confirma o comprimento de todas.', 'Aparafusa as travessas curtas à face interior das pernas, com cola e furo prévio de 2,5 mm.', 'Une as duas laterais com as travessas longas, aparafusadas através das curtas.', 'Confere diagonais e apoio no chão antes de a cola secar.', 'Distribui as ripas com folgas iguais e aparafusa-as às travessas inferiores.', 'Fixa o tampo por baixo com esquadros, boleia as arestas e aplica o acabamento.'] },
+      build({ W, D, H }, b) { b('Tampo', 'CP18', 0, 0, H - 18, W, D, 18, 'x'); const z = Math.min(90, H - 278); /* 150 mm livres para aparafusar as ripas */ leve(b, W, D, H - 18, z); fila(101, W - 101, 40, 30, x => b('Ripa da prateleira', 'R22', x, 30, z + 44, 40, D - 60, 22, 'y')); },
+      hw: ({ W }) => [h('esq', 6), h('cola', 1), h('verniz', 1)],
+      passos: ['Corta pernas, travessas e ripas. Agrupa as peças iguais e confirma o comprimento de todas.', 'Aparafusa as travessas curtas à face interior das pernas, com cola e furo prévio de 2,5 mm.', 'Une as duas laterais com as travessas longas, aparafusadas através das curtas.', 'Confere diagonais e apoio no chão antes de a cola secar.', 'Distribui as ripas com folgas iguais, cola-as e aparafusa-as às travessas inferiores com parafusos de 30 mm.', 'Fixa o tampo por baixo com esquadros, boleia as arestas e aplica o acabamento.'] },
     { id: 'jantar', cat: 'interior', nome: 'Mesa de jantar', nivel: 3, horas: 12, ferr: ['serra', 'esquadria', 'berbequim', 'lixadora', 'grampos'],
       desc: 'Tampo duplo de 36 mm sobre estrutura de pinho com travamento inferior.',
       par: [['W', 'Largura', 1600, 1200, 2000], ['D', 'Profundidade', 850, 750, 950], ['H', 'Altura', 750, 720, 780]],
@@ -91,21 +91,21 @@ const Projetos = (() => {
         for (const y of [60, D - 110]) b('Travessa longa', 'P50', 160, y, t - 70, W - 320, 50, 70, 'x'); b('Travessa longa', 'P50', 160, D / 2 - 25, 120, W - 320, 50, 70, 'x');
         const k = Math.ceil((W - 320) / 700) - 1; for (let i = 1; i <= k; i++) b('Apoio do tampo', 'P50', 160 + (W - 320) * i / (k + 1) - 25, 110, t - 70, 50, D - 220, 70, 'y');
       },
-      hw: () => [h('p6120', 16), h('p580', 16), h('p430', 40), h('esq', 10), h('cola', 1), h('verniz', 2)],
-      passos: ['Cola as duas placas do tampo com uma camada fina e contínua. Aparafusa por baixo e deixa curar numa superfície plana.', 'Corta pernas e travessas. Verifica que as quatro pernas são iguais.', 'Aparafusa as travessas curtas à face interior das pernas, em cima e em baixo.', 'Une as laterais com as travessas longas, com parafusos de 120 mm através das curtas e furo prévio.', 'Coloca os apoios do tampo e confere as diagonais.', 'Centra o tampo e fixa-o por baixo com esquadros, sem atravessar a face superior.', 'Boleia bem as arestas, lixa e aplica pelo menos três demãos no tampo.'] },
+      hw: () => [h('esq', 10), h('cola', 1), h('verniz', 2)],
+      passos: ['Cola as duas placas do tampo com uma camada fina e contínua. Aparafusa por baixo e deixa curar numa superfície plana.', 'Corta pernas e travessas. Verifica que as quatro pernas são iguais.', 'Monta o quadro antes das pernas: travessas longas entre as curtas, com parafusos de 120 mm através das curtas e furo prévio. Com as pernas no sítio, já não entram.', 'Encosta as pernas por fora das travessas curtas, com cola, e aparafusa-as de fora para dentro com parafusos de 80 mm. Escareia e tapa as cabeças.', 'Coloca os apoios do tampo, aparafusados através das travessas longas, e confere as diagonais.', 'Centra o tampo e fixa-o por baixo com esquadros, sem atravessar a face superior.', 'Boleia bem as arestas, lixa e aplica pelo menos três demãos no tampo.'] },
     { id: 'tamborete', cat: 'interior', nome: 'Banco alto', nivel: 2, horas: 4, ferr: ['serra', 'esquadria', 'berbequim', 'lixadora'],
       desc: 'Banco quadrado com travamento em baixo. Ajusta a altura para mesa ou balcão.',
       par: [['W', 'Lado do assento', 340, 320, 420], ['H', 'Altura', 450, 420, 700]],
       build({ W, H }, b) { b('Assento', 'CP18', 0, 0, H - 18, W, W, 18, 'x'); leve(b, W, W, H - 18, 120); },
-      hw: () => [h('p450', 32), h('p316', 16), h('esq', 4), h('cola', 1), h('verniz', 1)],
-      passos: ['Corta as quatro pernas de uma vez, com um batente na serra.', 'Cola e aparafusa as travessas curtas à face interior das pernas.', 'Une as duas laterais com as travessas longas e confere a esquadria.', 'Põe o banco numa superfície plana e corrige a perna que oscilar.', 'Fixa o assento por baixo com esquadros e arredonda os cantos.', ACAB + ' Experimenta a estabilidade antes de usar, sobretudo na altura de balcão.'] },
+      hw: () => [h('esq', 4), h('cola', 1), h('verniz', 1)],
+      passos: ['Corta as quatro pernas de uma vez, com um batente na serra.', 'Cola e aparafusa as travessas curtas à face interior das pernas.', 'Une as duas laterais com as travessas longas, aparafusadas através das curtas ao lado das pernas, e confere a esquadria.', 'Põe o banco numa superfície plana e corrige a perna que oscilar.', 'Fixa o assento por baixo com esquadros e arredonda os cantos.', ACAB + ' Experimenta a estabilidade antes de usar, sobretudo na altura de balcão.'] },
     { id: 'consola', cat: 'interior', nome: 'Consola de entrada', nivel: 2, horas: 6, ferr: ['serra', 'esquadria', 'berbequim', 'lixadora', 'grampos'],
       desc: 'Mesa alta e estreita, com travamento em baixo, para encostar à parede.',
       par: [['W', 'Largura', 1100, 800, 1400], ['D', 'Profundidade', 300, 250, 400], ['H', 'Altura', 800, 700, 900]],
       build({ W, D, H }, b) { b('Tampo', 'CP18', 0, 0, H - 18, W, D, 18, 'x'); leve(b, W, D, H - 18, 150); },
-      hw: () => [h('p450', 32), h('p316', 24), h('esq', 7), h('cola', 1), h('verniz', 1)],
+      hw: () => [h('esq', 7), h('cola', 1), h('verniz', 1)],
       nota: () => ({ txt: 'É alta e pouco funda, por isso tomba com facilidade. Prende-a à parede com um esquadro.', mau: false }),
-      passos: ['Corta pernas e travessas em série, com batente.', 'Aparafusa as travessas curtas à face interior das pernas, com cola e furo prévio de 2,5 mm.', 'Une as duas laterais com as travessas longas, em cima e em baixo.', 'Confere as diagonais e o apoio no chão antes de a cola secar.', 'Fixa o tampo por baixo com esquadros, com o mesmo balanço dos dois lados.', ACAB, 'Encosta à parede e prende-a com um esquadro por baixo do tampo.'] },
+      passos: ['Corta pernas e travessas em série, com batente.', 'Aparafusa as travessas curtas à face interior das pernas, com cola e furo prévio de 2,5 mm.', 'Une as duas laterais com as travessas longas, em cima e em baixo, aparafusadas através das curtas ao lado das pernas.', 'Confere as diagonais e o apoio no chão antes de a cola secar.', 'Fixa o tampo por baixo com esquadros, com o mesmo balanço dos dois lados.', ACAB, 'Encosta à parede e prende-a com um esquadro por baixo do tampo.'] },
     { id: 'bancoentrada', cat: 'interior', nome: 'Banco de entrada com sapateira', nivel: 2, horas: 6, ferr: ['serra', 'berbequim', 'lixadora', 'grampos'],
       desc: 'Assento largo com vãos para sapatos por baixo.',
       par: [['W', 'Largura', 1000, 700, 1300], ['D', 'Profundidade', 350, 300, 420], ['H', 'Altura', 450, 400, 500], ['n', 'Vãos', 2, 2, 3, 1]],
@@ -113,7 +113,7 @@ const Projetos = (() => {
         b('Costas', 'CP5', 0, 0, 0, W, 5, H - 18, 'x'); b('Assento', 'CP18', 0, 0, H - 18, W, D + 5, 18, 'x'); for (const x of [0, W - 18]) b('Ilharga', 'CP18', x, 5, 0, 18, D, H - 18, 'z'); b('Base', 'CP18', 18, 5, 60, W - 36, D, 18, 'x');
         const v = (W - 36 - (n - 1) * 18) / n; for (let i = 1; i < n; i++) b('Divisória', 'CP18', 18 + i * v + (i - 1) * 18, 5, 78, 18, D, H - 96, 'z'); b('Rodapé', 'CP18', 18, D - 30, 0, W - 36, 18, 60, 'x');
       },
-      hw: () => [h('p450', 32), h('p316', 24), h('cola', 1), h('verniz', 1)],
+      hw: () => [h('cola', 1), h('verniz', 1)],
       nota: ({ W, D, H, n }) => ({ txt: `Cada vão tem ${Math.round((W - 36 - (n - 1) * 18) / n)} × ${D} × ${H - 96} mm.${W > 1000 && n < 3 ? ' Com esta largura, usa três vãos para o assento não fletir.' : ''}`, mau: false }),
       passos: ['Corta as peças e marca a base e as divisórias.', 'Cola e aparafusa a base às ilhargas e o rodapé por baixo dela.', 'Aparafusa as divisórias por baixo da base.', 'Cola e aparafusa o assento às ilhargas e às divisórias, com as cabeças escareadas e tapadas.', 'Iguala as diagonais e fixa as costas, que travam o banco.', 'Boleia a aresta da frente do assento, lixa e enverniza.'] },
     { id: 'bengaleiro', cat: 'interior', nome: 'Bengaleiro com banco', nivel: 2, horas: 9, ferr: ['serra', 'esquadria', 'berbequim', 'lixadora', 'grampos'],
@@ -123,9 +123,9 @@ const Projetos = (() => {
         b('Painel de costas', 'CP18', 0, 0, 0, W, 18, H, 'z'); for (const x of [0, W - 18]) b('Lado do banco', 'CP18', x, 18, 0, 18, D - 18, 432, 'z'); b('Assento', 'CP18', 0, 18, 432, W, D - 18, 18, 'x'); b('Prateleira dos sapatos', 'CP18', 18, 18, 130, W - 36, D - 18, 18, 'x');
         b('Prateleira de cima', 'CP18', 0, 18, H - 120, W, 230, 18, 'x'); for (const x of [30, W - 48]) b.poli('Esquadro (triângulo)', 'CP18', 'x', x, 18, [[18, H - 280], [18, H - 120], [178, H - 120]]); b('Régua dos cabides', 'R12', 0, 18, H - 400, W, 12, 92, 'x');
       },
-      hw: ({ W }) => [h('p450', 40), h('p330', 10), h('cabide', Math.floor((W - 120) / 150) + 1), h('cola', 1), h('verniz', 2), h('buchas', 4)],
+      hw: ({ W }) => [h('cabide', Math.floor((W - 120) / 150) + 1), h('cola', 1), h('verniz', 2), h('buchas', 4)],
       nota: ({ W, H }) => ({ txt: `Leva ${Math.floor((W - 120) / 150) + 1} cabides, a ${H - 354} mm do chão. Tem de ficar preso à parede em quatro pontos: com casacos pendurados, tomba para a frente.`, mau: false }),
-      passos: ['Corta as peças. O painel de costas é grande: pede o corte na loja ou usa guia e apoio dos dois lados.', 'Marca no painel a posição do banco, da prateleira e da régua.', 'Monta o banco: lados, prateleira dos sapatos e assento, com cola e parafusos.', 'Aparafusa o banco ao painel, por trás.', 'Fixa os esquadros e a prateleira de cima, também por trás.', 'Cola e aparafusa a régua dos cabides, lixa e enverniza tudo.', 'Encosta à parede, confere o prumo e fixa em quatro pontos, dois deles na zona da régua.', 'Aparafusa os cabides a 150 mm uns dos outros.'] },
+      passos: ['Corta as peças. O painel de costas é grande: pede o corte na loja ou usa guia e apoio dos dois lados.', 'Marca no painel a posição do banco, da prateleira e da régua.', 'Monta o banco: lados, prateleira dos sapatos e assento, com cola e parafusos.', 'Aparafusa o banco ao painel, por trás.', 'Fixa os esquadros e a prateleira de cima, também por trás, e aperta a prateleira aos esquadros por cima.', 'Cola a régua dos cabides e aperta-a pela frente com parafusos de 20 mm. Os de 30 mm furam o painel. Depois lixa e enverniza tudo.', 'Encosta à parede, confere o prumo e fixa em quatro pontos, dois deles na zona da régua.', 'Aparafusa os cabides a 150 mm uns dos outros.'] },
     { id: 'espelho', cat: 'interior', nome: 'Espelho com prateleira', nivel: 2, horas: 5, ferr: ['esquadria', 'berbequim', 'lixadora', 'grampos'],
       desc: 'Moldura larga com encaixe atrás para o espelho e uma prateleira estreita em baixo.',
       par: [['W', 'Largura', 500, 400, 650], ['H', 'Altura', 800, 600, 1100]],
@@ -134,9 +134,9 @@ const Projetos = (() => {
         for (const x of [0, W - 92]) b('Moldura ao alto', 'R12', x, 22, 0, 92, 12, H, 'z'); for (const z of [0, H - 92]) b('Moldura deitada', 'R12', 92, 22, z, W - 184, 12, 92, 'x');
         b('Prateleira', 'R12', 0, 34, 70, W, 92, 12, 'x'); for (const x of [30, W - 42]) b.poli('Esquadro (triângulo)', 'R12', 'x', x, 12, [[34, 10], [34, 70], [94, 70]]);
       },
-      hw: ({ W, H }) => [h('espelho', Math.ceil((W - 84) * (H - 84) / 1e4)), h('p330', 32), h('p320', 8), h('cola', 1), h('verniz', 1), h('buchas', 4)],
+      hw: ({ W, H }) => [h('espelho', Math.ceil((W - 84) * (H - 84) / 1e4)), h('cola', 1), h('verniz', 1), h('buchas', 4)],
       nota: ({ W, H }) => ({ txt: `Encomenda o espelho com ${W - 84} × ${H - 84} mm e 4 mm de espessura: o encaixe tem 2 mm de folga a toda a volta. Ficam à vista ${W - 184} × ${H - 184} mm. Confirma a medida com a moldura já feita.`, mau: false }),
-      passos: ['Corta as peças da moldura e confere que os pares são iguais.', 'Cola a moldura da frente aos aros de trás, com as juntas desencontradas. São os aros que unem os cantos.', 'Aparafusa por trás, com parafusos de 30 mm, e confere as diagonais.', 'Fixa a prateleira e os esquadros, com cola e parafusos por trás.', 'Lixa e enverniza antes de pôr o vidro.', 'Mede o encaixe e encomenda o espelho. Usa luvas ao manuseá-lo.', 'Assenta o espelho com tiras de feltro e prende-o atrás com oito taliscas de madeira, sem apertar o vidro.', 'Pendura a moldura pelos aros, em quatro pontos, nunca por um só prego.'] },
+      passos: ['Corta as peças da moldura e confere que os pares são iguais.', 'Cola a moldura da frente aos aros de trás, com as juntas desencontradas. São os aros que unem os cantos.', 'Aparafusa por trás, com parafusos de 30 mm, e confere as diagonais.', 'Cola a prateleira e aparafusa-a por trás. Cola os esquadros por baixo e aparafusa-os por cima, através da prateleira.', 'Lixa e enverniza antes de pôr o vidro.', 'Mede o encaixe e encomenda o espelho. Usa luvas ao manuseá-lo.', 'Assenta o espelho com tiras de feltro e prende-o atrás com oito taliscas de madeira, sem apertar o vidro.', 'Pendura a moldura pelos aros, em quatro pontos, nunca por um só prego.'] },
     { id: 'candeeiro', cat: 'interior', nome: 'Candeeiro de pé com mesinha', nivel: 3, horas: 8, ferr: ['serra', 'esquadria', 'berbequim', 'lixadora'],
       desc: 'Poste com braço para a luz e um tampo pequeno a meia altura, ao lado do sofá.',
       par: [['H', 'Altura do poste', 1500, 1300, 1700], ['m', 'Altura da mesinha', 550, 450, 650]],
@@ -145,19 +145,19 @@ const Projetos = (() => {
         const k = 200, e = 44 * Math.SQRT2; b.poli('Escora (pontas a 45°)', 'P44', 'y', 178, 44, [[84, H - k], [84 + k, H], [84 + k - e, H], [84, H - k + e]]);
         b('Travessa da mesinha', 'R27', 84, 50, m - 62, 27, 300, 44, 'y'); b('Pé da mesinha', 'P44', 330, 178, 36, 44, 44, m - 54, 'z'); b('Tampo da mesinha', 'CP18', 84, 50, m - 18, 320, 300, 18, 'x');
       },
-      hw: () => [h('p6120', 4), h('p450', 20), h('suspe', 1), h('abajur', 1), h('borr', 4), h('cola', 1), h('verniz', 1)],
+      hw: () => [h('suspe', 1), h('abajur', 1), h('borr', 4), h('cola', 1), h('verniz', 1)],
       nota: () => ({ txt: 'Usa um cabo de suspensão já montado, com ficha, interruptor e marcação CE, e uma lâmpada LED até 10 W. Não faças ligações elétricas dentro da madeira e deixa 100 mm entre a lâmpada e qualquer peça. O cabo de 1,8 m fica justo: conta com uma extensão.', mau: false }),
-      passos: ['Corta as peças e cola as duas placas da base uma à outra.', 'Aparafusa o poste por baixo da base, com dois parafusos de 120 mm e cola, e confere o prumo.', 'Fixa o braço ao topo do poste e a escora ao canto dos dois.', 'Aparafusa a travessa ao poste e o pé da mesinha à base.', 'Assenta o tampo na travessa e no pé, com cola e parafusos.', 'Lixa, enverniza e deixa secar.', 'Prende o cabo ao poste e ao braço com abraçadeiras, sem o apertar nem o furar, e pendura o abajur na ponta.', 'Puxa de leve pelo braço: se a base levantar, aumenta-a ou põe-lhe peso.'] },
+      passos: ['Corta as peças e cola as duas placas da base uma à outra.', 'Aparafusa o poste por baixo da base, com dois parafusos de 120 mm e cola, e confere o prumo.', 'Fixa o braço ao topo do poste com dois parafusos de 120 mm e a escora ao canto dos dois, com um de 80 mm em cada ponta.', 'Aparafusa a travessa ao poste e o pé da mesinha por baixo da base, com parafusos de 80 mm.', 'Assenta o tampo na travessa e no pé, com cola e parafusos.', 'Lixa, enverniza e deixa secar.', 'Prende o cabo ao poste e ao braço com abraçadeiras, sem o apertar nem o furar, e pendura o abajur na ponta.', 'Puxa de leve pelo braço: se a base levantar, aumenta-a ou põe-lhe peso.'] },
     { id: 'discos', cat: 'interior', nome: 'Móvel para discos', nivel: 3, horas: 12, ferr: ['serra', 'berbequim', 'lixadora', 'grampos'],
       desc: 'Dois vãos abertos para discos de vinil e um lado fechado com porta.',
       par: [['W', 'Largura', 900, 760, 1200], ['D', 'Profundidade', 360, 330, 420]],
       build({ W, D }, b) {
         const H = 744, v = (W - 54) / 2; b('Costas', 'CP5', 0, 0, 0, W, 5, H, 'x'); for (const z of [0, H - 18]) b('Base e topo', 'CP18', 0, 5, z, W, D, 18, 'x'); for (const x of [0, 18 + v, W - 18]) b('Ilharga e divisória', 'CP18', x, 5, 18, 18, D, H - 36, 'z');
-        for (const x of [18, 36 + v]) b('Prateleira', 'CP18', x, 5, 363, v, D, 18, 'x'); b('Porta', 'CP18', W / 2 + 1, D + 5, 2, W / 2 - 3, 18, H - 4, 'z');
+        for (const x of [18, 36 + v]) b('Prateleira', 'CP18', x, 5, x === 18 ? 348 : 378, v, D, 18, 'x'); b('Porta', 'CP18', W / 2 + 1, D + 5, 2, W / 2 - 3, 18, H - 4, 'z');
       },
-      hw: () => [h('p450', 32), h('p316', 36), h('dobr', 3), h('pux', 1), h('niv', 4), h('cola', 1), h('verniz', 1), h('buchas', 2)],
-      nota: ({ W, D }) => { const v = (W - 54) / 2, f = Motor.flecha(v, D, 18, 75); return { txt: `Cada vão tem ${v} × ${D} × 345 mm. Cheio de discos pesa cerca de 75 kg por metro: flecha estimada da prateleira de ${f.toFixed(1).replace('.', ',')} mm, para um limite de ${(v / 300).toFixed(1).replace('.', ',')} mm (L/300). Admite apoio simples, E = 6000 MPa e não conta a fluência.`, mau: f > v / 300 }; },
-      passos: ['Mede a capa maior que tens. O desenho conta com 315 mm.', 'Corta as peças e marca as prateleiras nas três peças verticais ao mesmo tempo.', 'Cola e aparafusa as prateleiras à divisória e depois às ilhargas.', 'Fecha com base e topo, iguala as diagonais e fixa as costas com parafusos a cada 150 mm.', 'Fura a porta para as três dobradiças, ensaiando primeiro numa sobra, e afina as folgas.', ACAB, 'Monta os pés niveladores e o puxador. Com o móvel carregado não o arrastes.', 'Prende o móvel à parede em dois pontos.'] },
+      hw: () => [h('dobr', 3), h('pux', 1), h('niv', 4), h('cola', 1), h('verniz', 1), h('buchas', 2)],
+      nota: ({ W, D }) => { const v = (W - 54) / 2, f = Motor.flecha(v, D, 18, 75); return { txt: `Cada vão tem ${v} × ${D} mm e 330 mm de altura no vão mais baixo. Cheio de discos pesa cerca de 75 kg por metro: flecha estimada da prateleira de ${f.toFixed(1).replace('.', ',')} mm, para um limite de ${(v / 300).toFixed(1).replace('.', ',')} mm (L/300). Admite apoio simples, E = 6000 MPa e não conta a fluência.`, mau: f > v / 300 }; },
+      passos: ['Mede a capa maior que tens. O desenho conta com 315 mm.', 'Corta as peças e marca as prateleiras: a da esquerda a 330 mm da base e a da direita a 360 mm.', 'Cola e aparafusa as prateleiras à divisória e depois às ilhargas. Ficam desencontradas 30 mm em altura, para os parafusos dos dois lados não baterem na divisória.', 'Fecha com base e topo, iguala as diagonais e fixa as costas com parafusos a cada 150 mm.', 'Fura a porta para as três dobradiças, ensaiando primeiro numa sobra, e afina as folgas.', ACAB, 'Monta os pés niveladores e o puxador. Com o móvel carregado não o arrastes.', 'Prende o móvel à parede em dois pontos.'] },
     { id: 'tv', cat: 'interior', nome: 'Móvel de TV', nivel: 3, horas: 12, ferr: ['serra', 'esquadria', 'berbequim', 'lixadora', 'grampos'],
       desc: 'Móvel baixo com duas portas nos extremos e vão aberto ao centro para os aparelhos.',
       par: [['W', 'Largura', 1500, 1200, 1800], ['D', 'Profundidade', 400, 350, 450], ['H', 'Altura', 480, 420, 550]],
@@ -166,14 +166,14 @@ const Projetos = (() => {
         b('Prateleira', 'CP18', 36 + v, 5, Math.round((100 + H) / 2) - 9, v, D - 20, 18, 'x'); for (const x of [1.5, W - v - 28.5]) b('Porta', 'CP18', x, D + 5, 102, v + 27, 18, H - 104, 'z');
         for (const x of [30, W / 2 - 22, W - 74]) for (const y of [35, D - 69]) b('Pé', 'P44', x, y, 0, 44, 44, 100, 'z');
       },
-      hw: () => [h('p450', 40), h('p580', 12), h('p316', 40), h('dobr', 4), h('pux', 2), h('cola', 1), h('verniz', 1), h('buchas', 2)],
+      hw: () => [h('dobr', 4), h('pux', 2), h('cola', 1), h('verniz', 1), h('buchas', 2)],
       nota: ({ W, H }) => ({ txt: `Vão central de ${Math.round((W - 72) / 3)} mm. Pousa a televisão sobre as divisórias, até 30 kg, e prende-a à parede se houver crianças. Altura da face de cima: ${H} mm.`, mau: false }),
-      passos: ['Mede os aparelhos e deixa 50 mm livres para o calor.', 'Corta as peças e marca as quatro peças verticais na base e no topo.', 'Aparafusa a prateleira às duas divisórias centrais e depois todas as verticais à base e ao topo.', 'Iguala as diagonais e fixa as costas. Abre dois furos de 60 mm para cabos e ventilação.', 'Fura os pés e aparafusa-os por dentro da base, com dois parafusos de 80 mm e cola.', 'Fura as portas para as dobradiças, monta-as e afina as folgas.', ACAB, 'Encosta à parede, nivela e prende em dois pontos.'] },
+      passos: ['Mede os aparelhos e deixa 50 mm livres para o calor.', 'Corta as peças e marca as quatro peças verticais na base e no topo.', 'Fura os pés e aparafusa-os já à base, por cima, com dois parafusos de 80 mm e cola. Depois do móvel montado, a aparafusadora não chega a todos.', 'Aparafusa a prateleira às duas divisórias centrais e depois todas as verticais à base e ao topo.', 'Iguala as diagonais e fixa as costas. Abre dois furos de 60 mm para cabos e ventilação.', 'Fura as portas para as dobradiças, monta-as e afina as folgas.', ACAB, 'Encosta à parede, nivela e prende em dois pontos.'] },
     { id: 'toalheiro', cat: 'interior', nome: 'Escada para toalhas', nivel: 1, horas: 3, ferr: ['esquadria', 'berbequim', 'lixadora'],
       desc: 'Escada decorativa com degraus redondos, encostada e presa à parede.',
       par: [['W', 'Largura', 450, 350, 600], ['H', 'Altura', 1700, 1300, 2000], ['n', 'Varões', 5, 3, 6, 1]],
       build({ W, H, n }, b) { for (const x of [0, W - 27]) b('Montante', 'R27', x, 0, 0, 27, 44, H, 'z'); for (let i = 0; i < n; i++) b('Varão', 'V28', 27, 8, 250 + i * (H - 400) / (n - 1), W - 54, 28, 28, 'x'); },
-      hw: ({ n }) => [h('p450', n * 2), h('borr', 2), h('cola', 1), h('verniz', 1), h('buchas', 2)],
+      hw: ({ n }) => [h('borr', 2), h('cola', 1), h('verniz', 1), h('buchas', 2)],
       nota: ({ H, n }) => ({ txt: `Varões a cada ${Math.round((H - 400) / (n - 1))} mm. Serve só para toalhas: não é uma escada e não aguenta uma pessoa. Prende-a em cima para não escorregar.`, mau: false }),
       passos: ['Corta os montantes e os varões, todos com o mesmo comprimento.', 'Marca os furos nos dois montantes, encostados um ao outro.', 'Fura os montantes com 4 mm e os topos dos varões com 2,5 mm, para não racharem.', 'Monta com cola e um parafuso por ponta, sobre uma superfície plana.', 'Corta a ponta de baixo dos montantes a 10° para assentar bem no chão.', 'Lixa e aplica três demãos de verniz resistente à humidade, também nos topos.', 'Cola os pés de borracha e prende a parte de cima à parede em dois pontos.'] },
     { id: 'cabeceirasusp', cat: 'interior', nome: 'Mesa de cabeceira suspensa', nivel: 2, horas: 4, ferr: ['serra', 'berbequim', 'lixadora', 'grampos'],
@@ -182,9 +182,9 @@ const Projetos = (() => {
       build({ W, D, H }, b) {
         for (const z of [0, H - 18]) b('Base e topo', 'CP18', 0, 0, z, W, D, 18, 'x'); for (const x of [0, W - 18]) b('Ilharga', 'CP18', x, 0, 18, 18, D, H - 36, 'y'); b('Travessa de fixação', 'CP18', 18, 0, H - 98, W - 36, 18, 80, 'x'); b('Divisória', 'CP18', W / 2 - 9, 18, 18, 18, D - 18, H - 36, 'y');
       },
-      hw: () => [h('p450', 24), h('cola', 1), h('verniz', 1), h('buchas', 3)],
+      hw: () => [h('cola', 1), h('verniz', 1), h('buchas', 3)],
       nota: () => ({ txt: 'Conta com 12 kg no máximo, em parede de tijolo ou betão. Em gesso cartonado, fixa-a aos montantes ou a um reforço. Não te apoies nela para levantar.', mau: false }),
-      passos: ['Corta as peças e marca a divisória ao centro.', 'Cola e aparafusa a travessa às ilhargas, encostada ao topo.', 'Junta base e topo e confere as diagonais.', 'Coloca a divisória, aparafusada por baixo e pela travessa.', ACAB, 'Marca a altura do colchão, nivela e fixa pela travessa em três pontos.'] },
+      passos: ['Corta as peças e marca a divisória ao centro.', 'Cola e aparafusa a travessa às ilhargas, encostada ao topo.', 'Junta base e topo, com as cabeças escareadas e tapadas, e confere as diagonais.', 'Coloca a divisória, aparafusada por baixo e pela travessa.', ACAB, 'Marca a altura do colchão, nivela e fixa pela travessa em três pontos.'] },
     { id: 'especiarias', cat: 'interior', nome: 'Porta-especiarias de parede', nivel: 1, horas: 3, ferr: ['esquadria', 'berbequim', 'lixadora'],
       desc: 'Prateleiras estreitas com resguardo, para frascos pequenos.',
       par: [['W', 'Largura', 400, 250, 600], ['n', 'Prateleiras', 4, 3, 6, 1]],
@@ -192,7 +192,7 @@ const Projetos = (() => {
         for (const x of [0, W - 12]) b('Lado', 'R12', x, 0, 0, 12, 92, n * 130 + 12, 'z'); for (let i = 0; i <= n; i++) b('Prateleira e topo', 'R12', 12, 0, i * 130, W - 24, 92, 12, 'x'); for (let i = 0; i < n; i++) b('Resguardo', 'R22', 12, 70, i * 130 + 12, W - 24, 22, 40, 'x');
         b('Régua de fixação', 'R22', 12, 0, n * 130 - 40, W - 24, 22, 40, 'x');
       },
-      hw: ({ n }) => [h('p330', (n + 1) * 4 + n * 4 + 4), h('cola', 1), h('verniz', 1), h('buchas', 2)],
+      hw: ({ n }) => [h('cola', 1), h('verniz', 1), h('buchas', 2)],
       nota: () => ({ txt: 'Espaço útil de 70 mm de fundo e 118 mm de altura por prateleira (78 mm atrás, na de cima). Mede o teu frasco mais alto. Afasta-o do fogão: o calor estraga as especiarias.', mau: false }),
       passos: ['Corta as peças e marca as prateleiras nos dois lados, encostados um ao outro.', 'Cola e aparafusa as prateleiras a um dos lados, com furo prévio de 2 mm, e fecha com o outro.', 'Coloca os resguardos à face da frente e a régua de fixação por baixo do topo.', 'Confere a esquadria e deixa secar.', 'Lixa e enverniza.', 'Fixa à parede pela régua, em dois pontos.'] },
     { id: 'velas', cat: 'jogos', nome: 'Conjunto de castiçais', nivel: 1, horas: 2, ferr: ['esquadria', 'berbequim', 'lixadora', 'grampos'],
@@ -225,9 +225,9 @@ const Projetos = (() => {
         const l = D - 230, m = 50 / l, v = 70 * Math.hypot(1, m); b.poli('Esticador do assento', 'P50', 'x', W / 2 - 25, 50, [[170, 245], [D - 60, 295], [D - 60, 295 + v], [170, 245 + v]]);
         const s = Math.sin(Math.PI / 12), c = Math.cos(Math.PI / 12); for (const z of [460, H - 45]) { const y = costas(z), p = (i, j) => [y - s * i + c * j, z + c * i + s * j]; b.poli('Travessa das costas', 'P50', 'x', 120, W - 240, [p(-35, -25), p(35, -25), p(35, 25), p(-35, 25)], true); }
       },
-      hw: ({ W, D, H }) => [h('p6120', 32), h('p450', 8), h('esq', 4), h('cordapp', Math.ceil((W - 240) / 10 * (2 * (D - 130) + 2 * (H - 505) + 480) / 1000 * 1.15)), h('cola', 1), h('verniz', 1)],
+      hw: ({ W, D, H }) => [h('esq', 4), h('cordapp', Math.ceil((W - 240) / 10 * (2 * (D - 130) + 2 * (H - 505) + 480) / 1000 * 1.15)), h('cola', 1), h('verniz', 1)],
       nota: () => ({ txt: 'O assento vai de 400 mm à frente a 350 mm atrás. É uma cadeira: todas as ligações contam. Experimenta-a primeiro com sacos de areia e reaperta-a ao fim de um mês. Não foi calculada nem ensaiada.', mau: false }),
-      passos: ['Corta as peças direitas e agrupa-as. Corta os montantes das costas com as duas pontas paralelas, a 15°.', 'Monta as duas laterais em espelho: pernas, travessa lateral e braço, com cola e parafusos de 120 mm. Escareia fundo para os parafusos pegarem bem na segunda peça.', 'Aparafusa um calço por dentro de cada perna da frente, com o topo a 330 mm do chão.', 'Une as laterais com as duas travessas do assento. A da frente pousa nos calços. Reforça a de trás com esquadros.', 'Aparafusa o esticador entre as duas travessas. É ele que impede a corda de as puxar uma para a outra.', 'Monta as costas à parte, com os montantes e as duas travessas, e fixa-as às travessas laterais e aos braços, com dois parafusos em cada ponto.', 'Boleia todas as arestas onde passa a corda, com raio de 5 mm, lixa e enverniza. Deixa secar por completo.', 'Prende a corda com um agrafo ou nó e enrola-a entre as travessas do assento, a cada 10 mm e sempre muito esticada.', 'Entrelaça a segunda passagem na perpendicular, por cima e por baixo. Repete nas costas.', 'Ensaia com 50 kg e depois com 100 kg de sacos, durante uma hora, antes de te sentares.'] },
+      passos: ['Corta as peças direitas e agrupa-as. Corta os montantes das costas com as duas pontas paralelas, a 15°.', 'Monta as duas laterais em espelho: pernas, travessa lateral e braço, com cola e parafusos de 120 mm. Escareia fundo para os parafusos pegarem bem na segunda peça.', 'Aparafusa um calço por dentro de cada perna da frente, com o topo a 330 mm do chão.', 'Une as laterais com as duas travessas do assento. A da frente pousa nos calços. Reforça a de trás com esquadros.', 'Aparafusa o esticador entre as duas travessas. É ele que impede a corda de as puxar uma para a outra.', 'Monta as costas à parte, com os montantes e as duas travessas, e fixa-as às travessas laterais e aos braços, com dois parafusos de 80 mm em cada ponto, apertados pelo lado de dentro.', 'Boleia todas as arestas onde passa a corda, com raio de 5 mm, lixa e enverniza. Deixa secar por completo.', 'Prende a corda com um agrafo ou nó e enrola-a entre as travessas do assento, a cada 10 mm e sempre muito esticada.', 'Entrelaça a segunda passagem na perpendicular, por cima e por baixo. Repete nas costas.', 'Ensaia com 50 kg e depois com 100 kg de sacos, durante uma hora, antes de te sentares.'] },
     { id: 'relogio', cat: 'jogos', nome: 'Relógio de parede', nivel: 1, horas: 3, ferr: ['esquadria', 'berbequim', 'lixadora', 'grampos'],
       desc: 'Mostrador octogonal de tábuas coladas, com espaço atrás para o mecanismo.',
       par: [['n', 'Tábuas', 3, 3, 4, 1]],
@@ -270,7 +270,7 @@ const Projetos = (() => {
       desc: 'Ganchos para chaves e uma prateleira estreita para o correio, à entrada.',
       par: [['L', 'Comprimento', 400, 250, 700]],
       build({ L }, b) { b('Costas', 'R12', 0, 0, 0, L, 12, 92, 'x'); b('Prateleira', 'R12', 0, 0, 92, L, 92, 12, 'x'); for (const x of [20, L - 32]) b.poli('Esquadro (triângulo)', 'R12', 'x', x, 12, [[12, 32], [12, 92], [72, 92]]); },
-      hw: ({ L }) => [h('gancho', Math.floor((L - 100) / 60) + 1), h('p330', 10), h('cola', 1), h('verniz', 1), h('buchas', 2)],
+      hw: ({ L }) => [h('gancho', Math.floor((L - 100) / 60) + 1), h('cola', 1), h('verniz', 1), h('buchas', 2)],
       nota: ({ L }) => ({ txt: `Leva ${Math.floor((L - 100) / 60) + 1} ganchos, a cada 60 mm.`, mau: false }),
       passos: ['Corta as peças. Os dois esquadros saem de um quadrado de 60 mm cortado na diagonal.', 'Cola a prateleira sobre as costas e aparafusa-a por cima.', 'Cola os esquadros e prende-os com um parafuso por trás, com furo prévio de 2 mm.', 'Lixa e enverniza.', 'Marca os ganchos, fura com 1,5 mm e enrosca-os à mão.', 'Fixa à parede em dois pontos, com buchas adequadas ao suporte.'] },
     { id: 'passaros', cat: 'jardim', nome: 'Casa para pássaros', nivel: 2, horas: 4, ferr: ['esquadria', 'berbequim', 'lixadora'],
@@ -284,9 +284,9 @@ const Projetos = (() => {
         b.poli('Costas de cima (aresta a 13°)', 'R12', 'x', 12, W - 24, [[0, z], [0, top(0)], [12, top(12)], [12, z]], true); b.poli('Frente de cima (a abrir)', 'R12', 'x', 12, W - 24, [[104, z], [104, top(104)], [116, top(116)], [116, z]], true);
         for (const i of [0, 92]) { const y = i * c, q = top(0) - i * s; b.poli('Tábua do telhado', 'R12', 'x', -15, W + 30, [[y, q], [y + 92 * c, q - 92 * s], [y + 92 * c + 12 * s, q - 92 * s + 12 * c], [y + 12 * s, q + 12 * c]], true); }
       },
-      hw: () => [h('p330', 40), h('cola', 1), h('oleo', 1)],
+      hw: () => [h('cola', 1), h('oleo', 1)],
       nota: ({ W }) => ({ txt: `Por dentro tem ${W - 24} × 92 mm. Com entrada de 28 a 32 mm serve para chapins. Não uses madeira tratada nem acabamento por dentro. A cola D3 não aguenta chuva contínua: para o exterior prefere D4.`, mau: false }),
-      passos: ['Corta as peças. A frente de cima sai da régua inteira e depois abre-se para 69 mm na face de dentro, com a aresta a 13°, com serra de mesa ou serrote.', 'Fura a entrada na segunda tábua da frente, com broca craniana de 28 a 32 mm e o centro a 130 mm acima do fundo.', 'Risca a face de dentro da frente, para as crias conseguirem trepar.', 'Monta as paredes, fila a fila, com cola e dois parafusos por canto.', 'Faz quatro furos de 6 mm no fundo e prende-o só com parafusos, para o tirares na limpeza.', 'Cola e aparafusa o telhado e veda a junta das duas tábuas.', 'Aplica óleo só por fora e deixa arejar duas semanas.', 'Fixa a régua a uma parede ou tronco, a 2 ou 3 m do chão, longe do alcance de gatos e virada entre norte e nascente.'] },
+      passos: ['Corta as peças. A frente de cima sai da régua inteira e depois abre-se para 69 mm na face de dentro, com a aresta a 13°, com serra de mesa ou serrote.', 'Fura a entrada na segunda tábua da frente, com broca craniana de 28 a 32 mm e o centro a 130 mm acima do fundo.', 'Risca a face de dentro da frente, para as crias conseguirem trepar.', 'Monta as paredes, fila a fila, com cola e dois parafusos por canto.', 'Faz quatro furos de 6 mm no fundo e prende-o só com parafusos, para o tirares na limpeza.', 'Cola e aparafusa o telhado e veda a junta das duas tábuas.', 'Aplica óleo só por fora e deixa arejar duas semanas.', 'Cola e aparafusa a régua às costas da caixa. Depois prende-a a uma parede ou tronco, a 2 ou 3 m do chão, longe do alcance de gatos e virada entre norte e nascente.'] },
     { id: 'tabua', cat: 'interior', nome: 'Tábua de cozinha', nivel: 2, horas: 4, ferr: ['esquadria', 'grampos', 'lixadora', 'plaina'],
       desc: 'Ripas de faia coladas lado a lado, com 10 mm a mais em cada ponta para acertar.',
       par: [['L', 'Comprimento final', 380, 250, 600], ['n', 'Ripas', 6, 4, 10, 1]],
@@ -307,7 +307,7 @@ const Projetos = (() => {
         if (baixa) for (const x of [14, L - 106]) b('Travessa da tampa', 'R12', x, 14, t - 12, 92, 156, 12, 'y'); else for (const x of [14, L - 54]) b('Travessa da tampa', 'R22', x, 14, t - 22, 40, 156, 22, 'y');
         if (a) { for (const x of [60, L - 82]) b('Calço do apoio', 'R22', x, 46, t + 12, 22, 92, 40, 'y'); b('Apoio do pé', 'R12', 50, 46, t + 52, L - 100, 92, 12, 'x'); }
       },
-      hw: ({ n, a }) => [h('p330', n > 1 ? 52 + a * 8 : 20 + a * 16), ...(n === 1 && !a ? [h('p320', 8)] : []), h('cola', 1), h('verniz', 1)],
+      hw: () => [h('cola', 1), h('verniz', 1)],
       nota: ({ L, n, a }) => ({ txt: `Espaço para escovas: ${L - 146} × 160 mm. Espaço para latas: 110 × 160 mm. Altura livre de ${n * 92} mm, ou ${n * 92 - (n === 1 && !a ? 12 : 22)} mm debaixo das travessas da tampa.${n > 1 ? ' Os reforços ocupam 40 × 22 mm em cada canto.' : ''}${a ? ' O apoio serve para pousar o pé estando sentado, não para subir.' : ''}`, mau: false }),
       passos: ({ n, a }) => [n > 1 ? 'Corta tudo menos as travessas da tampa. Separa os pares e confirma que têm o mesmo comprimento.' : 'Corta tudo menos as travessas da tampa. Separa os pares, confirma que têm o mesmo comprimento e lixa já as faces de dentro.',
         ...(n > 1 ? ['Monta os dois lados: duas tábuas encostadas, coladas na junta e aparafusadas a um reforço em cada ponta, recuado 12 mm da ponta e faceado por baixo. Dois parafusos por tábua em cada ponta.', 'Junta as tábuas dos topos entre os dois lados, com cola e dois parafusos por ponta. Desencontra-os em altura dos parafusos dos lados, para não baterem dentro do reforço.']
@@ -319,14 +319,14 @@ const Projetos = (() => {
       desc: 'Assento de réguas de deck com folga para a água escorrer.',
       par: [['W', 'Largura', 1200, 700, 1800], ['H', 'Altura', 450, 400, 500], ['n', 'Réguas do assento', 3, 3, 4, 1]],
       build({ W, H, n }, b) { exterior(b, W, H, n, 'Régua do assento'); },
-      hw: ({ n, W }) => [h('p560', 24 + n * 2 * (Math.max(0, Math.ceil((W - 282) / 450) - 1) + 2)), h('oleo', 1)],
-      passos: ['Corta as peças e trata todos os topos cortados com protetor. É por aí que a água entra.', 'Aparafusa as travessas curtas à face interior das pernas, faceadas por cima.', 'Junta as travessas longas e depois os apoios intermédios.', 'Confere que o banco assenta sem oscilar e que as diagonais são iguais.', 'Aparafusa as réguas com calços de 6 mm entre elas e furo prévio junto às pontas.', 'Boleia as arestas do assento e aplica duas demãos de óleo de exterior.'] },
+      hw: ({ n, W }) => [h('oleo', 1)],
+      passos: ['Corta as peças e trata todos os topos cortados com protetor. É por aí que a água entra.', 'Monta o aro antes das pernas, numa superfície plana: travessas longas entre as curtas, aparafusadas através das curtas.', 'Encosta as pernas por fora das travessas curtas, faceadas por cima, e aparafusa-as de dentro para fora. Junta os apoios intermédios, aparafusados através das travessas longas.', 'Confere que o banco assenta sem oscilar e que as diagonais são iguais.', 'Aparafusa as réguas com calços de 6 mm entre elas e furo prévio junto às pontas.', 'Boleia as arestas do assento e aplica duas demãos de óleo de exterior.'] },
     { id: 'mesajardim', cat: 'jardim', nome: 'Mesa de jardim', nivel: 2, horas: 7, ferr: ['esquadria', 'berbequim', 'lixadora', 'grampos'],
       desc: 'Combina com o banco: a mesma estrutura, à altura de refeição.',
       par: [['W', 'Largura', 1500, 1000, 2200], ['H', 'Altura', 740, 700, 780], ['n', 'Réguas do tampo', 6, 5, 7, 1]],
       build({ W, H, n }, b) { exterior(b, W, H, n, 'Régua do tampo'); },
-      hw: ({ n, W }) => [h('p560', 24 + n * 2 * (Math.max(0, Math.ceil((W - 282) / 450) - 1) + 2)), h('oleo', 2)],
-      passos: ['Corta as peças e trata os topos cortados com protetor.', 'Monta as duas laterais: pernas por fora, travessa curta por dentro, faceadas por cima.', 'Une as laterais com as travessas longas e reparte os apoios intermédios.', 'Confere as diagonais e se a mesa oscila. Se oscilar, junta escoras a 45° entre pernas e travessas.', 'Aparafusa as réguas do tampo com calços de 6 mm, começando pelas duas de fora.', 'Lixa o tampo, boleia as arestas e aplica duas demãos de óleo.'] },
+      hw: ({ n, W }) => [h('oleo', 2)],
+      passos: ['Corta as peças e trata os topos cortados com protetor.', 'Monta o aro antes das pernas, numa superfície plana: travessas longas entre as curtas, aparafusadas através das curtas.', 'Encosta as pernas por fora das travessas curtas, faceadas por cima, e aparafusa-as de dentro para fora. Reparte os apoios intermédios e aparafusa-os através das travessas longas.', 'Confere as diagonais e se a mesa oscila. Se oscilar, junta escoras a 45° entre pernas e travessas.', 'Aparafusa as réguas do tampo com calços de 6 mm, começando pelas duas de fora.', 'Lixa o tampo, boleia as arestas e aplica duas demãos de óleo.'] },
     { id: 'poltrona', cat: 'jardim', nome: 'Poltrona de jardim', nivel: 2, horas: 7, ferr: ['esquadria', 'berbequim', 'lixadora', 'grampos'],
       desc: 'Linhas direitas, braços largos e assento de réguas. Pede uma almofada nas costas.',
       par: [['n', 'Réguas do assento', 4, 4, 9, 1], ['D', 'Profundidade', 680, 580, 750], ['H', 'Altura das costas', 850, 840, 950]],
@@ -339,8 +339,8 @@ const Projetos = (() => {
         for (const z of [440, 580, 720]) b('Régua das costas', 'D120', 0, 0, z, W, 21, 120, 'x');
         for (const x of [0, W - 120]) b('Braço', 'D120', x, 121, 560, 120, D - 121, 21, 'y');
       },
-      hw: ({ n }) => [h('p560', 44 + n * 6), h('oleo', 1)],
-      passos: ['Corta as peças e trata os topos cortados.', 'Aparafusa cada travessa lateral à face interior de uma perna traseira e de uma da frente. Faz a segunda lateral em espelho.', 'Une as laterais com as três travessas do assento.', 'Aparafusa as réguas do assento com calços de 6 mm.', 'Fixa as réguas das costas por trás das pernas traseiras.', 'Assenta os braços sobre as pernas da frente e aparafusa-os também às traseiras.', 'Arredonda braços e frente do assento, lixa e aplica óleo. Com 8 ou 9 réguas fica um sofá de dois lugares.'],
+      hw: () => [h('esq', 2), h('oleo', 1)],
+      passos: ['Corta as peças e trata os topos cortados.', 'Monta o aro do assento antes das pernas: as três travessas entre as duas laterais, aparafusadas por fora.', 'Encosta as pernas por fora do aro e aparafusa-as de dentro para fora.', 'Aparafusa as réguas do assento com calços de 6 mm.', 'Fixa as réguas das costas por trás das pernas traseiras.', 'Assenta os braços sobre as pernas da frente e prende-os às traseiras com um esquadro por baixo.', 'Arredonda braços e frente do assento, lixa e aplica óleo. Com 8 ou 9 réguas fica um sofá de dois lugares.'],
       nota: ({ n }) => n > 6 ? { txt: `Com ${n} réguas o assento vence ${n * 126 - 6} mm entre laterais. Acrescenta um pé a meio da travessa central.`, mau: false } : null },
     { id: 'horta', cat: 'jardim', nome: 'Horta elevada', nivel: 1, horas: 4, ferr: ['esquadria', 'berbequim'],
       desc: 'Canteiro de réguas com fundo ventilado e manta geotêxtil.',
@@ -351,8 +351,8 @@ const Projetos = (() => {
         for (const y of [21, D - 121]) b('Apoio do fundo', 'B100', 91, y, 0, W - 182, 100, 70, 'x');
         fila(91, W - 91, 120, 8, x => b('Régua do fundo', 'D120', x, 21, 70, 120, D - 42, 21, 'y'));
       },
-      hw: ({ r, W, D }) => [h('p560', r * 16 + 30), h('geo', Math.ceil((W + 600) * (D + 600) / 1e5) / 10), h('agr', 1)],
-      passos: ['Corta as réguas e trata os topos. Confirma com o fornecedor que o tratamento é adequado a hortícolas.', 'Aparafusa as réguas curtas a dois prumos de canto, começando pela fiada de baixo.', 'Une os dois lados com as réguas longas, fiada a fiada.', 'Fixa os apoios do fundo por dentro e aparafusa neles as réguas do fundo, com folga.', 'Forra com manta geotêxtil e agrafa-a abaixo do bordo.', 'Coloca o canteiro nivelado no sítio definitivo antes de encher. Cheio, não se move.'],
+      hw: ({ r, W, D }) => [h('geo', Math.ceil((W + 600) * (D + 600) / 1e5) / 10), h('agr', 1)],
+      passos: ['Corta as réguas e trata os topos. Confirma com o fornecedor que o tratamento é adequado a hortícolas.', 'Aparafusa as réguas curtas a dois prumos de canto, começando pela fiada de baixo.', 'Une os dois lados com as réguas longas, fiada a fiada.', 'Encosta os apoios do fundo por dentro e aparafusa-os por fora, através das réguas longas de baixo. Aparafusa neles as réguas do fundo, com folga.', 'Forra com manta geotêxtil e agrafa-a abaixo do bordo.', 'Coloca o canteiro nivelado no sítio definitivo antes de encher. Cheio, não se move.'],
       nota: ({ W, r }) => W > 1500 && r > 3 ? { txt: 'Com este comprimento e altura, a terra empurra as réguas para fora. Junta um prumo a meio de cada lado longo.', mau: true } : null },
     { id: 'arrumo', cat: 'jardim', nome: 'Arrumo de alpendre', nivel: 3, horas: 12, ferr: ['serra', 'esquadria', 'berbequim', 'grampos'],
       desc: 'Móvel alto com prateleiras para lenha ou ferramentas. Tem topo plano: usa-o só em zona coberta.',
@@ -363,8 +363,8 @@ const Projetos = (() => {
         for (let i = 0; i < n; i++) { const z = 60 + Math.round(i * (H - 460) / (n - 1)); for (const y of [46, D - 75]) b('Apoio da prateleira', 'P50', 91, y, z, W - 182, 50, 70, 'x'); fila(91, W - 91, 120, 10, x => b('Régua da prateleira', 'D120', x, 21, z + 70, 120, D - 21, 21, 'y')); }
         b('Topo', 'CP18', 0, 0, H, W, D, 18, 'x');
       },
-      hw: ({ n, H }) => [h('p560', Math.floor((H + 6) / 126) * 12 + n * 28), h('p6120', n * 4), h('p450', 12), h('oleo', 3), h('buchas', 4)],
-      passos: ['Confirma que o sítio é coberto e que o chão está nivelado.', 'Corta tudo e trata os topos. Marca nos quatro prumos a altura das prateleiras.', 'Aparafusa os apoios entre os prumos, com parafusos de 120 mm e furo prévio.', 'Levanta o conjunto, confere o prumo e reveste as costas com calços de 6 mm. São elas que travam o móvel.', 'Reveste as laterais e monta as réguas das prateleiras.', 'Aparafusa o topo e aplica duas demãos de óleo em todas as faces.', 'Fixa o móvel à parede em dois pontos antes de o carregar.'] },
+      hw: ({ n, H }) => [h('oleo', 3), h('buchas', 4)],
+      passos: ['Confirma que o sítio é coberto e que o chão está nivelado.', 'Corta tudo e trata os topos. Marca nos quatro prumos a altura das prateleiras.', 'Aparafusa os apoios entre os prumos, com parafusos de 120 mm e furo prévio.', 'Levanta o conjunto, confere o prumo e reveste as costas com calços de 6 mm. São elas que travam o móvel.', 'Reveste as laterais e monta as réguas das prateleiras de baixo para cima, para teres espaço para a aparafusadora.', 'Aparafusa o topo e aplica duas demãos de óleo em todas as faces.', 'Fixa o móvel à parede em dois pontos antes de o carregar.'] },
     { id: 'bancada', cat: 'oficina', nome: 'Bancada de oficina', nivel: 2, horas: 8, ferr: ['serra', 'esquadria', 'berbequim', 'grampos'],
       desc: 'Pernas de 100 × 70, tampo duplo de 36 mm e prateleira inferior.',
       par: [['W', 'Largura', 1500, 1000, 2400], ['D', 'Profundidade', 650, 500, 800], ['H', 'Altura', 900, 750, 1000]],

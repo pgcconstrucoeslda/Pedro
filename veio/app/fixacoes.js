@@ -3,7 +3,7 @@
    Cada ligação: [passo (base 0), peça atravessada, peça que recebe, artigo, posições, opções]. As peças identificam-se pelo início do nome.
    Posições, por eixo do projeto (x, y, z): [margem, afastamento máximo] reparte ao longo do contacto; uma função (a, b, de, para, par) devolve
    as coordenadas; sem indicação fica ao centro. "diag: 12" põe dois em diagonal a 12 mm das arestas; "pts" dá pontos [u, v] relativos ao contacto.
-   Opções: se(de, para, par) filtra contactos; cola: a ligação vive da cola e o parafuso só aperta.
+   Opções: se(de, para, par) filtra contactos; quando(par) liga a regra só nalgumas variantes; via: atravessa também a peça igual que está por fora; cola: a ligação vive da cola e o parafuso só aperta.
    A quantidade de parafusos da lista de compras sai daqui. */
 const Fixacoes = (() => {
   const P = typeof Projetos !== 'undefined' ? Projetos : require('./projetos.js'), K = ['x', 'y', 'z'];
@@ -15,6 +15,13 @@ const Fixacoes = (() => {
   const perna2 = i => (a, b, de, para, par) => { const p = de.nome === 'Perna' ? de : para; return i.map(v => meio(p, 'y') < par.D / 2 ? p.y + p.dy - v : p.y + v); };
   /* Por cima da travessa de fixação, e as costas a meio desses pontos, para não se cruzarem */
   const trav = s => (a, b) => reparte(a, b, 62, s), entre = s => (a, b) => { const l = reparte(a, b, 62, s); return [a + 27, ...l.slice(1).map((v, i) => (v + l[i]) / 2), b - 27]; };
+  const esqt = n => ({ q: n * 4, art: 'p316', txt: `Esquadros do tampo: ${n}, com 4 parafusos de 16 mm em cada um, para não furarem o tampo de 18 mm.` }), dobras = n => ({ q: n * 4, art: 'p316', txt: 'Dobradiças de caneco: 4 parafusos de 16 mm em cada uma, pelos furos da própria dobradiça.' });
+  const ESQP = { q: 4, art: 'p316', txt: 'Esquadros da parede: 2 parafusos de 16 mm em cada um, no topo do móvel. O outro lado leva a bucha.' };
+  /* Estrutura leve: as travessas longas ficam para dentro das pernas, por isso os dois grupos de parafusos têm acesso */
+  const LEVE = [[1, 'Travessa curta', 'Perna', 'p450', { diag: 12 }], [2, 'Travessa curta', 'Travessa longa', 'p580', { z: a => [a + 14, a + 26] }]];
+  /* Exterior: os parafusos horizontais ficam abaixo da ponta dos que prendem as réguas de cima */
+  const baixo = (a, b) => [a + 20, b - 50], EXT = [[1, 'Travessa curta', 'Travessa longa', 'p560', { z: baixo }], [2, 'Travessa curta', 'Perna', 'p560', { y: (a, b, de, para, par) => para.y < 30 ? [a + 40, b - 15] : [a + 15, b - 40], z: baixo }], [2, 'Travessa longa', 'Apoio', 'p560', { z: baixo }, { quando: p => p.W > 732 }], [4, 'Régua', 'Travessa curta', 'p560', { y: [25, 70] }], [4, 'Régua', 'Apoio', 'p560', { y: [25, 70] }, { quando: p => p.W > 732 }]];
+  const eixo = z => 219 - (z - 315) * Math.tan(Math.PI / 12); // eixo das costas da poltrona de corda, como em projetos.js
   const FIX = {
     bancada: { l: [
       [1, 'Travessa curta', 'Travessa longa', 'p6120', { z: [18, 34] }],
@@ -70,6 +77,79 @@ const Fixacoes = (() => {
     estacao: { l: [[2, 'Mesa', 'Encosto', 'p450', { x: [60, 190] }], [3, 'Base', 'Apoio', 'p450', { y: [50, 180] }], [3, 'Mesa', 'Apoio', 'p450', { y: [85, 400] }]] },
     caixa: { l: [
       [2, 'Aba', 'Fundo', 'p440', { x: [50, 110] }], [3, 'Topo', 'Aba', 'p440', { z: [25, 80] }], [3, 'Topo', 'Fundo', 'p440', { y: [45, 100] }], [4, 'Topo', 'Pega', 'p440', {}]] },
+    /* Casa e jardim */
+    estante: { l: [
+      [3, 'Ilharga', 'Base e topo', 'p450', { y: [40, 110] }], [3, 'Ilharga', 'Prateleira', 'p450', { y: [40, 110] }],
+      [4, 'Costas', 'Ilharga', 'p316', { z: [50, 160] }], [4, 'Costas', 'Base e topo', 'p316', { x: [60, 180] }], [4, 'Costas', 'Prateleira', 'p316', { x: [60, 180] }]], extra: [ESQP] },
+    armario: { l: [
+      [1, 'Ilharga', 'Base e topo', 'p450', { y: [40, 110] }], [1, 'Ilharga', 'Prateleira', 'p450', { y: [40, 110] }],
+      [2, 'Costas', 'Ilharga', 'p316', { z: [50, 160] }], [2, 'Costas', 'Base e topo', 'p316', { x: [60, 180] }], [2, 'Costas', 'Prateleira', 'p316', { x: [60, 180] }]], extra: [dobras(4), ESQP] },
+    secretaria: { l: [[2, 'Ilharga', 'Travessa traseira', 'p450', { z: [40, 110] }], [2, 'Ilharga', 'Travessa frontal', 'p450', { z: [15, 30] }]], extra: [esqt(6)] },
+    cabeceira: { l: [
+      [1, 'Ilharga', 'Base e divisória', 'p440', { y: [45, 110] }], [2, 'Tampo', 'Ilharga', 'p440', { y: [45, 110] }],
+      [2, 'Costas', 'Ilharga', 'p316', { z: [50, 160] }], [2, 'Costas', 'Base e divisória', 'p316', { x: [60, 170] }], [2, 'Costas', 'Tampo', 'p316', { x: [60, 170] }],
+      [3, 'Lado da gaveta', 'Topo da gaveta', 'p440', { z: [20, 60] }], [3, 'Fundo da gaveta', 'Lado', 'p316', { y: [50, 130] }], [3, 'Fundo da gaveta', 'Topo', 'p316', { x: [50, 150] }],
+      [5, 'Topo da gaveta', 'Frente', 'p430', { x: [60, 300], z: [30, 40] }, { cola: 1 }]], extra: [{ q: 12, art: 'p316', txt: 'Corrediças: 3 parafusos de 16 mm em cada calha, pelos furos da própria corrediça.' }] },
+    centro: { l: [...LEVE, [4, 'Ripa', 'Travessa longa', 'p430', {}, { cola: 1 }]], extra: [esqt(6)] },
+    jantar: { l: [
+      [0, 'Tampo', 'Tampo', 'p430', { x: [40, 300], y: [40, 260] }, { cola: 1, se: (de, para) => de.z < para.z }],
+      [2, 'Travessa curta', 'Travessa longa', 'p6120', { z: [18, 34] }], [3, 'Perna', 'Travessa curta', 'p580', { y: perna2([15]), z: [18, 34] }], [4, 'Travessa longa', 'Apoio', 'p6120', { z: [18, 34] }]],
+      extra: [{ q: 40, art: 'p430', txt: 'Esquadros do tampo: 10, com 4 parafusos de 30 mm em cada um. O tampo tem 36 mm, por isso não o furam.' }] },
+    tamborete: { l: LEVE, extra: [esqt(4)] },
+    consola: { l: LEVE, extra: [esqt(6), { q: 2, art: 'p316', txt: 'Esquadro da parede: 2 parafusos de 16 mm por baixo do tampo. O lado da parede leva a bucha.' }] },
+    bancoentrada: { l: [
+      [1, 'Ilharga', 'Base', 'p450', { y: [45, 120] }], [1, 'Ilharga', 'Rodapé', 'p450', { z: [15, 30] }], [1, 'Base', 'Rodapé', 'p450', { x: [80, 280] }], [2, 'Base', 'Divisória', 'p450', { y: [45, 120] }],
+      [3, 'Assento', 'Ilharga', 'p450', { y: [45, 120] }], [3, 'Assento', 'Divisória', 'p450', { y: [45, 120] }],
+      [4, 'Costas', 'Ilharga', 'p316', { z: [50, 160] }], [4, 'Costas', 'Base', 'p316', { x: [60, 180] }], [4, 'Costas', 'Divisória', 'p316', { z: [50, 160] }]] },
+    bengaleiro: { l: [
+      [2, 'Lado', 'Prateleira dos sapatos', 'p450', { y: [45, 130] }], [2, 'Assento', 'Lado', 'p450', { y: [45, 130] }],
+      [3, 'Painel', 'Lado', 'p450', { z: [60, 170] }], [3, 'Painel', 'Assento', 'p450', { x: [60, 220] }], [3, 'Painel', 'Prateleira dos sapatos', 'p450', { x: [60, 220] }],
+      [4, 'Painel', 'Esquadro', 'p450', { z: (a, b) => [a + 70, b - 25] }], [4, 'Painel', 'Prateleira de cima', 'p450', { x: [80, 220] }], [4, 'Prateleira de cima', 'Esquadro', 'p450', { y: a => [a + 45, a + 95] }],
+      [5, 'Régua dos cabides', 'Painel', 'p320', { x: [40, 180], z: [20, 60] }, { cola: 1 }]], extra: [{ txt: 'Cabides: pelos furos do próprio cabide, com parafusos até 25 mm. A régua e o painel somam 30 mm.' }] },
+    espelho: { l: [
+      [2, 'Aro de trás, ao alto', 'Moldura ao alto', 'p330', { z: [40, 160] }, { cola: 1 }], [2, 'Aro de trás, deitado', 'Moldura deitada', 'p330', { x: [30, 150] }, { cola: 1 }], [2, 'Aro de trás, deitado', 'Moldura ao alto', 'p330', { x: [14, 24] }, { cola: 1 }],
+      [3, 'Moldura ao alto', 'Prateleira', 'p330', { x: (a, b, de) => de.x < 1 ? [a + 54, a + 80] : [b - 80, b - 54] }], [3, 'Moldura deitada', 'Prateleira', 'p330', { x: [40, 150] }], [3, 'Prateleira', 'Esquadro', 'p330', { y: a => [a + 12, a + 27] }]],
+      extra: [{ q: 8, art: 'p320', txt: 'Taliscas do espelho: 8, com um parafuso de 20 mm em cada uma, para dentro dos aros e nunca por cima do vidro.' }] },
+    candeeiro: { l: [
+      [1, 'Base', 'Poste', 'p6120', { diag: 18 }, { via: 1 }], [2, 'Braço', 'Poste', 'p6120', { diag: 18 }], [2, 'Poste', 'Escora', 'p580', { z: a => [a + 46] }], [2, 'Braço', 'Escora', 'p580', { x: (a, b) => [b - 46] }],
+      [3, 'Travessa da mesinha', 'Poste', 'p450', { diag: 12 }], [3, 'Base', 'Pé', 'p580', { diag: 15 }, { via: 1 }], [4, 'Tampo', 'Travessa', 'p450', { y: [40, 110] }], [4, 'Tampo', 'Pé', 'p450', { diag: 12 }]] },
+    discos: { l: [
+      [2, 'Ilharga e divisória', 'Prateleira', 'p450', { y: [45, 120] }], [3, 'Base e topo', 'Ilharga e divisória', 'p450', { y: [45, 120] }],
+      [3, 'Costas', 'Ilharga e divisória', 'p316', { z: [50, 150] }], [3, 'Costas', 'Base e topo', 'p316', { x: [60, 150] }], [3, 'Costas', 'Prateleira', 'p316', { x: [60, 150] }]], extra: [dobras(3)] },
+    tv: { l: [
+      [2, 'Base e topo', 'Pé', 'p580', { diag: 15 }], [3, 'Ilharga e divisória', 'Prateleira', 'p450', { y: [45, 120] }], [3, 'Base e topo', 'Ilharga e divisória', 'p450', { y: [45, 120] }],
+      [4, 'Costas', 'Ilharga e divisória', 'p316', { z: [50, 150] }], [4, 'Costas', 'Base e topo', 'p316', { x: [60, 180] }], [4, 'Costas', 'Prateleira', 'p316', { x: [60, 180] }]], extra: [dobras(4)] },
+    toalheiro: { l: [[3, 'Montante', 'Varão', 'p450', {}]] },
+    cabeceirasusp: { l: [
+      [1, 'Ilharga', 'Travessa', 'p450', { z: [20, 40] }], [2, 'Base e topo', 'Ilharga', 'p450', { y: [40, 110] }], [2, 'Base e topo', 'Travessa', 'p450', { x: (a, b) => [a + 70, b - 70] }],
+      [3, 'Base e topo', 'Divisória', 'p450', { y: [50, 120] }, { se: de => de.z < 1 }], [3, 'Travessa', 'Divisória', 'p450', { z: [20, 40] }]] },
+    especiarias: { l: [[1, 'Lado', 'Prateleira', 'p330', { y: [20, 52] }], [2, 'Lado', 'Resguardo', 'p330', { z: [12, 16] }], [2, 'Lado', 'Régua', 'p330', { z: [12, 16] }]] },
+    poltronacorda: { l: [
+      [1, 'Perna', 'Travessa lateral', 'p6120', { z: [18, 34] }], [1, 'Braço', 'Perna', 'p6120', { diag: 18 }], [2, 'Calço', 'Perna', 'p450', { y: [14, 32], z: a => [a + 29] }],
+      [3, 'Perna', 'Travessa do assento', 'p6120', { z: [18, 34] }], [3, 'Travessa lateral', 'Travessa do assento', 'p6120', { z: [18, 34] }], [4, 'Travessa do assento', 'Esticador', 'p580', { x: [15, 20], z: a => [a + 15] }],
+      [5, 'Montante', 'Travessa das costas', 'p6120', { pts: () => [[28.8, 56.7], [37.6, 23.9]] }], [5, 'Montante', 'Travessa lateral', 'p580', { abs: () => [297, 333].map(z => [eixo(z), z]) }], [5, 'Montante', 'Braço', 'p580', { abs: () => [-20, 20].map(d => [eixo(575) + d, 575]) }]],
+      extra: [{ q: 16, art: 'p430', txt: 'Esquadros da travessa de trás: 4 parafusos de 30 mm em cada um, sem acertar nos de 120 mm.' }] },
+    chaves: { l: [[1, 'Prateleira', 'Costas', 'p330', { x: [40, 160] }], [2, 'Costas', 'Esquadro', 'p330', { z: (a, b) => [b - 20] }]] },
+    engraxar: { l: [
+      [1, 'Tábua do lado', 'Tábua do topo', 'p330', { z: [20, 52] }, { quando: p => p.n === 1 }],
+      [1, 'Tábua do lado', 'Reforço', 'p330', { x: (a, b, de, para) => [para.x < 20 ? a + 28 : b - 28], z: [20, 60] }, { quando: p => p.n > 1 }], [2, 'Tábua do topo', 'Reforço', 'p330', { z: [20, 60] }, { quando: p => p.n > 1 }],
+      [p => p.n > 1 ? 3 : 2, 'Tábua do fundo', 'Tábua do lado', 'p330', { x: (a, b) => [a + 60, b - 60] }], [p => p.n > 1 ? 3 : 2, 'Tábua do fundo', 'Tábua do topo', 'p330', {}],
+      [p => p.n > 1 ? 4 : 3, 'Tábua do lado', 'Divisória', 'p330', { z: [20, 52] }],
+      [p => p.n > 1 ? 5 : 4, 'Travessa da tampa', 'Tábua da tampa', 'p320', { x: [20, 60] }, { cola: 1, quando: p => p.n === 1 && !p.a }], [p => p.n > 1 ? 5 : 4, 'Travessa da tampa', 'Tábua da tampa', 'p330', { y: [18, 45] }, { cola: 1, quando: p => p.n > 1 || !!p.a }],
+      [p => p.n > 1 ? 6 : 5, 'Tábua da tampa', 'Calço', 'p330', {}, { quando: p => !!p.a }], [p => p.n > 1 ? 6 : 5, 'Apoio', 'Calço', 'p330', { y: [12, 80] }, { quando: p => !!p.a }]] },
+    passaros: { l: [
+      [3, 'Lado', 'Frente', 'p330', { z: [20, 52] }], [3, 'Lado', 'Costas', 'p330', { z: [20, 52] }], [4, 'Lado', 'Fundo', 'p330', { y: [25, 60] }], [7, 'Régua de fixação', 'Frente e costas', 'p330', { z: [25, 60] }, { cola: 1 }], [7, 'Régua de fixação', 'Costas', 'p330', { z: [25, 60] }, { cola: 1 }]],
+      extra: [{ q: 8, art: 'p330', txt: 'Telhado: 4 parafusos de 30 mm por tábua, 2 de cada lado, a 21 mm da ponta, perpendiculares à tábua. Entram a meio da espessura dos lados.' }] },
+    banco: { l: EXT }, mesajardim: { l: EXT },
+    poltrona: { l: [
+      [1, 'Travessa lateral', 'Travessa do assento', 'p560', { z: baixo }], [2, 'Travessa lateral', 'Perna', 'p560', { y: (a, b, de, para) => para.nome === 'Perna traseira' ? [a + 39, b - 16] : [a + 16, b - 39], z: baixo }],
+      [3, 'Régua do assento', 'Travessa do assento', 'p560', { x: [25, 70] }], [4, 'Régua das costas', 'Perna', 'p560', { diag: 20 }], [5, 'Braço', 'Perna da frente', 'p560', { diag: 25 }]],
+      extra: [{ q: 8, art: 'p320', txt: 'Esquadros dos braços: um por baixo de cada braço, à face da perna traseira, com 4 parafusos de 20 mm.' }] },
+    horta: { l: [
+      [1, 'Régua curta', 'Prumo', 'p560', { diag: 25 }], [2, 'Régua longa', 'Prumo', 'p560', { pts: () => [[20, 45], [50, 75]] }], [3, 'Régua longa', 'Apoio', 'p560', { x: [60, 400] }], [3, 'Régua do fundo', 'Apoio', 'p560', { x: [25, 70] }]] },
+    arrumo: { l: [
+      [2, 'Prumo', 'Apoio', 'p6120', { y: (a, b) => [b - 18], z: [18, 34] }], [3, 'Régua de costas', 'Prumo', 'p560', { diag: 25 }], [4, 'Régua lateral', 'Prumo', 'p560', { pts: () => [[85, 30], [85, 90]] }],
+      [4, 'Régua da prateleira', 'Apoio', 'p560', { x: [25, 70], y: a => [a + 15] }], [5, 'Topo', 'Prumo', 'p450', { pts: () => [[20, 60], [50, 75]] }]] },
   };
   /* Altura da frente da caixa à esquerda, que já tapa a divisória quando a seguinte é aparafusada */
   function vizinha(par, para) { const al = [.45, .7, 1].map(f => Math.round(par.H * f)), i = para.nome.includes('médios') ? 0 : 1; return 18 + Math.round(al[i] * .6); }
@@ -79,21 +159,23 @@ const Fixacoes = (() => {
   function parafusos(t, par) {
     const f = FIX[t.id]; if (!f) return []; const ch = JSON.stringify(par), m = memo.get(t) || {}; if (m.ch === ch) return m.l;
     const cx = P.montar(t, par).caixas, l = [];
-    f.l.forEach(([passo, de, para, art, pos, op = {}]) => cx.forEach((a, i) => { if (a.nome.startsWith(de)) cx.forEach((b, j) => {
+    f.l.forEach(([ps, de, para, art, pos, op = {}]) => { if (op.quando && !op.quando(par)) return; const passo = typeof ps === 'function' ? ps(par) : ps; cx.forEach((a, i) => { if (a.nome.startsWith(de)) cx.forEach((b, j) => {
       if (i === j || !b.nome.startsWith(para) || op.se && !op.se(a, b, par)) return;
       for (let e = 0; e < 3; e++) {
         const k = K[e], lado = perto(a[k] + a['d' + k], b[k]) ? -1 : perto(a[k], b[k] + b['d' + k]) ? 1 : 0; if (!lado) continue;
         const o = K.filter(q => q !== k), r = o.map(q => [Math.max(a[q], b[q]), Math.min(a[q] + a['d' + q], b[q] + b['d' + q])]); if (r.some(([p, q]) => q - p < 3)) continue;
         let pts; if (pos.diag) pts = [[r[0][0] + pos.diag, r[1][1] - pos.diag], [r[0][1] - pos.diag, r[1][0] + pos.diag]];
+        else if (pos.abs) pts = pos.abs(par);
         else if (pos.pts) pts = pos.pts(par).map(p => [r[0][0] + p[0], r[1][0] + p[1]]);
         else { const [U, V] = o.map((q, n) => { const s = pos[q]; return typeof s === 'function' ? s(...r[n], a, b, par) : s ? reparte(...r[n], ...s) : [(r[n][0] + r[n][1]) / 2]; }); pts = U.flatMap(u => V.map(v => [u, v])); }
-        const n = [0, 0, 0]; n[e] = lado; for (const [u, v] of pts) { const p = [0, 0, 0]; p[e] = lado > 0 ? a[k] + a['d' + k] : a[k]; p[K.indexOf(o[0])] = u; p[K.indexOf(o[1])] = v; l.push({ passo, art, d: DIM[art][0], L: DIM[art][1], p, n, de: i, para: j, atravessa: a['d' + k], cola: !!op.cola }); }
+        const n = [0, 0, 0]; n[e] = lado; for (const [u, v] of pts) { const p = [0, 0, 0]; p[e] = lado > 0 ? a[k] + a['d' + k] : a[k]; p[K.indexOf(o[0])] = u; p[K.indexOf(o[1])] = v; if (op.via) { const c = cx.findIndex((q, h) => h !== i && q.nome === a.nome && perto(lado > 0 ? q[k] : q[k] + q['d' + k], p[e])), q = cx[c]; p[e] += lado * q['d' + k]; l.push({ passo, art, d: DIM[art][0], L: DIM[art][1], p, n, de: c, via: i, para: j, atravessa: a['d' + k] + q['d' + k], cola: !!op.cola }); }
+          else l.push({ passo, art, d: DIM[art][0], L: DIM[art][1], p, n, de: i, para: j, atravessa: a['d' + k], cola: !!op.cola }); }
         break;
       }
-    }); }));
+    }); }); });
     memo.set(t, { ch, l }); return l;
   }
-  const contar = (t, par) => { const c = {}; parafusos(t, par).forEach(s => c[s.art] = (c[s.art] || 0) + 1); (FIX[t.id].extra || []).forEach(x => c[x.art] = (c[x.art] || 0) + x.q); return c; };
+  const contar = (t, par) => { const c = {}; parafusos(t, par).forEach(s => c[s.art] = (c[s.art] || 0) + 1); (FIX[t.id].extra || []).filter(x => x.art).forEach(x => c[x.art] = (c[x.art] || 0) + x.q); return c; };
   for (const t of P.lista) if (FIX[t.id]) { const antes = t.hw; t.hw = par => [...Object.entries(contar(t, par)).sort((a, b) => b[0].localeCompare(a[0])).map(([a, q]) => P.ferragem(a, q)), ...antes(par)]; }
 
   /* Plano de furação: cada face furada, vista de fora. u cresce para a direita do papel e v para cima */
@@ -107,7 +189,7 @@ const Fixacoes = (() => {
       const cont = a.pol && a.eixo === K[e] ? a.pol.map(p => { const o = K.filter(k => k !== a.eixo); return [pu(a[K[eu]] + p[o.indexOf(K[eu])]), pv(a[K[ev]] + p[o.indexOf(K[ev])])]; }) : [[0, 0], [w, 0], [w, h], [0, h]];
       const rec = [...new Set(q.map(s => s.para))].map(j => { const b = cx[j], x = [pu(b[K[eu]]), pu(b[K[eu]] + b['d' + K[eu]])].sort((m, n) => m - n), y = [pv(b[K[ev]]), pv(b[K[ev]] + b['d' + K[ev]])].sort((m, n) => m - n); return { nome: b.nome, x: x.map(v => Math.min(w, Math.max(0, v))), y: y.map(v => Math.min(h, Math.max(0, v))) }; });
       const pt = q.map(s => [pu(s.p[eu]), pv(s.p[ev])]), ass = (fu, fv) => pt.map(([u, v]) => [Math.round((fu ? w - u : u) * 2), Math.round((fv ? h - v : v) * 2)].join()).sort().join(';') + `|${Math.round(w)}|${Math.round(h)}`, ch = [passo, a.nome, art].join('|');
-      const ig = sai.find(x => x.ch === ch && [0, 1, 2, 3].some(k => ass(k & 1, k & 2) === x.ass)); if (ig) { ig.q++; if (ig.ass !== ass(0, 0)) ig.esp = true; continue; }
+      const ig = sai.find(x => x.ch === ch && (cima === 'cima' ? [0, 1] : [0, 1, 2, 3]).some(k => ass(k & 1, k & 2) === x.ass)); if (ig) { ig.q++; if (ig.ass !== ass(0, 0)) ig.esp = true; continue; }
       sai.push({ ch, ass: ass(0, 0), passo: +passo, i: a.i, nome: a.nome, mat: a.mat, art, d: q[0].d, L: q[0].L, atravessa: q[0].atravessa, vista, cima, direita, w, h, cont, rec, pt, q: 1 });
     }
     return sai.sort((a, b) => a.passo - b.passo || a.i - b.i);

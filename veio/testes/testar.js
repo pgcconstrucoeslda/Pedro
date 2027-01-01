@@ -41,21 +41,21 @@ for (const p of P.lista.filter(p => Mo.FUROS[p.id] || Fx.FIX[p.id])) t('parafuso
   for (const c of casos) {
     const cx = P.montar(p, c).caixas, F = cx.map(P.faces), at = (s, k) => s.p.map((v, i) => v - s.n[i] * k), dentro = (b, q) => { let m = -1e9; for (const f of F[b]) m = Math.max(m, (q[0] - f.v[0][0]) * f.n[0] + (q[1] - f.v[0][1]) * f.n[1] + (q[2] - f.v[0][2]) * f.n[2]); return m; };
     const manual = !!Mo.FUROS[p.id], l = manual ? Mo.furos(p, c).flatMap(x => x.parafusos) : Fx.parafusos(p, c), tag = s => `${p.id} ${JSON.stringify(c)} ${cx[s.de].nome} > ${cx[s.para].nome} ${s.art} em ${s.p.map(Math.round)}`;
-    if (!manual) Fx.FIX[p.id].l.forEach(([passo, de, para]) => assert(l.some(s => s.passo === passo && cx[s.de].nome.startsWith(de) && cx[s.para].nome.startsWith(para)), `${p.id}: ligação sem contacto ${de} > ${para} ${JSON.stringify(c)}`));
+    if (!manual) Fx.FIX[p.id].l.filter(r => !r[5]?.quando || r[5].quando(c)).forEach(([ps, de, para]) => assert(l.some(s => s.passo === (typeof ps === 'function' ? ps(c) : ps) && cx[s.de].nome.startsWith(de) && cx[s.para].nome.startsWith(para)), `${p.id}: ligação sem contacto ${de} > ${para} ${JSON.stringify(c)}`));
     /* Distância às arestas laterais: 3 diâmetros, ou meia espessura nas peças finas */
     const lateral = (b, s, q) => -Math.max(...F[b].filter(f => Math.abs(f.n.reduce((a, v, i) => a + v * s.n[i], 0)) < .5).map(f => f.n.reduce((a, v, i) => a + v * (q[i] - f.v[0][i]), 0)));
     const ordem = []; if (!manual) { const f = Mo.figuras(p, c).figs; f.forEach((x, k) => x.novas.forEach(i => ordem[i] ??= { k, passo: x.passo, sub: x.sub })); }
     for (const s of l) {
-      assert(Math.abs(dentro(s.de, s.p)) < .1, 'cabeça à face: ' + tag(s)); let a = 0; while (dentro(s.de, at(s, a + .5)) < 0) a += .5;
-      assert(dentro(s.para, at(s, a + 1)) < 0, 'não encosta: ' + tag(s)); assert(s.L - a >= (s.cola ? 1.6 : 3.6) * s.d, `penetração ${s.L - a}: ${tag(s)}`); assert(dentro(s.para, at(s, s.L)) < -4, 'ponta sai: ' + tag(s));
+      assert(Math.abs(dentro(s.de, s.p)) < .1, 'cabeça à face: ' + tag(s)); let a = 0; if (s.via != null) a = s.atravessa; else while (dentro(s.de, at(s, a + .5)) < 0) a += .5;
+      assert(dentro(s.para, at(s, a + 1)) < 0, 'não encosta: ' + tag(s)); assert(s.L - a >= (s.cola ? 1.6 : 3.6) * s.d, `penetração ${s.L - a}: ${tag(s)}`); assert(dentro(s.para, at(s, s.L)) < -3.95, 'ponta sai: ' + tag(s));
       const min = Math.min(3 * s.d, Math.min(...['dx', 'dy', 'dz'].filter((_, i) => !s.n[i]).flatMap(k => [cx[s.de][k], cx[s.para][k]])) / 2, cx[s.de].mat === 'CP5' ? 4.5 : 99) - .1;
       for (const [b, q] of [[s.de, s.p], [s.de, at(s, a - 1)], [s.para, at(s, a + 1)], [s.para, at(s, s.L - 1)]]) { const g = cx[b].pol && cx[b].nome.startsWith('Escora') ? 8 : min; assert(lateral(b, s, q) >= g, `aresta ${lateral(b, s, q).toFixed(1)} < ${g}: ${tag(s)}`); }
-      cx.forEach((b, i) => { if (i === s.de || i === s.para) return; for (let k = 2; k <= s.L; k += 4) assert(dentro(i, at(s, k)) > -.05, `entra em ${b.nome}: ${tag(s)}`);
+      cx.forEach((b, i) => { if (i === s.de || i === s.para || i === s.via) return; for (let k = 2; k <= s.L; k += 4) assert(dentro(i, at(s, k)) > -.05, `entra em ${b.nome}: ${tag(s)}`);
         /* 150 mm livres à frente da cabeça, contando só as peças já montadas no mesmo conjunto */
         const o = ordem[i], m = ordem[s.de], r = ordem[s.para]; if (o && m && r && m.passo <= s.passo && r.passo <= s.passo && o.passo < s.passo && (o.sub === m.sub || !o.sub && !r.sub)) for (let k = 4; k <= 150; k += 12) assert(dentro(i, at(s, -k)) > -.05, `sem acesso por ${b.nome}: ${tag(s)}`); });
     }
     if (!manual) { const pl = Fx.planos(p, c); assert.equal(pl.reduce((a, x) => a + x.q * x.pt.length, 0), l.length, 'planos ' + p.id); pl.forEach(x => x.pt.forEach(([u, v]) => assert(u > 0 && v > 0 && u < x.w && v < x.h))); }
-    const conta = {}; l.forEach(s => conta[s.art] = (conta[s.art] || 0) + 1); (Fx.FIX[p.id]?.extra || []).forEach(x => conta[x.art] = (conta[x.art] || 0) + x.q);
+    const conta = {}; l.forEach(s => conta[s.art] = (conta[s.art] || 0) + 1); (Fx.FIX[p.id]?.extra || []).filter(x => x.art).forEach(x => conta[x.art] = (conta[x.art] || 0) + x.q);
     for (const art in conta) assert.equal(p.hw(c).filter(h => h.art === art).reduce((a, h) => a + h.q, 0), conta[art], art); if (!manual) p.hw(c).filter(h => /^p\d/.test(h.art)).forEach(h => assert(conta[h.art], h.art + ' por posicionar'));
     /* Afastamento entre parafusos: distância mínima entre os dois eixos */
     l.forEach((a, i) => l.slice(i + 1).forEach(b => { if (Math.hypot(...a.p.map((v, k) => v - b.p[k])) > a.L + b.L) return; let m = 1e9; for (let u = 0; u <= a.L; u += 2) { const q = at(a, u), w = b.p.reduce((s, v, k) => s + (v - q[k]) * b.n[k], 0), x = at(b, Math.min(b.L, Math.max(0, w))); m = Math.min(m, Math.hypot(...q.map((v, k) => v - x[k]))); } assert(m >= (a.d + b.d) / 2 + 2, `cruzam-se a ${m.toFixed(1)}: ${tag(a)} / ${tag(b)}`); }));

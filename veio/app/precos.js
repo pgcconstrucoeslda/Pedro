@@ -53,6 +53,10 @@ const Precos = (() => {
     meca: { nome: 'Mecanismo de relógio com ponteiros, rosca de 18 mm', un: 'un', emb: 1, preco: 19, est: true },
     pregos: { nome: 'Pregos finos 1,5 × 25 mm', un: 'un', emb: 200, preco: 3, est: true },
     gancho: { nome: 'Ganchos de rosca pequenos', un: 'un', emb: 10, preco: 3, est: true },
+    cabide: { nome: 'Cabide de parede preto, 1 gancho', un: 'un', emb: 1, preco: 5.75, ref: '90572163', url: S + 'cabide-preto-soul-90572163.html' },
+    espelho: { nome: 'Espelho liso de 4 mm à medida', un: 'dm²', emb: 1, preco: 1.24, ref: '16622991', url: S + 'espelho-a-medida-liso-4mm-16622991.html' },
+    suspe: { nome: 'Cabo E27 de 1,8 m com interruptor e ficha', un: 'un', emb: 1, preco: 15.5, ref: '78588389', url: S + 'kit-de-tomada-e27-preto-com-cabo-textil-preto-de-1-8m-interruptor-e-ficha-78588389.html' },
+    abajur: { nome: 'Abajur leve até 250 mm', un: 'un', emb: 1, preco: 12, est: true },
     pano: { nome: 'Luz LED a pilhas', un: 'un', emb: 1, preco: 5, est: true },
   };
   const fonte = x => x.est ? 'Estimativa, sem preço encontrado' : `Leroy Merlin, ${x.ref ? 'ref. ' + x.ref + ', ' : ''}visto em ${DATA}`;

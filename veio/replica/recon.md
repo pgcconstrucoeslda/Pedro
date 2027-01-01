@@ -98,3 +98,23 @@ Fonte: https://apps.apple.com/us/app/skillwood-diy-crafts/id6797011332. A lista 
 Funções que a SkillWood anuncia e a Veio não tem: avaliação do valor de peças, guia de reparação por foto, criação de projeto por texto, exportação DXF, calculadora de flecha independente, cursos e artigos.
 
 Preço novo: corda de polipropileno 6 mm, 20 m, 6,29 euros (ref. 89112716). Mecanismo de relógio, pregos finos e ganchos são estimativas.
+
+## Anúncio da SkillWood "12+ home projects" (captura do utilizador, 2027-01-01)
+Só as ideias foram aproveitadas.
+
+| anúncio | na Veio |
+| --- | --- |
+| Spice rack | Porta-especiarias de parede |
+| Candle holders | Conjunto de castiçais |
+| Wood vase | Vaso de ripas |
+| Entryway bench | Banco de entrada com sapateira |
+| Hall tree | Bengaleiro com banco |
+| Console table | Consola de entrada |
+| Mirror + shelf | Espelho com prateleira |
+| Floor lamp | Candeeiro de pé com mesinha |
+| Record cabinet | Móvel para discos |
+| Media console | Móvel de TV |
+| Towel ladder | Escada para toalhas |
+| Nightstand | Mesa de cabeceira suspensa (a de chão já existia) |
+
+Preços novos: cabide 5,75 euros (ref. 90572163), espelho à medida 124 euros/m² (ref. 16622991, indicado como esgotado no índice), cabo E27 15,50 euros (ref. 78588389). O abajur é estimativa.

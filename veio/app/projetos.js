@@ -635,12 +635,25 @@ const Projetos = (() => {
     for (const p of ar(A)) for (const q of ar(B)) { const n = cruz(p, q), m = Math.hypot(...n); if (m > 1e-6) ns.push(n.map(x => x / m)); }
     return ns.map(n => { const [p, q] = V.map(l => { const d = l.map(x => x[0] * n[0] + x[1] * n[1] + x[2] * n[2]); return [Math.min(...d), Math.max(...d)]; }); return { n, ab: q[0] - p[1], ba: p[0] - q[1] }; });
   };
+  const explodir = (caixas, e) => {
+    const lim = a => [Math.min(...caixas.map(c => c[a])), Math.max(...caixas.map(c => c[a] + c['d' + a]))], cen = ['x', 'y', 'z'].map(a => (lim(a)[0] + lim(a)[1]) / 2);
+    return caixas.map(c => { const o = { ...c }; ['x', 'y', 'z'].forEach((a, i) => o[a] += (c[a] + c['d' + a] / 2 - cen[i]) * e); return o; });
+  };
+  /* Ordem de desenho, de trás para a frente, na vista axonométrica */
+  const ordenar = cx => {
+    const E = .05, reto = (a, b) => a.x + a.dx <= b.x + E || a.y + a.dy <= b.y + E || a.z + a.dz <= b.z + E;
+    const tras = (a, b) => a.pol || b.pol ? folgas(a, b).some(f => { const d = f.n[0] + f.n[1] + f.n[2]; return (d > 1e-6 && f.ab >= -E) || (d < -1e-6 && f.ba >= -E); }) : reto(a, b);
+    const iv = (c, a, b) => { if (!c.pol) return [c[a] - c[b] - c['d' + b], c[a] + c['d' + a] - c[b]]; const K = { x: 0, y: 1, z: 2 }, f = faces(c), l = [...f[0].v, ...f[1].v].map(p => p[K[a]] - p[K[b]]); return [Math.min(...l), Math.max(...l)]; }, toca = (p, q) => [['x', 'y'], ['x', 'z'], ['y', 'z']].every(([a, b]) => { const u = iv(p, a, b), v = iv(q, a, b); return u[0] < v[1] - E && v[0] < u[1] - E; });
+    const n = cx.length, antes = cx.map(() => []); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (toca(cx[i], cx[j])) { if (tras(cx[i], cx[j])) antes[j].push(i); else if (tras(cx[j], cx[i])) antes[i].push(j); }
+    const ordem = [], v = new Set(), vis = i => { if (v.has(i)) return; v.add(i); antes[i].forEach(vis); ordem.push(cx[i]); }; cx.forEach((_, i) => vis(i));
+    return ordem;
+  };
   const material = id => { const { cor, est, ...m } = MAT[id]; return { id, ...m, conf: false }; };
   const artigo = (id, q) => ({ ...h(id, q), conf: false });
   const base = t => Object.fromEntries(t.par.map(p => [p[0], p[2]]));
   /* Obras guardadas antes de um projeto ganhar parâmetros mantêm o desenho com que foram criadas */
   const completo = (t, par) => ({ ...base(t), ...t.antes, ...par });
   const passos = (t, par) => typeof t.passos === 'function' ? t.passos(par) : t.passos;
-  return { MAT, FERR, CAT, completo, passos, faces, folgas, lista, gerar, base, material, artigo, de: id => lista.find(t => t.id === id) };
+  return { MAT, FERR, CAT, completo, passos, faces, folgas, explodir, ordenar, lista, gerar, base, material, artigo, de: id => lista.find(t => t.id === id) };
 })();
 if (typeof module !== 'undefined') module.exports = Projetos;

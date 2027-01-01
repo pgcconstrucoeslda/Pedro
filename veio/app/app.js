@@ -43,13 +43,7 @@ let tAviso; function avisar(t, acao, f) { const a = $('#aviso'); a.textContent =
 const iso = (x, y, z) => [(x - y) * .866, (x + y) * .5 - z];
 function tom(c, f) { return '#' + [1, 3, 5].map(i => Math.round(parseInt(c.slice(i, i + 2), 16) * f).toString(16).padStart(2, '0')).join(''); }
 function desenho(caixas, e, letras) {
-  const lim = a => [Math.min(...caixas.map(c => c[a])), Math.max(...caixas.map(c => c[a] + c['d' + a]))], cen = ['x', 'y', 'z'].map(a => (lim(a)[0] + lim(a)[1]) / 2);
-  const cx = caixas.map(c => { const o = { ...c };['x', 'y', 'z'].forEach((a, i) => o[a] += (c[a] + c['d' + a] / 2 - cen[i]) * e); return o; });
-  const E = .05, reto = (a, b) => a.x + a.dx <= b.x + E || a.y + a.dy <= b.y + E || a.z + a.dz <= b.z + E;
-  const tras = (a, b) => a.pol || b.pol ? Projetos.folgas(a, b).some(f => { const d = f.n[0] + f.n[1] + f.n[2]; return (d > 1e-6 && f.ab >= -E) || (d < -1e-6 && f.ba >= -E); }) : reto(a, b);
-  const iv = (c, a, b) => { if (!c.pol) return [c[a] - c[b] - c['d' + b], c[a] + c['d' + a] - c[b]]; const K = { x: 0, y: 1, z: 2 }, f = Projetos.faces(c), l = [...f[0].v, ...f[1].v].map(p => p[K[a]] - p[K[b]]); return [Math.min(...l), Math.max(...l)]; }, toca = (p, q) => [['x', 'y'], ['x', 'z'], ['y', 'z']].every(([a, b]) => { const u = iv(p, a, b), v = iv(q, a, b); return u[0] < v[1] - E && v[0] < u[1] - E; });
-  const n = cx.length, antes = cx.map(() => []); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (toca(cx[i], cx[j])) { if (tras(cx[i], cx[j])) antes[j].push(i); else if (tras(cx[j], cx[i])) antes[i].push(j); }
-  const ordem = [], v = new Set(), vis = i => { if (v.has(i)) return; v.add(i); antes[i].forEach(vis); ordem.push(cx[i]); }; cx.forEach((_, i) => vis(i));
+  const ordem = Projetos.ordenar(Projetos.explodir(caixas, e));
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const P = (...a) => { const [x, y] = iso(...a); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); return x.toFixed(1) + ',' + y.toFixed(1); };
   const rot = {}; let s = '';
   for (const c of ordem) {
@@ -75,7 +69,7 @@ function vProjetos() {
   const t = Projetos.de(tpl), guardada = obras[ativa]?.tpl === tpl ? obras[ativa] : null;
   vista.innerHTML = `<section class="band faia"><div class="duas"><div class="pilha"><h1>${t.nome}</h1><p>${t.desc} ${NIVEL[t.nivel]}, cerca de ${t.horas} horas.</p>
   <div class="pilha">${t.par.map(([id, l, , a, b, cont]) => { const n = !!cont, f = n ? 1 : k(); return `<div class="par"><span id="l-${id}">${l}${n ? '' : ` (${prefs.un})`}</span><input type="range" id="r-${id}" data-par="${id}" data-f="${f}" min="${a / f}" max="${b / f}" step="${n ? 1 : 10 / f}" value="${par[id] / f}" aria-labelledby="l-${id}"><input type="number" id="n-${id}" data-par="${id}" data-f="${f}" min="${a / f}" max="${b / f}" value="${par[id] / f}" aria-labelledby="l-${id}"></div>`; }).join('')}</div>
-  <div id="nota"></div><div class="linha"><button class="p" data-a="criar">Criar obra com estas medidas</button></div></div>
+  <div id="nota"></div><div class="linha"><button class="p" data-a="criar">Criar obra com estas medidas</button><button data-a="montagem">Guardar instruções (PDF)</button></div></div>
   <div class="pilha fig"><div id="des"></div><label>Separar as peças<input type="range" id="explode" min="0" max="100" value="${explode}"></label></div></div></section>
   <section class="band clara"><div class="pilha"><div class="linha entre"><h2>Escolhe um projeto</h2><div class="linha"><label class="c"><input type="checkbox" id="f-minhas" ${prefs.soMinhas ? 'checked' : ''}>Só com as minhas ferramentas</label><label style="width:190px"><select id="f-cat" aria-label="Tipo de projeto"><option value="">Todos os tipos</option>${Object.entries(Projetos.CAT).map(([i, n]) => `<option value="${i}" ${i === prefs.cat ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label style="width:170px"><select id="f-nivel" aria-label="Nível máximo">${['Todos os níveis', 'Até iniciante', 'Até intermédio', 'Até avançado'].map((x, i) => `<option value="${i}" ${i === prefs.nivel ? 'selected' : ''}>${x}</option>`).join('')}</select></label></div></div>
   <div class="fila" id="fila">${cartoes()}</div><details ${prefs.soMinhas ? 'open' : ''}><summary>As minhas ferramentas</summary><div class="linha" style="gap:0 24px">${Object.entries(Projetos.FERR).map(([i, n]) => `<label class="c"><input type="checkbox" id="fe-${i}" data-ferr="${i}" ${prefs.ferr.includes(i) ? 'checked' : ''}>${n}</label>`).join('')}</div></details></div></section>
@@ -220,7 +214,7 @@ function pdf(o) {
   if (t) { y += 6; cab(20); tx('Montagem', 14, 14, 1); y += 6; Projetos.passos(t, Projetos.completo(t, o.par)).forEach((s, i) => { d.setFont('helvetica', 'normal'); d.setFontSize(10); const l = d.splitTextToSize(T(`${i + 1}. ${s}`), 180); cab(l.length * 5); d.text(l, 14, y); y += l.length * 5 + 1; }); }
   return d.output('arraybuffer');
 }
-async function exportar(t) { avisar('A preparar o ficheiro…'); const o = obra(); try { if (t === 'xlsx') { await carregar('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'); await entregar(nomeFich(o, '.xlsx'), livro(o)); } else { await carregar('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'); await entregar(nomeFich(o, '.pdf'), pdf(o)); } } catch (e) { console.warn(e); avisar('Não foi possível criar o ficheiro. Verifica a ligação e tenta de novo.'); } }
+async function exportar(t) { avisar('A preparar o ficheiro…'); const o = obra(); try { if (t === 'xlsx') { await carregar('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'); await entregar(nomeFich(o, '.xlsx'), livro(o)); } else if (t === 'montagem') { const q = Projetos.de(tpl), m = { ...par }; await carregar('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'); await entregar(nomeFich({ nome: q.nome + ' montagem' }, '.pdf'), Montagem.pdf(window.jspdf.jsPDF, q, m, Motor.letra)); } else { await carregar('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'); await entregar(nomeFich(o, '.pdf'), pdf(o)); } } catch (e) { console.warn(e); avisar('Não foi possível criar o ficheiro. Verifica a ligação e tenta de novo.'); } }
 
 /* Navegação e eventos */
 const aba = () => VISTAS.some(v => v[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'projetos';
@@ -244,7 +238,7 @@ const ACOES = {
   conf: v => { const o = mudou(), x = o[v[0] === 'm' ? 'mats' : 'ferr'][+v.slice(1)]; x.conf = !x.conf; pintaOrc(); },
   aplicar: () => { const o = mudou(); let n = 0; for (const [l, B, c] of [[o.mats, Precos.MAT, 'id'], [o.ferr, Precos.ART, 'art']]) for (const x of l) { const b = B[x[c]]; if (!b) continue; const y = comBase({ preco: b.preco, fonte: b.fonte, conf: x.conf && x.preco === b.preco }, x[c]); if (x.preco !== y.preco) n++; Object.assign(x, y); if (c === 'art' && !x.emb) x.emb = b.emb; } vOrc(); avisar(n ? `${n} preços atualizados nesta obra.` : 'Esta obra já usa os preços da base.'); },
   repor: v => { delete prefs.precos[v]; guardar('prefs'); $('#base').innerHTML = linhasBase(); },
-  xlsx: () => exportar('xlsx'), pdf: () => exportar('pdf'), identificar,
+  montagem: () => exportar('montagem'), xlsx: () => exportar('xlsx'), pdf: () => exportar('pdf'), identificar,
   ficha: v => { filtro = { q: '', uso: '' }; ir('madeiras'); setTimeout(() => $('#m-' + v)?.scrollIntoView(), 60); },
   'tira-id': v => { const x = ids[v]; delete ids[v]; guardar(v); vIdent(); avisar('Identificação apagada.', 'Anular', () => { ids[v] = x; guardar(v); mostrar(); }); },
   copiar: async () => { const o = obra(), r = Motor.orcamento(o, Motor.planear(o)), tx = [o.nome, ...r.mats.filter(m => m.q).map(m => { const s = o.mats.find(q => q.id === m.id); return `${m.q} × ${m.nome}, ${s.L}${s.tipo === 'painel' ? ' × ' + s.W : ''} mm`; }), ...r.ferr.filter(f => +f.q).map(f => `${f.compra} × ${f.nome}${f.emb > 1 ? ` (embalagem de ${f.emb})` : ''}`)].join('\n'); try { await navigator.clipboard.writeText(tx); avisar('Lista de compras copiada.'); } catch { avisar('O navegador não deixou copiar.'); } },

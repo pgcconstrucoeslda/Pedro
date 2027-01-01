@@ -3,6 +3,7 @@ Aplicação web original, com funções equivalentes às da WoodSense (ver `repl
 
 - `app/motor.js`: otimização de corte, verificação e orçamento
 - `app/projetos.js`: projetos paramétricos (a lista de peças sai da geometria 3D)
+- `app/montagem.js`: instruções ilustradas em PDF (que peças entram em cada passo, por que lado, vistas à escala)
 - `app/precos.js`: base de preços Leroy Merlin, com referência, ligação e data
 - `app/madeiras.js`: fichas de espécies
 - `app/app.js`, `estilo.css`, `index.html`: interface

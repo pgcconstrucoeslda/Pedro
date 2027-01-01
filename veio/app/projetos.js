@@ -3,7 +3,7 @@
 const Projetos = (() => {
   const MAT = Precos.MAT, ART = Precos.ART;
   const FERR = { serra: 'Serra circular ou de calha', esquadria: 'Serra de esquadria', tico: 'Serra tico-tico', berbequim: 'Berbequim / aparafusadora', lixadora: 'Lixadora', grampos: 'Grampos', plaina: 'Plaina' };
-  const CAT = { interior: 'Casa', jardim: 'Jardim', oficina: 'Oficina', criancas: 'Crianças', festas: 'Épocas e presentes' };
+  const CAT = { interior: 'Casa', jardim: 'Jardim', oficina: 'Oficina', criancas: 'Crianças', festas: 'Épocas e presentes', jogos: 'Jogos e artesanato' };
   const h = (art, q, nome) => { const { est, ...a } = ART[art]; return { art, ...a, nome: nome || a.nome, q }; };
   const fila = (ini, fim, larg, folga, f) => { const e = fim - ini, n = Math.max(1, Math.floor((e + folga) / (larg + folga))), g = n > 1 ? (e - n * larg) / (n - 1) : 0; for (let i = 0; i < n; i++) f(n > 1 ? ini + i * (larg + g) : ini + (e - larg) / 2); };
   /* Tampo de réguas de deck sobre estrutura de exterior: serve o banco e a mesa */
@@ -21,6 +21,7 @@ const Projetos = (() => {
     for (const x of [30, W - 74]) for (const y of [30, D - 74]) b('Perna', 'P44', x, y, 0, 44, 44, t, 'z');
     for (const z of [baixo, t - 44]) { for (const x of [74, W - 101]) b('Travessa curta', 'R27', x, 30, z, 27, D - 60, 44, 'y'); for (const y of [30, D - 57]) b('Travessa longa', 'R27', 101, y, z, W - 202, 27, 44, 'x'); }
   };
+  const costas = z => 219 - (z - 315) * Math.tan(Math.PI / 12); // eixo das costas da poltrona, a 15° da vertical
   const vagas = W => Math.floor((W - 36 - 75) / 120);
   const calcos = (b, W, D, r = 0) => { for (const x of [r, W - 120 - r]) for (const y of [r, D - 120 - r]) b('Calço do rodízio', 'CP18', x, y, 0, 120, 120, 18, 'x'); };
   const ACAB = 'Lixa com grão 120 e depois 180, limpa o pó e aplica duas demãos de acabamento.';
@@ -98,6 +99,81 @@ const Projetos = (() => {
       build({ W, H }, b) { b('Assento', 'CP18', 0, 0, H - 18, W, W, 18, 'x'); leve(b, W, W, H - 18, 120); },
       hw: () => [h('p450', 32), h('p316', 16), h('esq', 4), h('cola', 1), h('verniz', 1)],
       passos: ['Corta as quatro pernas de uma vez, com um batente na serra.', 'Cola e aparafusa as travessas curtas à face interior das pernas.', 'Une as duas laterais com as travessas longas e confere a esquadria.', 'Põe o banco numa superfície plana e corrige a perna que oscilar.', 'Fixa o assento por baixo com esquadros e arredonda os cantos.', ACAB + ' Experimenta a estabilidade antes de usar, sobretudo na altura de balcão.'] },
+    { id: 'poltronacorda', cat: 'interior', nome: 'Poltrona com assento de corda', nivel: 3, horas: 20, ferr: ['esquadria', 'berbequim', 'lixadora', 'grampos'],
+      desc: 'Estrutura de pinho, costas inclinadas a 15° e assento e costas em corda enrolada e entrelaçada.',
+      par: [['W', 'Largura', 700, 640, 780], ['D', 'Profundidade', 700, 660, 760], ['H', 'Altura das costas', 880, 820, 950]],
+      build({ W, D, H }, b) {
+        for (const e of [0, 1]) {
+          const X = (x, d) => e ? W - x - d : x; for (const y of [0, D - 70]) b('Perna', 'P50', X(20, 50), y, 0, 50, 70, 550, 'z'); b('Braço', 'P50', X(0, 70), 0, 550, 70, D, 50, 'y'); b('Travessa lateral', 'P50', X(20, 50), 70, 280, 50, D - 140, 70, 'y');
+          b('Calço da travessa da frente', 'R27', X(70, 27), D - 65, 286, 27, 60, 44, 'y');
+          b.poli('Montante das costas', 'P50', 'x', X(70, 50), 50, [[costas(260) - 36.235, 260], [costas(H) - 36.235, H], [costas(H) + 36.235, H], [costas(260) + 36.235, 260]]);
+        }
+        b('Travessa do assento', 'P50', 70, D - 60, 330, W - 140, 50, 70, 'x'); b('Travessa do assento', 'P50', 70, 120, 280, W - 140, 50, 70, 'x');
+        const l = D - 230, m = 50 / l, v = 70 * Math.hypot(1, m); b.poli('Esticador do assento', 'P50', 'x', W / 2 - 25, 50, [[170, 245], [D - 60, 295], [D - 60, 295 + v], [170, 245 + v]]);
+        const s = Math.sin(Math.PI / 12), c = Math.cos(Math.PI / 12); for (const z of [460, H - 45]) { const y = costas(z), p = (i, j) => [y - s * i + c * j, z + c * i + s * j]; b.poli('Travessa das costas', 'P50', 'x', 120, W - 240, [p(-35, -25), p(35, -25), p(35, 25), p(-35, 25)], true); }
+      },
+      hw: ({ W, D, H }) => [h('p6120', 32), h('p450', 8), h('esq', 4), h('cordapp', Math.ceil((W - 240) / 10 * (2 * (D - 130) + 2 * (H - 505) + 480) / 1000 * 1.15)), h('cola', 1), h('verniz', 1)],
+      nota: () => ({ txt: 'O assento vai de 400 mm à frente a 350 mm atrás. É uma cadeira: todas as ligações contam. Experimenta-a primeiro com sacos de areia e reaperta-a ao fim de um mês. Não foi calculada nem ensaiada.', mau: false }),
+      passos: ['Corta as peças direitas e agrupa-as. Corta os montantes das costas com as duas pontas paralelas, a 15°.', 'Monta as duas laterais em espelho: pernas, travessa lateral e braço, com cola e parafusos de 120 mm. Escareia fundo para os parafusos pegarem bem na segunda peça.', 'Aparafusa um calço por dentro de cada perna da frente, com o topo a 330 mm do chão.', 'Une as laterais com as duas travessas do assento. A da frente pousa nos calços. Reforça a de trás com esquadros.', 'Aparafusa o esticador entre as duas travessas. É ele que impede a corda de as puxar uma para a outra.', 'Monta as costas à parte, com os montantes e as duas travessas, e fixa-as às travessas laterais e aos braços, com dois parafusos em cada ponto.', 'Boleia todas as arestas onde passa a corda, com raio de 5 mm, lixa e enverniza. Deixa secar por completo.', 'Prende a corda com um agrafo ou nó e enrola-a entre as travessas do assento, a cada 10 mm e sempre muito esticada.', 'Entrelaça a segunda passagem na perpendicular, por cima e por baixo. Repete nas costas.', 'Ensaia com 50 kg e depois com 100 kg de sacos, durante uma hora, antes de te sentares.'] },
+    { id: 'relogio', cat: 'jogos', nome: 'Relógio de parede', nivel: 1, horas: 3, ferr: ['esquadria', 'berbequim', 'lixadora', 'grampos'],
+      desc: 'Mostrador octogonal de tábuas coladas, com espaço atrás para o mecanismo.',
+      par: [['n', 'Tábuas', 3, 3, 4, 1]],
+      build({ n }, b) {
+        const W = n * 92, c = Math.min(88, Math.round(W * .293)); for (const x of [W / 2 - 70, W / 2 + 30]) b('Travessa de trás', 'R22', x, 0, 20, 40, 22, W - 40, 'z');
+        b.poli('Tábua de canto (cortes a 45°)', 'R12', 'y', 22, 12, [[0, 92], [W, 92], [W, c], [W - c, 0], [c, 0], [0, c]]); b.poli('Tábua de canto (cortes a 45°)', 'R12', 'y', 22, 12, [[0, W - 92], [W, W - 92], [W, W - c], [W - c, W], [c, W], [0, W - c]]);
+        for (let i = 1; i < n - 1; i++) b('Tábua do meio', 'R12', 0, 22, i * 92, W, 12, 92, 'x');
+      },
+      hw: ({ n }) => [h('meca', 1), h('p330', n * 4), h('cola', 1), h('verniz', 1)],
+      nota: ({ n }) => ({ txt: `Mostrador de ${n * 92} mm. Escolhe um mecanismo com rosca de 18 mm ou mais, porque a madeira tem 12 mm, e com caixa até 56 mm de largura e 20 mm de fundo. Se tiveres uma prancha com a casca, usa-a no lugar das tábuas.`, mau: false }),
+      passos: ['Corta as tábuas à medida e cola-as lado a lado, com grampos. Não uses parafusos nas juntas.', 'Marca o centro e corta os quatro cantos a 45°.', 'Cola e aparafusa por trás as duas travessas, com 60 mm livres entre elas para o mecanismo.', 'Traça uma circunferência. Marca o raio seis vezes ao longo dela: são as horas pares. Divide cada arco ao meio para as ímpares.', 'Fura o centro com o diâmetro da rosca e faz as marcas das horas com broca de 6 mm, a 4 mm de fundo.', 'Lixa até grão 180, enverniza e deixa secar.', 'Monta o mecanismo e os ponteiros, todos às 12, e acerta a hora.'] },
+    { id: 'tear', cat: 'jogos', nome: 'Tear de mesa', nivel: 2, horas: 4, ferr: ['esquadria', 'berbequim', 'lixadora'],
+      desc: 'Tear vertical para tapeçaria, com pés e escoras. Inclui régua e duas navetas.',
+      par: [['W', 'Largura', 500, 350, 700], ['H', 'Altura', 600, 420, 800]],
+      build({ W, H }, b) {
+        for (const e of [0, 1]) { const X = x => e ? W - x - 27 : x; b('Pé', 'R27', X(0), 0, 0, 27, 260, 44, 'y'); b('Montante', 'R27', X(27), 108, 0, 27, 44, H, 'z'); const q = 44 * Math.SQRT2; b.poli('Escora (pontas a 45°)', 'R27', 'x', X(0), 27, [[12, 44], [122, 154], [122 + q, 154], [12 + q, 44]]); }
+        for (const z of [60, H - 54]) b('Travessa dos fios', 'R27', 27, 152, z, W - 54, 27, 44, 'x');
+        b('Régua de separar os fios', 'R22', 54, 110, 0, W - 108, 22, 40, 'x'); for (const z of [40, 80]) b('Naveta', 'R22', 60, 110, z, 120, 22, 40, 'x');
+      },
+      hw: ({ W }) => [h('p450', 20), h('pregos', 2 * (Math.floor((W - 108) / 8) + 1)), h('cola', 1)],
+      nota: ({ W, H }) => ({ txt: `Área de tecer de cerca de ${W - 108} × ${H - 158} mm, com ${Math.floor((W - 108) / 8) + 1} fios a cada 8 mm.`, mau: false }),
+      passos: ['Corta as peças e lixa-as muito bem: qualquer farpa prende o fio.', 'Aparafusa cada montante à face de dentro do seu pé, a esquadro, com dois parafusos.', 'Fixa as escoras ao pé e ao montante.', 'Une as duas laterais com as travessas dos fios e confere as diagonais.', 'Marca as duas travessas de 8 em 8 mm, fura com 1 mm e crava os pregos até ficarem 10 mm de fora, um pouco inclinados para fora.', 'Arredonda a régua e adelgaça as navetas para 10 mm, com entalhe nas pontas para o fio.', 'Monta a teia com tensão igual em todos os fios, do centro para os lados.'] },
+    { id: 'galo', cat: 'jogos', nome: 'Jogo do galo', nivel: 1, horas: 2, ferr: ['esquadria', 'berbequim', 'lixadora', 'grampos'],
+      desc: 'Tabuleiro de três tábuas com dez peças. Bom para aproveitar sobras.', par: [],
+      build(_, b) {
+        for (const x of [26, 210]) b('Travessa de baixo', 'R22', x, 10, 0, 40, 256, 22, 'y'); for (let i = 0; i < 3; i++) b('Tábua', 'R12', 0, i * 92, 22, 276, 92, 12, 'x');
+        for (let i = 0; i < 10; i++) b('Peça do jogo', 'R22', (i % 3) * 92 + 26, (Math.floor(i / 3) % 3) * 92 + 26, i < 9 ? 34 : 56, 40, 40, 22, 'x');
+      },
+      hw: () => [h('p330', 12), h('cola', 1), h('verniz', 1)],
+      nota: () => ({ txt: 'Tabuleiro de 276 × 276 mm, com casas de 92 mm. As peças têm 40 mm: se for para crianças com menos de 3 anos, faz peças maiores, porque estas podem ser levadas à boca.', mau: false }),
+      passos: ['Corta as três tábuas e une-as por baixo com as duas travessas, com cola e parafusos. As juntas já fazem duas das linhas.', 'Marca as outras duas linhas a 92 e 184 mm e abre-as com serrote, a 2 mm de fundo.', 'Corta as dez peças com um batente. Prende sempre a ripa: nunca segures à mão peças de 40 mm junto ao disco.', 'Desenha uma cruz em cinco e um círculo nas outras cinco, com ferro de queimar ou tinta.', 'Arredonda todas as arestas, lixa a grão 180 e aplica verniz indicado para brinquedos (EN 71-3).'] },
+    { id: 'torre', cat: 'jogos', nome: 'Torre de blocos', nivel: 1, horas: 4, ferr: ['esquadria', 'lixadora'],
+      desc: 'Jogo de equilíbrio: tira-se um bloco de cada vez e põe-se no topo.',
+      par: [['n', 'Camadas', 18, 12, 18, 1]],
+      build({ n }, b) { for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) i % 2 ? b('Bloco', 'R27', j * 44, 0, i * 27, 44, 132, 27, 'y') : b('Bloco', 'R27', 0, j * 44, i * 27, 132, 44, 27, 'x'); },
+      hw: () => [h('alim', 1)],
+      nota: ({ n }) => ({ txt: `${n * 3} blocos e ${n * 27} mm de altura. O comprimento do bloco tem de ser três vezes a largura real da ripa: mede-a antes de cortar.`, mau: false }),
+      passos: ['Mede a largura da ripa em vários pontos e multiplica por três: é o comprimento do bloco.', 'Corta todos os blocos com o mesmo batente e a ripa bem presa.', 'Empilha quatro camadas e confirma que ficam quadradas.', 'Lixa as faces largas a grão 180 e quebra as arestas. Os blocos têm de deslizar.', 'Passa uma camada fina de óleo e limpa o excesso. O verniz faria os blocos colar.', 'Joga no chão ou numa mesa baixa, longe de vidros.'] },
+    { id: 'chaves', cat: 'interior', nome: 'Porta-chaves com prateleira', nivel: 1, horas: 2, ferr: ['esquadria', 'berbequim', 'lixadora'],
+      desc: 'Ganchos para chaves e uma prateleira estreita para o correio, à entrada.',
+      par: [['L', 'Comprimento', 400, 250, 700]],
+      build({ L }, b) { b('Costas', 'R12', 0, 0, 0, L, 12, 92, 'x'); b('Prateleira', 'R12', 0, 0, 92, L, 92, 12, 'x'); for (const x of [20, L - 32]) b.poli('Esquadro (triângulo)', 'R12', 'x', x, 12, [[12, 32], [12, 92], [72, 92]]); },
+      hw: ({ L }) => [h('gancho', Math.floor((L - 100) / 60) + 1), h('p330', 10), h('cola', 1), h('verniz', 1), h('buchas', 2)],
+      nota: ({ L }) => ({ txt: `Leva ${Math.floor((L - 100) / 60) + 1} ganchos, a cada 60 mm.`, mau: false }),
+      passos: ['Corta as peças. Os dois esquadros saem de um quadrado de 60 mm cortado na diagonal.', 'Cola a prateleira sobre as costas e aparafusa-a por cima.', 'Cola os esquadros e prende-os com um parafuso por trás, com furo prévio de 2 mm.', 'Lixa e enverniza.', 'Marca os ganchos, fura com 1,5 mm e enrosca-os à mão.', 'Fixa à parede em dois pontos, com buchas adequadas ao suporte.'] },
+    { id: 'passaros', cat: 'jardim', nome: 'Casa para pássaros', nivel: 2, horas: 4, ferr: ['esquadria', 'berbequim', 'lixadora'],
+      desc: 'Caixa-ninho com telhado inclinado e fundo que sai para limpar.',
+      par: [['W', 'Largura', 140, 130, 180]],
+      build({ W }, b) {
+        const k = 50, t = 26 / 116, a = Math.atan(t), c = Math.cos(a), s = Math.sin(a), top = y => k + 276 - y * t, z = k + 184;
+        b('Régua de fixação', 'R22', W / 2 - 20, -22, 0, 40, 22, 380, 'z'); b('Fundo (sem cola)', 'R12', 12, 12, k, W - 24, 92, 12, 'x');
+        for (const q of [k, k + 92]) { for (const x of [0, W - 12]) b('Lado', 'R12', x, 0, q, 12, 116, 92, 'y'); for (const y of [0, 104]) b('Frente e costas', 'R12', 12, y, q, W - 24, 12, 92, 'x'); }
+        for (const x of [0, W - 12]) b.poli('Lado de cima (inclinado)', 'R12', 'x', x, 12, [[116, z], [0, z], [0, top(0)], [116, top(116)]]);
+        b.poli('Costas de cima (aresta a 13°)', 'R12', 'x', 12, W - 24, [[0, z], [0, top(0)], [12, top(12)], [12, z]], true); b.poli('Frente de cima (a abrir)', 'R12', 'x', 12, W - 24, [[104, z], [104, top(104)], [116, top(116)], [116, z]], true);
+        for (const i of [0, 92]) { const y = i * c, q = top(0) - i * s; b.poli('Tábua do telhado', 'R12', 'x', -15, W + 30, [[y, q], [y + 92 * c, q - 92 * s], [y + 92 * c + 12 * s, q - 92 * s + 12 * c], [y + 12 * s, q + 12 * c]], true); }
+      },
+      hw: () => [h('p330', 40), h('cola', 1), h('oleo', 1)],
+      nota: ({ W }) => ({ txt: `Por dentro tem ${W - 24} × 92 mm. Com entrada de 28 a 32 mm serve para chapins. Não uses madeira tratada nem acabamento por dentro. A cola D3 não aguenta chuva contínua: para o exterior prefere D4.`, mau: false }),
+      passos: ['Corta as peças. A frente de cima sai da régua inteira e depois abre-se para 69 mm na face de dentro, com a aresta a 13°, com serra de mesa ou serrote.', 'Fura a entrada na segunda tábua da frente, com broca craniana de 28 a 32 mm e o centro a 130 mm acima do fundo.', 'Risca a face de dentro da frente, para as crias conseguirem trepar.', 'Monta as paredes, fila a fila, com cola e dois parafusos por canto.', 'Faz quatro furos de 6 mm no fundo e prende-o só com parafusos, para o tirares na limpeza.', 'Cola e aparafusa o telhado e veda a junta das duas tábuas.', 'Aplica óleo só por fora e deixa arejar duas semanas.', 'Fixa a régua a uma parede ou tronco, a 2 ou 3 m do chão, longe do alcance de gatos e virada entre norte e nascente.'] },
     { id: 'tabua', cat: 'interior', nome: 'Tábua de cozinha', nivel: 2, horas: 4, ferr: ['esquadria', 'grampos', 'lixadora', 'plaina'],
       desc: 'Ripas de faia coladas lado a lado, com 10 mm a mais em cada ponta para acertar.',
       par: [['L', 'Comprimento final', 380, 250, 600], ['n', 'Ripas', 6, 4, 10, 1]],
@@ -424,7 +500,9 @@ const Projetos = (() => {
     b.poli = (nome, mat, eixo, a, d, pol, perfil) => {
       const [u, v] = ['x', 'y', 'z'].filter(k => k !== eixo), ex = (i, j) => { const l = pol.map(p => p[0] * i + p[1] * j); return Math.max(...l) - Math.min(...l); };
       const c = [pol[1][0] - pol[0][0], pol[1][1] - pol[0][1]], m = Math.hypot(...c), A = ex(c[0] / m, c[1] / m), B = ex(-c[1] / m, c[0] / m), r = n => Math.round(n * 10) / 10, min = [0, 1].map(k => Math.min(...pol.map(p => p[k])));
-      juntar(nome, mat, r(perfil ? d : A), r(perfil ? (Math.abs(A - MAT[mat].T) < .01 ? B : A) : B), { [eixo]: a, ['d' + eixo]: d, [u]: min[0], ['d' + u]: ex(1, 0), [v]: min[1], ['d' + v]: ex(0, 1), eixo, pol: pol.map(p => [p[0] - min[0], p[1] - min[1]]), T: perfil ? Math.min(A, B) : d });
+      /* De uma régua corta-se sempre a largura toda; o que sobra abre-se depois */
+      const larg = r(perfil ? (Math.abs(A - MAT[mat].T) < .01 ? B : A) : B), W = MAT[mat].tipo === 'barra' && larg < MAT[mat].W ? MAT[mat].W : larg;
+      juntar(nome, mat, r(perfil ? d : A), W, { [eixo]: a, ['d' + eixo]: d, [u]: min[0], ['d' + u]: ex(1, 0), [v]: min[1], ['d' + v]: ex(0, 1), eixo, pol: pol.map(p => [p[0] - min[0], p[1] - min[1]]), T: perfil ? Math.min(A, B) : d });
     };
     t.build(par, b);
     return { caixas, pecas, mats: [...new Set(pecas.map(p => p.mat))].map(material), ferr: t.hw(par).map(f => ({ ...f, conf: false })) };

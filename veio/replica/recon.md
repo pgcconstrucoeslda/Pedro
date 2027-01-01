@@ -83,3 +83,18 @@ Só a ideia de cada modelo foi aproveitada. As medidas do anúncio têm incoerê
 | 15 | Extensão para estação de esquadria | Extensão para serra de esquadria |
 
 Preços novos: rodízio 75 mm com travão 5,09 euros (ref. 82629515) e dobradiça 20 × 60 a 1,49 euros (ref. 15041061), vistos nos resultados de pesquisa. Dobradiça de portão, ancoragem M10, corda e abraçadeiras são estimativas.
+
+## SkillWood - DIY crafts (captura do utilizador e App Store, 2027-01-01)
+Fonte: https://apps.apple.com/us/app/skillwood-diy-crafts/id6797011332. A lista de projetos não é pública; a versão 1.0.9 anuncia 55 projetos novos e as categorias Workshop, Crafts, Garden, Games & Gifts. Só as ideias foram aproveitadas.
+
+| origem | modelo | na Veio |
+| --- | --- | --- |
+| captura | Poltrona com corda entrelaçada | Poltrona com assento de corda |
+| captura | Relógio de parede de bordo natural | Relógio de parede (tábuas direitas) |
+| captura | Tear de tapeçaria de mesa | Tear de mesa |
+| categoria Jogos, proposta nossa | - | Jogo do galo, Torre de blocos |
+| categorias Artesanato e Jardim, proposta nossa | - | Porta-chaves, Casa para pássaros |
+
+Funções que a SkillWood anuncia e a Veio não tem: avaliação do valor de peças, guia de reparação por foto, criação de projeto por texto, exportação DXF, calculadora de flecha independente, cursos e artigos.
+
+Preço novo: corda de polipropileno 6 mm, 20 m, 6,29 euros (ref. 89112716). Mecanismo de relógio, pregos finos e ganchos são estimativas.

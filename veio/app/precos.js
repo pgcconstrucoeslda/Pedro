@@ -39,6 +39,7 @@ const Precos = (() => {
     corr: { nome: 'Corrediças de esferas 350 mm', un: 'par', emb: 1, preco: 7.49, ref: '88794743', url: S + 'conjunto-de-corredicas-de-rolamentos-de-esferas-pk44-gamet-para-uma-gaveta-extensao-total-carga-maxima-30-kg-l-350-mm-88794743.html' },
     roda: { nome: 'Rodízio giratório com travão, 75 mm, 50 kg', un: 'un', emb: 1, preco: 5.09, ref: '82629515', url: S + 'roda-com-travao-standers-360-75mm-50kg-preto-82629515.html' },
     dobc: { nome: 'Dobradiça retangular 20 × 60 mm', un: 'un', emb: 1, preco: 1.49, ref: '15041061', url: S + 'dobradica-retangular-20x60mm-15041061.html' },
+    cordapp: { nome: 'Corda entrançada de polipropileno 6 mm, 20 m', un: 'm', emb: 20, preco: 6.29, ref: '89112716', url: S + 'corda-polipropileno-branco-6-mm-20-metros-standers-89112716.html' },
     geo: { nome: 'Manta geotêxtil, rolo 1 × 10 m', un: 'm²', emb: 10, preco: 11.49, ref: '93509502', url: S + 'malha-anti-ervas-geotextil-1x10-m-93509502.html' },
     colad4: { nome: 'Cola D4 para junta colada', un: 'frasco', emb: 1, preco: 9, est: true },
     corrx: { nome: 'Corrediças de esferas, outra medida', un: 'par', emb: 1, preco: 9, est: true },
@@ -49,6 +50,9 @@ const Precos = (() => {
     ancora: { nome: 'Ancoragem metálica M10 × 120 para betão', un: 'un', emb: 1, preco: 3, est: true },
     corda: { nome: 'Corda de 6 mm, 5 m', un: 'un', emb: 1, preco: 4, est: true },
     abrac: { nome: 'Abraçadeiras largas para mangueira', un: 'un', emb: 2, preco: 5, est: true },
+    meca: { nome: 'Mecanismo de relógio com ponteiros, rosca de 18 mm', un: 'un', emb: 1, preco: 19, est: true },
+    pregos: { nome: 'Pregos finos 1,5 × 25 mm', un: 'un', emb: 200, preco: 3, est: true },
+    gancho: { nome: 'Ganchos de rosca pequenos', un: 'un', emb: 10, preco: 3, est: true },
     pano: { nome: 'Luz LED a pilhas', un: 'un', emb: 1, preco: 5, est: true },
   };
   const fonte = x => x.est ? 'Estimativa, sem preço encontrado' : `Leroy Merlin, ${x.ref ? 'ref. ' + x.ref + ', ' : ''}visto em ${DATA}`;

@@ -8,6 +8,7 @@ Progresso por passos,projetos,should,não confirmado,yes,
 Assistente IA por projeto,projetos,should,yes,yes,
 Lista de corte com exportação,corte,must,yes,yes,PDF e Excel; pago no original
 Otimização de corte de painéis e barras,corte,must,não confirmado,yes,verificação automática de sobreposições
+Plano de corte único para vários projetos,corte,should,não confirmado,yes,compara com a compra projeto a projeto
 Unidades mm e cm,corte,should,parcial,yes,polegadas não incluídas
 Lista de compras,orçamento,must,yes,yes,copiar ou Excel
 Orçamento em euros com IVA e estado do preço,orçamento,must,não confirmado,yes,base Leroy Merlin editável; a confirmar na loja

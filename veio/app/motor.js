@@ -8,7 +8,7 @@ const Motor = (() => {
   /* Expande quantidades em peças individuais, com a letra da linha da lista. */
   function expandir(pecas) {
     const out = [];
-    pecas.forEach((p, i) => { for (let k = 0; k < (p.q | 0); k++) out.push({ ref: letra(i), nome: p.nome, mat: p.mat, L: +p.L, W: +p.W, roda: !!p.roda }); });
+    pecas.forEach((p, i) => { for (let k = 0; k < (p.q | 0); k++) out.push({ ref: p.ref || letra(i), nome: p.nome, mat: p.mat, L: +p.L, W: +p.W, roda: !!p.roda }); });
     return out;
   }
 

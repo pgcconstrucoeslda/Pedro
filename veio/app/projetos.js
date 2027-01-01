@@ -199,7 +199,7 @@ const Projetos = (() => {
       desc: 'Castiçais baixos, de alturas diferentes, para velas pequenas em copo.',
       par: [['n', 'Castiçais', 3, 2, 3, 1]],
       build({ n }, b) { for (let i = 0; i < n; i++) { const x = i * 120; b('Base', 'R12', x, 0, 0, 92, 92, 12, 'x'); for (let j = 0; j <= i; j++) b('Bloco', 'P50', x + 11, 11, 12 + j * 50, 70, 70, 50, 'x'); } },
-      hw: () => [h('p330', 6), h('cola', 1)],
+      hw: () => [h('cola', 1)],
       nota: () => ({ txt: 'Usa sempre um copo de vidro ou de metal entre a vela e a madeira e nunca deixes a chama sozinha. Para decoração permanente, prefere velas LED. Não apliques verniz junto à chama.', mau: false }),
       passos: ['Corta os blocos e as bases com batente. Prende sempre a peça.', 'Cola os blocos uns aos outros, com a mesma direção do veio, e aperta com grampos.', 'Fura o bloco de cima ao centro, com broca de 40 mm e 15 mm de fundo, ou com o diâmetro do teu copo mais 1 mm.', 'Cola e aparafusa a base por baixo.', 'Lixa até grão 180 e deixa a madeira ao natural.'] },
     { id: 'vaso', cat: 'jogos', nome: 'Vaso de ripas', nivel: 2, horas: 3, ferr: ['esquadria', 'berbequim', 'lixadora', 'grampos'],
@@ -209,9 +209,9 @@ const Projetos = (() => {
         const R = 92 / Math.sqrt(3), hex = [0, 1, 2, 3, 4, 5].map(i => [Math.cos((i + 1) * Math.PI / 3) * R + 80, Math.sin((i + 1) * Math.PI / 3) * R + 80]); for (let i = 0; i < 3; i++) b.poli('Fundo hexagonal', 'R12', 'z', i * 12, 12, hex);
         for (let i = 0; i < 6; i++) { const a = (i + .5) * Math.PI / 3, c = Math.cos(a), s = Math.sin(a), p = (r, t) => [80 + r * c - t * s, 80 + r * s + t * c]; b.poli('Ripa', 'R22', 'z', 0, H, [p(46, -20), p(46, 20), p(68, 20), p(68, -20)], true); }
       },
-      hw: () => [h('p330', 12), h('cola', 1), h('verniz', 1)],
+      hw: () => [h('cola', 1), h('verniz', 1)],
       nota: ({ H }) => ({ txt: `Cabe um frasco até 85 mm de diâmetro. A madeira não é estanque: para flores com água usa sempre o frasco. Altura interior de ${H - 36} mm.`, mau: false }),
-      passos: ['Corta três quadrados da régua e cola-os uns sobre os outros.', 'Marca o hexágono com 92 mm entre faces e corta os lados a 60°.', 'Corta as seis ripas iguais e lixa-as antes de montar.', 'Cola cada ripa a uma face do fundo e prende-a com dois parafusos, com furo prévio.', 'Aperta em volta com uma cinta ou elástico até a cola secar.', 'Enverniza e coloca o frasco de vidro.'] },
+      passos: ['Corta três quadrados da régua e cola-os uns sobre os outros.', 'Marca o hexágono com 92 mm entre faces e corta os lados a 60°.', 'Corta as seis ripas iguais e lixa-as antes de montar.', 'Cola cada ripa a uma face do fundo e prende-a com dois parafusos, a 6 e a 30 mm da ponta de baixo, com furo prévio.', 'Aperta em volta com uma cinta ou elástico até a cola secar.', 'Enverniza e coloca o frasco de vidro.'] },
     { id: 'poltronacorda', cat: 'interior', nome: 'Poltrona com assento de corda', nivel: 3, horas: 20, ferr: ['esquadria', 'berbequim', 'lixadora', 'grampos'],
       desc: 'Estrutura de pinho, costas inclinadas a 15° e assento e costas em corda enrolada e entrelaçada.',
       par: [['W', 'Largura', 700, 640, 780], ['D', 'Profundidade', 700, 660, 760], ['H', 'Altura das costas', 880, 820, 950]],
@@ -236,7 +236,7 @@ const Projetos = (() => {
         b.poli('Tábua de canto (cortes a 45°)', 'R12', 'y', 22, 12, [[0, 92], [W, 92], [W, c], [W - c, 0], [c, 0], [0, c]]); b.poli('Tábua de canto (cortes a 45°)', 'R12', 'y', 22, 12, [[0, W - 92], [W, W - 92], [W, W - c], [W - c, W], [c, W], [0, W - c]]);
         for (let i = 1; i < n - 1; i++) b('Tábua do meio', 'R12', 0, 22, i * 92, W, 12, 92, 'x');
       },
-      hw: ({ n }) => [h('meca', 1), h('p330', n * 4), h('cola', 1), h('verniz', 1)],
+      hw: ({ n }) => [h('meca', 1), h('cola', 1), h('verniz', 1)],
       nota: ({ n }) => ({ txt: `Mostrador de ${n * 92} mm. Escolhe um mecanismo com rosca de 18 mm ou mais, porque a madeira tem 12 mm, e com caixa até 56 mm de largura e 20 mm de fundo. Se tiveres uma prancha com a casca, usa-a no lugar das tábuas.`, mau: false }),
       passos: ['Corta as tábuas à medida e cola-as lado a lado, com grampos. Não uses parafusos nas juntas.', 'Marca o centro e corta os quatro cantos a 45°.', 'Cola e aparafusa por trás as duas travessas, com 60 mm livres entre elas para o mecanismo.', 'Traça uma circunferência. Marca o raio seis vezes ao longo dela: são as horas pares. Divide cada arco ao meio para as ímpares.', 'Fura o centro com o diâmetro da rosca e faz as marcas das horas com broca de 6 mm, a 4 mm de fundo.', 'Lixa até grão 180, enverniza e deixa secar.', 'Monta o mecanismo e os ponteiros, todos às 12, e acerta a hora.'] },
     { id: 'tear', cat: 'jogos', nome: 'Tear de mesa', nivel: 2, horas: 4, ferr: ['esquadria', 'berbequim', 'lixadora'],
@@ -247,16 +247,16 @@ const Projetos = (() => {
         for (const z of [60, H - 54]) b('Travessa dos fios', 'R27', 27, 152, z, W - 54, 27, 44, 'x');
         b('Régua de separar os fios', 'R22', 54, 110, 0, W - 108, 22, 40, 'x'); for (const z of [40, 80]) b('Naveta', 'R22', 60, 110, z, 120, 22, 40, 'x');
       },
-      hw: ({ W }) => [h('p450', 20), h('pregos', 2 * (Math.floor((W - 108) / 8) + 1)), h('cola', 1)],
+      hw: ({ W }) => [h('pregos', 2 * (Math.floor((W - 108) / 8) + 1)), h('cola', 1)],
       nota: ({ W, H }) => ({ txt: `Área de tecer de cerca de ${W - 108} × ${H - 158} mm, com ${Math.floor((W - 108) / 8) + 1} fios a cada 8 mm.`, mau: false }),
-      passos: ['Corta as peças e lixa-as muito bem: qualquer farpa prende o fio.', 'Aparafusa cada montante à face de dentro do seu pé, a esquadro, com dois parafusos.', 'Fixa as escoras ao pé e ao montante.', 'Une as duas laterais com as travessas dos fios e confere as diagonais.', 'Marca as duas travessas de 8 em 8 mm, fura com 1 mm e crava os pregos até ficarem 10 mm de fora, um pouco inclinados para fora.', 'Arredonda a régua e adelgaça as navetas para 10 mm, com entalhe nas pontas para o fio.', 'Monta a teia com tensão igual em todos os fios, do centro para os lados.'] },
+      passos: ['Corta as peças e lixa-as muito bem: qualquer farpa prende o fio.', 'Aparafusa cada montante à face de dentro do seu pé, a esquadro, com dois parafusos.', 'Cola as escoras ao pé e ao montante e aperta cada uma ao montante com dois parafusos.', 'Une as duas laterais com as travessas dos fios e confere as diagonais.', 'Marca as duas travessas de 8 em 8 mm, fura com 1 mm e crava os pregos até ficarem 10 mm de fora, um pouco inclinados para fora.', 'Arredonda a régua e adelgaça as navetas para 10 mm, com entalhe nas pontas para o fio.', 'Monta a teia com tensão igual em todos os fios, do centro para os lados.'] },
     { id: 'galo', cat: 'jogos', nome: 'Jogo do galo', nivel: 1, horas: 2, ferr: ['esquadria', 'berbequim', 'lixadora', 'grampos'],
       desc: 'Tabuleiro de três tábuas com dez peças. Bom para aproveitar sobras.', par: [],
       build(_, b) {
         for (const x of [26, 210]) b('Travessa de baixo', 'R22', x, 10, 0, 40, 256, 22, 'y'); for (let i = 0; i < 3; i++) b('Tábua', 'R12', 0, i * 92, 22, 276, 92, 12, 'x');
         for (let i = 0; i < 10; i++) b('Peça do jogo', 'R22', (i % 3) * 92 + 26, (Math.floor(i / 3) % 3) * 92 + 26, i < 9 ? 34 : 56, 40, 40, 22, 'x');
       },
-      hw: () => [h('p330', 12), h('cola', 1), h('verniz', 1)],
+      hw: () => [h('cola', 1), h('verniz', 1)],
       nota: () => ({ txt: 'Tabuleiro de 276 × 276 mm, com casas de 92 mm. As peças têm 40 mm: se for para crianças com menos de 3 anos, faz peças maiores, porque estas podem ser levadas à boca.', mau: false }),
       passos: ['Corta as três tábuas e une-as por baixo com as duas travessas, com cola e parafusos. As juntas já fazem duas das linhas.', 'Marca as outras duas linhas a 92 e 184 mm e abre-as com serrote, a 2 mm de fundo.', 'Corta as dez peças com um batente. Prende sempre a ripa: nunca segures à mão peças de 40 mm junto ao disco.', 'Desenha uma cruz em cinco e um círculo nas outras cinco, com ferro de queimar ou tinta.', 'Arredonda todas as arestas, lixa a grão 180 e aplica verniz indicado para brinquedos (EN 71-3).'] },
     { id: 'torre', cat: 'jogos', nome: 'Torre de blocos', nivel: 1, horas: 4, ferr: ['esquadria', 'lixadora'],
@@ -566,7 +566,7 @@ const Projetos = (() => {
         for (const x of [15, W - 59]) for (const y of [15, D - 59]) b('Prumo', 'P44', x, y, 0, 44, 44, H, 'z');
         fila(0, W, 40, 80, x => b('Ripa do teto', 'R22', x, 0, H, 40, D, 22, 'y'));
       },
-      hw: ({ W }) => [h('p440', 60 + Math.floor((W + 80) / 120) * 2), h('cola', 1), h('verniz', 2), h('esq', 2), h('buchas', 2)],
+      hw: ({ W }) => [h('cola', 1), h('verniz', 2), h('esq', 2), h('buchas', 2)],
       passos: ['Corta os painéis. Se quiseres janelas, desenha-as com cantos redondos e corta-as com a tico-tico.', 'Aparafusa os prumos à parede de trás e aos lados da porta.', 'Junta as paredes laterais e depois a verga.', 'Fixa as ripas do teto com folgas iguais. Não servem para trepar.', 'Arredonda todas as arestas e cantos, lixa a grão 180 e tapa as cabeças dos parafusos.', 'Aplica verniz indicado para brinquedos (norma EN 71-3, no rótulo).', 'Prende a casinha à parede para não tombar.'],
       nota: () => ({ txt: 'Não é um brinquedo certificado. Verifica cantos, folgas onde caibam dedos e estabilidade, e vigia a brincadeira.', mau: false }) },
     { id: 'arvore', cat: 'festas', nome: 'Árvore de Natal de ripas', nivel: 1, horas: 2, ferr: ['esquadria', 'berbequim', 'lixadora'],
@@ -576,13 +576,13 @@ const Projetos = (() => {
         const c = W / 2; b('Base', 'CP18', c - 180, 0, 0, 360, 360, 18, 'x'); b('Prumo', 'P44', c - 22, 158, 18, 44, 44, n * 70 + 130, 'z');
         for (let i = 0; i < n; i++) { const l = Math.max(60, Math.round(W * (1 - i / n) / 10) * 10); b('Ripa ' + (i + 1), 'R22', c - l / 2, 202, 120 + i * 70, l, 22, 40, 'x'); }
       },
-      hw: ({ n }) => [h('p450', 4), h('p440', n * 2), h('pano', 1)],
+      hw: ({ n }) => [h('pano', 1)],
       passos: ['Corta as ripas da maior para a mais pequena e numera-as por trás.', 'Marca o centro de cada ripa e uma linha ao eixo do prumo.', 'Aparafusa o prumo à base, por baixo, com quatro parafusos.', 'Fixa as ripas de baixo para cima com um calço de 30 mm entre elas.', 'Lixa e pinta ou deixa ao natural. Decora com luzes LED.'] },
     { id: 'lanterna', cat: 'festas', nome: 'Lanterna de mesa', nivel: 1, horas: 2, ferr: ['serra', 'esquadria', 'berbequim', 'lixadora'],
       desc: 'Decoração de outono e inverno, para luz LED. Não uses velas acesas.',
       par: [['S', 'Lado', 180, 140, 260], ['h', 'Altura das colunas', 260, 160, 420]],
       build({ S, h: a }, b) { b('Base e tampa', 'CP18', 0, 0, 0, S, S, 18, 'x'); b('Base e tampa', 'CP18', 0, 0, a + 18, S, S, 18, 'x'); for (const x of [10, S - 50]) for (const y of [10, S - 32]) b('Coluna', 'R22', x, y, 18, 40, 22, a, 'z'); },
-      hw: () => [h('p440', 8), h('cola', 1), h('pano', 1)],
+      hw: () => [h('cola', 1), h('pano', 1)],
       passos: ['Corta as quatro colunas com o mesmo batente, para a tampa ficar nivelada.', 'Marca a posição das colunas na base e copia-a para a tampa.', 'Fura e escareia por fora, cola e aparafusa.', 'Lixa e aplica velatura ou tinta.', 'Coloca a luz LED. O contraplacado não resiste a uma chama.'] },
     { id: 'prenda', cat: 'festas', nome: 'Caixa para oferecer', nivel: 1, horas: 2, ferr: ['esquadria', 'berbequim', 'lixadora', 'grampos'],
       desc: 'Caixa com tampa encaixada, toda na mesma régua. Com 350 mm leva duas garrafas de vinho deitadas.',
@@ -592,7 +592,7 @@ const Projetos = (() => {
         for (const y of [0, 172]) b('Lado', 'R12', 0, y, 12, L, 12, 92, 'x'); for (const x of [0, L - 12]) b('Topo', 'R12', x, 12, 12, 12, 160, 92, 'y');
         for (const y of [0, 92]) b('Tábua da tampa', 'R12', 0, y, 104, L, 92, 12, 'x'); for (const x of L < 240 ? [L / 2 - 46] : [14, L - 106]) b('Travessa da tampa', 'R12', x, 14, 92, 92, 156, 12, 'y');
       },
-      hw: ({ L }) => [h('p330', 16), h('p320', L < 240 ? 4 : 8), h('cola', 1), h('verniz', 1)],
+      hw: ({ L }) => [h('cola', 1), h('verniz', 1)],
       nota: ({ L }) => ({ txt: `Por dentro ficam ${L - 24} × 160 mm, com 80 mm de altura livre debaixo das travessas da tampa. ${L >= 330 ? 'Cabem duas garrafas com até 80 mm de diâmetro e ' + (L - 24) + ' mm de altura: mede as tuas. As de espumante são mais largas e não cabem.' : 'É curta para uma garrafa de vinho de 300 mm: para isso usa pelo menos 330 mm.'}`, mau: false }),
       passos: ['Corta as peças pelo plano de corte e confirma os pares: dois lados, dois topos, duas tábuas de fundo e duas de tampa com o mesmo comprimento.', 'Lixa já as faces que ficam por dentro, a grão 120 e depois 180.', 'Cola os topos entre os lados e aperta com grampos. Quando as diagonais forem iguais, põe dois parafusos de 30 mm em cada canto, com furo prévio de 2 mm e escareado.', 'Cola as duas tábuas do fundo à moldura e fixa cada uma com quatro parafusos de 30 mm, ao centro da espessura dos lados.', 'Mede o interior real. Junta as tábuas da tampa viradas para baixo e centra as travessas: devem ficar 2 mm recuadas de cada lado para entrarem na caixa.', 'Cola e fixa as travessas com parafusos de 20 mm, dois por tábua. Não uses os de 30 mm aqui, porque furam a tampa.', 'Experimenta a tampa, boleia as arestas e aplica o acabamento por fora. Deixa arejar antes de oferecer.'] },
   ];

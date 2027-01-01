@@ -148,6 +148,8 @@ function vIdent() {
   <label class="larga"><input type="file" id="foto" accept="image/jpeg,image/png,image/webp" aria-label="Escolher ou tirar fotografia">${fotoUrl ? `<img src="${fotoUrl}" alt="Fotografia escolhida">` : '<span><b>Tira ou escolhe uma foto</b><br>Também podes largá-la aqui</span>'}</label></div></section>
   <section class="band"><div class="pilha" id="res-id">${resultado ? cartaoRes(resultado, true) : '<h2>Antes de confiar no resultado</h2><p>Uma foto dá uma indicação, não uma certeza. Espécies próximas são muitas vezes iguais à vista, e folheados, velaturas e melaminas enganam. Para uso estrutural, pede a classificação e a marcação CE ao fornecedor.</p>'}</div></section>
   ${hist.length ? `<section class="band clara"><div class="pilha"><h2>Identificações anteriores</h2>${hist.map(h => `<details><summary>${esc(h.titulo)}, ${new Date(h.data).toLocaleDateString('pt-PT')}</summary><div class="pilha" style="padding:12px 0">${cartaoRes(h, false)}<div><button data-a="tira-id" data-v="${esc(h.id)}">Apagar</button></div></div></details>`).join('')}</div></section>` : ''}`;
+  /* No próprio campo: se a página se redesenhar com a câmara aberta, a foto escolhida no campo antigo não se perde */
+  $('#foto').onchange = e => porFoto(e.target.files[0]);
 }
 const cartaoRes = (r, h) => `${h ? `<h2>${esc(r.titulo)}</h2>` : ''}<p>${esc(r.resumo)}</p>${r.cand.length ? `<table><thead><tr><th>Hipótese</th><th>Porquê</th><th>Confiança</th></tr></thead><tbody>${r.cand.map(c => `<tr><td><b>${esc(c.nome)}</b><br><i class="sub">${esc(c.lat)}</i>${Madeiras.some(m => m.id === c.ficha) ? `<br><button class="etq ok" style="text-decoration:underline" data-a="ficha" data-v="${esc(c.ficha)}">Ver ficha</button>` : ''}</td><td>${esc(c.porque)}</td><td>${CONF[c.conf] || CONF.baixa}</td></tr>`).join('')}</tbody></table>` : ''}${r.testes.length ? `<h3>Como confirmar</h3><ul>${r.testes.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
 async function identificar() {
@@ -166,7 +168,7 @@ Regras: até 3 hipóteses, da mais para a menos provável. Usa "alta" só quando
 const erroIA = e => ({ not_granted: 'Não foi dada autorização para usar o Claude nesta página.', rate_limited: 'Atingiste o limite de utilização. Tenta mais tarde.', image_rejected: 'Esta imagem não pôde ser lida. Experimenta outra em JPEG ou PNG.', invalid_json: 'A resposta veio incompleta. Tenta de novo.', refused: 'Não foi possível analisar este pedido.', session_expired: 'A sessão terminou. Inicia sessão de novo.' })[e?.code] || 'A análise falhou. Tenta de novo dentro de momentos.';
 async function porFoto(f) {
   if (!f) return; if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { avisar('Usa uma foto em JPEG, PNG ou WebP.'); return; }
-  foto = f; if (fotoUrl) URL.revokeObjectURL(fotoUrl); fotoUrl = URL.createObjectURL(f); resultado = null; erroId = ''; vIdent();
+  foto = f; if (fotoUrl) URL.revokeObjectURL(fotoUrl); fotoUrl = URL.createObjectURL(f); resultado = null; erroId = ''; if (aba() === 'identificar') vIdent();
 }
 async function perguntar(q) {
   const r = $('#resposta'), t = Projetos.de(tpl), g = Projetos.gerar(t, par), b = $('#f-ajuda button'); r.textContent = 'A pensar…'; b.disabled = true;
@@ -260,7 +262,7 @@ for (const x of ['pointerup', 'pointercancel']) addEventListener(x, () => { prem
 document.addEventListener('change', e => {
   const t = e.target, d = t.dataset, liga = t.checked;
   if (d.par) { t.value = par[d.par] / d.f; return; }
-  if (t.id === 'foto') return porFoto(t.files[0]);
+  if (t.id === 'foto') return;
   if (t.id === 'modo') { modo = t.value; return; }
   if (t.id === 'sel-obra') { if (obras[t.value]) { ativa = t.value; if (obras[ativa].tpl) mudaTpl(obras[ativa].tpl); if (armaz === 'local') local(true); mostrar(); } return; }
   if (t.id === 'un') { prefs.un = t.value; guardar('prefs'); return vCorte(); }

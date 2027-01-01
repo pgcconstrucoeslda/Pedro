@@ -22,6 +22,8 @@ const Fixacoes = (() => {
   /* Exterior: os parafusos horizontais ficam abaixo da ponta dos que prendem as réguas de cima */
   const baixo = (a, b) => [a + 20, b - 50], EXT = [[1, 'Travessa curta', 'Travessa longa', 'p560', { z: baixo }], [2, 'Travessa curta', 'Perna', 'p560', { y: (a, b, de, para, par) => para.y < 30 ? [a + 40, b - 15] : [a + 15, b - 40], z: baixo }], [2, 'Travessa longa', 'Apoio', 'p560', { z: baixo }, { quando: p => p.W > 732 }], [4, 'Régua', 'Travessa curta', 'p560', { y: [25, 70] }], [4, 'Régua', 'Apoio', 'p560', { y: [25, 70] }, { quando: p => p.W > 732 }]];
   const eixo = z => 219 - (z - 315) * Math.tan(Math.PI / 12); // eixo das costas da poltrona de corda, como em projetos.js
+  /* Prumo da casinha: para dentro, para os parafusos das duas faces do canto não se encontrarem */
+  const canto = k => (a, b, de, para) => [para[k] < 20 ? a + 30 : b - 30];
   const FIX = {
     bancada: { l: [
       [1, 'Travessa curta', 'Travessa longa', 'p6120', { z: [18, 34] }],
@@ -150,6 +152,24 @@ const Fixacoes = (() => {
     arrumo: { l: [
       [2, 'Prumo', 'Apoio', 'p6120', { y: (a, b) => [b - 18], z: [18, 34] }], [3, 'Régua de costas', 'Prumo', 'p560', { diag: 25 }], [4, 'Régua lateral', 'Prumo', 'p560', { pts: () => [[85, 30], [85, 90]] }],
       [4, 'Régua da prateleira', 'Apoio', 'p560', { x: [25, 70], y: a => [a + 15] }], [5, 'Topo', 'Prumo', 'p450', { pts: () => [[20, 60], [50, 75]] }]] },
+    /* Jogos, crianças e festas */
+    velas: { l: [[3, 'Base', 'Bloco', 'p330', { diag: 18 }]] },
+    vaso: { l: [[3, 'Ripa', 'Fundo', 'p330', {}, { cola: 1, se: (de, para) => para.z !== 12 }]], extra: [{ q: 8, art: 'p330', txt: 'O plano mostra duas das seis ripas. As outras quatro furam-se nas mesmas cotas, sempre perpendiculares à face do fundo.' }] },
+    relogio: { l: [[2, 'Travessa', 'Tábua', 'p330', { z: [20, 60] }, { cola: 1 }]] },
+    tear: { l: [
+      [1, 'Pé', 'Montante', 'p450', { diag: 12 }], [2, 'Escora', 'Montante', 'p450', { abs: () => [[120, 108], [138, 132]] }], [3, 'Travessa dos fios', 'Montante', 'p450', { z: [12, 20] }]],
+      extra: [{ txt: 'Pregos: de 8 em 8 mm ao longo das duas travessas dos fios, como diz o passo 5.' }] },
+    galo: { l: [[0, 'Travessa de baixo', 'Tábua', 'p330', { y: [20, 60] }, { cola: 1 }]] },
+    casinha: { l: [
+      [1, 'Parede de trás', 'Prumo', 'p440', { x: canto('x'), z: [60, 250] }], [1, 'Lado da porta', 'Prumo', 'p440', { x: canto('x'), z: [60, 250] }],
+      [2, 'Parede lateral', 'Prumo', 'p440', { y: canto('y'), z: [60, 250] }], [2, 'Verga', 'Prumo', 'p440', { x: canto('x'), z: [40, 100] }],
+      [3, 'Ripa', 'Parede de trás', 'p440', {}], [3, 'Ripa', 'Verga', 'p440', {}]],
+      extra: [{ q: 4, art: 'p316', txt: 'Esquadros da parede: 2 parafusos de 16 mm em cada um, por cima das ripas do teto, junto à parede. O outro lado leva a bucha.' }] },
+    arvore: { l: [[2, 'Base', 'Prumo', 'p450', { x: [12, 20], y: [12, 20] }], [3, 'Ripa', 'Prumo', 'p440', { diag: 12 }]] },
+    lanterna: { l: [[2, 'Base e tampa', 'Coluna', 'p440', {}]] },
+    prenda: { l: [
+      [2, 'Lado', 'Topo', 'p330', { z: [20, 52] }], [3, 'Tábua do fundo', 'Lado', 'p330', { x: (a, b) => [a + 60, b - 60] }], [3, 'Tábua do fundo', 'Topo', 'p330', {}],
+      [5, 'Travessa da tampa', 'Tábua da tampa', 'p320', { x: [20, 60] }, { cola: 1 }]] },
   };
   /* Altura da frente da caixa à esquerda, que já tapa a divisória quando a seguinte é aparafusada */
   function vizinha(par, para) { const al = [.45, .7, 1].map(f => Math.round(par.H * f)), i = para.nome.includes('médios') ? 0 : 1; return 18 + Math.round(al[i] * .6); }

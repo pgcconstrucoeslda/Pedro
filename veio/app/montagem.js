@@ -38,7 +38,7 @@ const Montagem = (() => {
     poltrona: '1 Perna traseira + Perna da frente + Travessa lateral; 2 Travessa do assento; 3 Régua do assento; 4 Régua das costas; 5 Braço',
     horta: '1 Prumo de canto + Régua curta; 2 Régua longa; 3 Apoio do fundo; 3 Régua do fundo',
     arrumo: '2 Prumo + Apoio da prateleira; 3 Régua de costas; 4 Régua lateral; 4 Régua da prateleira; 5 Topo',
-    bancada: MESA + '4 Prateleira; 5 g:Tampo; 6 *g',
+    bancada: '1 Travessa curta + Travessa longa; 2 Perna; 4 Prateleira; 5 Tampo#1; 6 Tampo',
     painel: '1 Painel + Fundo da caixa + Prateleira estreita; 2 Topo da caixa; 2 Frente da caixa',
     aparafusadoras: '2 g:Montante + Aba de suspensão; 2 g:Prateleira; 3 Ilharga<x + Base e topo; 3 *g; 3 Ilharga; 3 -y Travessa de fixação; 4 Costas; 5 Porta',
     grampos: '2 Prumo + Régua',
@@ -47,14 +47,14 @@ const Montagem = (() => {
     cleat: '2 Régua de parede#0; 3 Régua de parede; 4 g:Costas do suporte + Régua do suporte; 5 g:Esquadro + Prateleira; 5 g:Porta-ferramentas; 6 *g',
     gaveteiro: '2 Ilharga e divisória + Guia; 3 Base e topo; 3 Costas; 4 g:Lado da gaveta#0-1 + Topo da gaveta#0-1; 5 g:Fundo da gaveta#0; 6 g:Frente da gaveta#0; 6 ~h:Lado da gaveta + Topo da gaveta + Fundo da gaveta + Frente da gaveta; 6 *g + *h',
     lixas: '2 Prateleira + Separador; 3 Ilharga; 4 Costas',
-    mesamovel: '1 Perna + Travessa curta; 2 Travessa longa; 3 Apoio do tampo; 3 Prateleira; 4 Calço do rodízio; 5 Tampo',
+    mesamovel: '1 Travessa curta + Travessa longa; 2 Perna; 3 Apoio do tampo; 3 Prateleira; 4 Calço do rodízio; 5 Tampo',
     cavaletes: '1 g:Pé#0-1 + Travessa superior#0 + Travessa inferior#0; 2 ~h:Pé#0-1 + Travessa superior#0 + Travessa inferior#0; 2 ~i:Pé#0-1 + Travessa superior#0 + Travessa inferior#0; 2 ~j:Pé + Travessa superior + Travessa inferior; 3 +y *h + *g + *j + *i',
     teto: '2 g:Travessa de carga + Montante; 4 Barrote de teto; 5 *g',
     fresas: '3 Ilharga<x + Base e topo + Prateleira; 3 Ilharga; 3 -y Travessa de fixação; 4 Costas; 5 Porta',
     braco: '1 Montante + Braço; 2 Escora; 3 Placa de parede',
     colas: '2 Fundo + Aba + Divisória central; 3 Topo<x + Pega; 3 Topo; 4 Separador',
     retalhos: '2 g:Divisória, pequenos + Frente, pequenos; 2 g:Divisória, médios + Frente, médios; 2 g:Divisória, compridos + Frente, compridos; 3 Fundo + *g; 4 Costas, pequenos + Costas, médios + Costas, compridos',
-    estacao: '2 Base + Apoio; 2 Mesa lateral; 5 Encosto',
+    estacao: '2 g:Mesa lateral + Encosto; 3 Base + Apoio; 3 *g',
     caixa: '2 Fundo + Aba; 3 Topo; 4 Pega',
     casinha: '1 Parede de trás + Lado da porta + Prumo; 2 Parede lateral; 2 Verga; 3 Ripa do teto',
     arvore: '2 Base + Prumo; 3 Ripa', lanterna: '2 Base e tampa<z + Coluna; 2 Base e tampa',
@@ -163,10 +163,10 @@ const Montagem = (() => {
     for (const c of P.ordenar(cx)) {
       let maior = 0; for (const { n: q, v } of P.faces(c)) { const s = q[0] + q[1] + q[2]; if (s < 1e-6) continue; const pts = v.map(iso), ar = Math.abs(pts.reduce((a, p, k) => { const r = pts[(k + 1) % pts.length]; return a + p[0] * r[1] - r[0] * p[1]; }, 0));
         polis.push({ pts, nova: nova.has(c.id), luz: Math.min(1, .64 * q[0] * q[0] + .84 * q[1] * q[1] + q[2] * q[2]), mat: c.mat }); if (ar > maior) { maior = ar; if (nova.has(c.id) && !(c.i in rot && rot[c.i].ar >= ar)) rot[c.i] = { ar, p: [0, 1].map(k => pts.reduce((a, p) => a + p[k], 0) / pts.length) }; } }
+      for (const p of f.parafusos || []) if (p.de === c.id) { const n = gira(p.n); if (n[0] + n[1] + n[2] > 0) polis.push({ marca: true, pts: [iso(gira(mais(p.p, f.des.get(c.id) || [0, 0, 0])))] }); }
     }
     const vistas = new Set(), setas = []; f.blocos.forEach(bl => { const d = f.des.get(bl[0]); if (!d || Math.hypot(...d) < 1) return; const l = limites(bl.map(i => f.caixas[i])), de = iso(gira(mais(l.map(([a, b]) => (a + b) / 2), d))), v = iso(gira(d)), m = Math.hypot(...v); if (m < 1) return; const ch = bl.length > 1 ? 'g' + bl[0] : f.caixas[bl[0]].nome + v.map(x => Math.sign(Math.round(x))); if (f.blocos.length > 8 && vistas.has(ch)) return; vistas.add(ch); setas.push([de, [de[0] - v[0] * .85, de[1] - v[1] * .85]]); });
-    const marcas = (f.parafusos || []).filter(p => f.novas.includes(p.de) && p.n[0] + p.n[1] + p.n[2] > 0).map(p => iso(p.p));
-    return { vista, polis, rot, setas, marcas };
+    return { vista, polis, rot, setas };
   }
 
   /* Vista ortogonal: u e v são os eixos do papel, n o eixo de observação */
@@ -179,7 +179,7 @@ const Montagem = (() => {
 
   /* Documento A4. `D` é o construtor jsPDF */
   function pdf(D, t, par, letra) {
-    const d = new D({ unit: 'mm', format: 'a4', compress: true }), g = P.gerar(t, par), F = figuras(t, par), passos = P.passos(t, par), FU = furos(t, par), L = limites(g.caixas), dim = L.map(([a, b]) => Math.round(b - a)), nr = v => String(Math.round(v * 10) / 10).replace('.', ',');
+    const d = new D({ unit: 'mm', format: 'a4', compress: true }), g = P.gerar(t, par), F = figuras(t, par), passos = P.passos(t, par), FU = furos(t, par), FX = typeof Fixacoes !== 'undefined' ? Fixacoes : require('./fixacoes.js'), PF = FX.parafusos(t, par), PL = FX.planos(t, par), L = limites(g.caixas), dim = L.map(([a, b]) => Math.round(b - a)), nr = v => String(Math.round(v * 10) / 10).replace('.', ',');
     const T = s => String(s).replace(/Ø/g, 'diam. '), AZUL = [29, 79, 145]; let y = 0;
     const tx = (s, x, yy, tam = 10, neg, op) => { d.setFont('helvetica', neg ? 'bold' : 'normal'); d.setFontSize(tam); d.text(Array.isArray(s) ? s : T(s), x, yy, op); }, parte = (s, w, tam, neg) => { d.setFont('helvetica', neg ? 'bold' : 'normal'); d.setFontSize(tam); return d.splitTextToSize(T(s), w); };
     const cor = (c, f) => [1, 3, 5].map(i => Math.round(parseInt(c.slice(i, i + 2), 16) * f));
@@ -201,8 +201,9 @@ const Montagem = (() => {
     const cabe = (pts, x, yy, w, h, max = 1e9) => { const X = pts.map(p => p[0]), Y = pts.map(p => p[1]), a = Math.min(...X), b = Math.max(...X), c = Math.min(...Y), f = Math.max(...Y), e = Math.min(w / (b - a), h / (f - c), max); return [e, x + (w - (a + b) * e) / 2, yy + (h - (c + f) * e) / 2]; };
     const quadro = (ce, x, yy, w, h, todas) => {
       const [e, ox, oy] = cabe([...ce.polis.flatMap(p => p.pts), ...ce.setas.flat()], x + 3, yy + 3, w - 6, h - 6); d.setLineJoin('round');
-      for (const p of ce.polis) { const n = p.nova || todas; d.setFillColor(...(n ? cor(P.MAT[p.mat].cor, p.luz) : [245, 244, 242].map(v => Math.round(v * (.55 + .45 * p.luz))))); d.setDrawColor(...(n ? [60, 40, 25] : [150, 148, 145])); d.setLineWidth(n ? .28 : .15); poli(p.pts, e, ox, oy); }
-      ce.setas.forEach(s => seta(s, e, ox, oy)); ce.marcas.forEach(p => cabeca(ox + p[0] * e, oy + p[1] * e, 1)); const pos = Object.entries(ce.rot).map(([i, r]) => ({ i: +i, x: ox + r.p[0] * e, y: oy + r.p[1] * e }));
+      const rm = ce.polis.filter(p => p.marca).length > 30 ? .7 : 1;
+      for (const p of ce.polis) { if (p.marca) { cabeca(ox + p.pts[0][0] * e, oy + p.pts[0][1] * e, rm); continue; } const n = p.nova || todas; d.setFillColor(...(n ? cor(P.MAT[p.mat].cor, p.luz) : [245, 244, 242].map(v => Math.round(v * (.55 + .45 * p.luz))))); d.setDrawColor(...(n ? [60, 40, 25] : [150, 148, 145])); d.setLineWidth(n ? .28 : .15); poli(p.pts, e, ox, oy); }
+      ce.setas.forEach(s => seta(s, e, ox, oy)); const pos = Object.entries(ce.rot).map(([i, r]) => ({ i: +i, x: ox + r.p[0] * e, y: oy + r.p[1] * e }));
       for (let k = 0; k < 30; k++) pos.forEach((a, i) => pos.slice(i + 1).forEach(b => { let u = a.x - b.x, v = a.y - b.y, m = Math.hypot(u, v); if (m >= 5.4) return; if (m < .01) { u = 1; v = 0; m = 1; } const s = (5.5 - Math.min(m, 5.4)) / 2; a.x += u / m * s; a.y += v / m * s; b.x -= u / m * s; b.y -= v / m * s; }));
       pos.forEach(p => bola(Math.min(x + w - 3, Math.max(x + 3, p.x)), Math.min(yy + h - 3, Math.max(yy + 3, p.y)), letra(p.i)));
     };
@@ -237,7 +238,8 @@ const Montagem = (() => {
 
     /* Passos */
     const ICO = { 'Cortar': (x, v) => { d.line(x + 1, v + 5, x + 7, v + 2); for (let i = 0; i < 4; i++) d.line(x + 1.5 + i * 1.5, v + 4.8 - i * .75, x + 2.2 + i * 1.5, v + 5.6 - i * .75); }, 'Medir e marcar': (x, v) => { d.rect(x + 1, v + 2.7, 6, 2.6); for (let i = 1; i < 6; i++) d.line(x + 1 + i, v + 2.7, x + 1 + i, v + (i % 2 ? 3.6 : 4.2)); }, 'Furar': (x, v) => { d.line(x + 4, v + 1, x + 4, v + 5.4); d.line(x + 3, v + 2, x + 5, v + 2.8); d.line(x + 3, v + 3.4, x + 5, v + 4.2); d.line(x + 1, v + 6.5, x + 3.2, v + 6.5); d.line(x + 4.8, v + 6.5, x + 7, v + 6.5); }, 'Colar': (x, v) => { d.triangle(x + 4, v + 1.2, x + 2.4, v + 4.6, x + 5.6, v + 4.6, 'F'); d.circle(x + 4, v + 4.9, 1.7, 'F'); }, 'Aparafusar': (x, v) => { d.line(x + 2.3, v + 1.4, x + 5.7, v + 1.4); d.line(x + 2.3, v + 1.4, x + 4, v + 2.8); d.line(x + 5.7, v + 1.4, x + 4, v + 2.8); d.line(x + 4, v + 2.8, x + 4, v + 6.8); for (let i = 0; i < 3; i++) d.line(x + 3, v + 3.9 + i, x + 5, v + 3.4 + i); }, 'Esquadria e nível': (x, v) => { d.rect(x + 1.2, v + 1.8, 5.6, 4.4); d.line(x + 1.2, v + 1.8, x + 6.8, v + 6.2); d.line(x + 6.8, v + 1.8, x + 1.2, v + 6.2); }, 'Lixar': (x, v) => { d.rect(x + 1.5, v + 3, 5, 2, 'F'); d.line(x + 1, v + 6.2, x + 7, v + 6.2); }, 'Acabamento': (x, v) => { d.line(x + 4, v + 1, x + 4, v + 3.6); d.rect(x + 2.2, v + 3.6, 3.6, 1, 'F'); for (let i = 0; i < 4; i++) d.line(x + 2.5 + i, v + 4.6, x + 2.5 + i, v + 6.8); }, 'Fixar à parede': (x, v) => { d.rect(x + 1.2, v + 1, 1.3, 6, 'F'); d.line(x + 2.5, v + 4, x + 6.5, v + 4); d.line(x + 6.5, v + 3, x + 6.5, v + 5); }, 'Deixar secar': (x, v) => { d.circle(x + 4, v + 4, 2.9); d.line(x + 4, v + 4, x + 4, v + 2.1); d.line(x + 4, v + 4, x + 5.4, v + 4.6); } };
-    d.addPage(); cab('Montagem'); titulo('Montagem passo a passo'); tx('Cada figura mostra a cores as peças que entram e a cinzento as que já estão montadas. As peças aparecem com a forma final.', 14, y - 1, 9); y += 4;
+    d.addPage(); cab('Montagem'); titulo('Montagem passo a passo'); tx('Cada figura mostra a cores as peças que entram e a cinzento as que já estão montadas. As peças aparecem com a forma final.', 14, y - 1, 9); y += 4; if (PL.length) { tx('Os círculos vermelhos são parafusos, só dos lados à vista. As cotas estão nos planos de furação, no fim.', 14, y - 1, 9); y += 4; }
+    if (PF.length) F.figs.forEach(f => { const n = new Set(f.novas), b = new Set(f.base); f.parafusos = PF.filter(s => s.passo === f.passo && (n.has(s.de) && (n.has(s.para) || b.has(s.para)) || b.has(s.de) && n.has(s.para))); });
     const nomeV = { tras: 'Vista de trás', baixo: 'Vista de baixo' }, filas = [];
     passos.forEach((s, i) => { const fs = F.figs.filter(f => f.passo === i), po = FU.filter(p => p.passo === i); if (!fs.length) po.filter(p => p.mostra).forEach(p => fs.push({ passo: i, novas: p.mostra, base: [], blocos: [], dir: [], des: new Map(), caixas: g.caixas, parafusos: p.parafusos })); filas.push({ i, s, f: fs[0], n: fs.length, k: 0 }); fs.slice(1).forEach((f, k) => filas.push({ i, s: '', f, n: fs.length, k: k + 1 })); po.forEach(p => filas.push({ po: p })); });
     for (const q of filas) {
@@ -253,8 +255,34 @@ const Montagem = (() => {
       if (q.f) { v += 2; lp.forEach(([i], k) => { bola(28, v - 1.1, letra(+i), 2.1); tx(nomes[k], 32, v, 9); v += nomes[k].length * 4 + 1.6; }); const c = cena(q.f); quadro(c, 90, y + 2, 106, h - 4); if (c.vista !== 'frente') { d.setTextColor(...AZUL); tx(nomeV[c.vista], 196, y + 5, 8.5, true, { align: 'right' }); d.setTextColor(30); } if (q.f.sub) tx('Conjunto montado à parte', 90, y + 5, 8.5, true); }
       y += h + 2;
     }
+    /* Planos de furação: uma face por desenho, com cotas acumuladas a partir do canto de baixo, à esquerda */
+    if (PL.length) {
+      d.addPage(); cab('Planos de furação'); titulo('Planos de furação');
+      const intro = parte('Cada desenho mostra a face por onde entra o parafuso, vista de fora. As cotas contam-se a partir da esquerda e de baixo do desenho. O tracejado é a peça que fica por trás. Fura a peça da frente com a broca do diâmetro do parafuso e escareia; na de trás, usa a broca indicada.', 182, 9); tx(intro, 14, y - 1, 9); y += intro.length * 4.1 + 3;
+      const ex = (FX.FIX[t.id].extra || []).map(e => e.txt); if (t.hw(par).some(f => f.art === 'buchas')) ex.push('Fixação à parede: depende da parede e da bucha.');
+      if (ex.length) { tx('O que não está marcado', 14, y, 9, true); y += 4.3; ex.forEach(s => { const l = parte(s, 182, 9); tx(l, 14, y, 9); y += l.length * 4.1 + .6; }); y += 1.5; }
+      const ESCP = [1, 2, 2.5, 5, 7.5, 10, 12.5, 15, 20, 25], unico = l => [...new Set(l.map(v => Math.round(v * 2) / 2))].sort((a, b) => a - b).filter((v, i, a) => !i || v - a[i - 1] > 1);
+      const blocos = PL.map(p => {
+        const nu = unico(p.pt.map(q => q[0])), nv = unico(p.pt.map(q => q[1])), eu = [0, ...nu, Math.round(p.w)], ev = [0, ...nv, Math.round(p.h)];
+        const den = ESCP.find(s => p.w / s <= 148 && p.h / s <= 105) || 30, dm = p.w / den > 62 && p.h / den < 62 ? den : ESCP.find(s => s >= den && p.w / s <= 62 && p.h / s <= 75 && eu.length * 2.9 <= p.w / s + 14 && ev.length * 2.9 <= p.h / s + 12) || den, w = p.w / dm, h = p.h / dm, meia = w <= 62, lar = meia ? 88 : 182;
+        const nome = parte(`Passo ${p.passo + 1}: ${p.nome}`, lar - 8, 10, true), art = P.ferragem(p.art, 1).nome, rec = [...new Set(p.rec.map(r => r.nome))].join(', ');
+        const txt = [`${p.q > 1 ? p.q + ' peças iguais' + (p.esp ? ', algumas em espelho' : '') + ', ' + p.pt.length + ' furos em cada' : p.pt.length + (p.pt.length > 1 ? ' furos' : ' furo')}. ${art}.`, `Entra em: ${rec}. Atravessa ${nr(p.atravessa)} mm e entra ${nr(p.L - p.atravessa)}. Broca na peça de trás: ${nr(FX.BROCA[p.d])} mm.`, `Vista ${p.vista}, com ${p.cima} em cima e ${p.direita} à direita. Escala 1:${nr(dm)}.`].map(s => parte(s, lar - 2, 8));
+        return { ...p, eu, ev, den: dm, dw: w, dh: h, meia, lar, nome, txt, alt: 4 + nome.length * 4.4 + txt.reduce((a, l) => a + l.length * 3.6, 0) + 5 + h + 17 };
+      });
+      const desenha = (p, x, yy) => {
+        let v = yy + 5; bola(x + 2.5, v - 1.2, letra(p.i), 2.3); tx(p.nome, x + 7, v, 10, true); v += p.nome.length * 4.4; p.txt.forEach(l => { tx(l, x, v, 8); v += l.length * 3.6; }); v += 3;
+        const X = u => x + 2 + u / p.den, Y = h => v + p.dh - h / p.den, h0 = v + p.dh; d.setLineJoin('round'); d.setFillColor(...cor(P.MAT[p.mat].cor, 1)); d.setDrawColor(70, 50, 35); d.setLineWidth(.25); poli(p.cont.map(q => [q[0] / p.den, -q[1] / p.den]), 1, x + 2, h0);
+        d.setDrawColor(120, 95, 70); d.setLineWidth(.15); d.setLineDashPattern([1, .8], 0); p.rec.forEach(r => d.rect(X(r.x[0]), Y(r.y[1]), (r.x[1] - r.x[0]) / p.den, (r.y[1] - r.y[0]) / p.den)); d.setLineDashPattern([], 0);
+        const raio = Math.max(.8, Math.min(1.6, p.d / p.den)); p.pt.forEach(q => cabeca(X(q[0]), Y(q[1]), raio)); d.setDrawColor(...AZUL); d.setTextColor(...AZUL); d.setLineWidth(.15);
+        const pu = espalha(p.eu.map(X), 2.9), pv = espalha(p.ev.map(Y).reverse(), 2.9).reverse(), x1 = X(p.w);
+        p.eu.forEach((c, i) => { d.line(X(c), h0 + 1, X(c), h0 + 2); d.line(X(c), h0 + 2, pu[i], h0 + 4); tx(nr(c), pu[i] + .9, h0 + 11, 6.5, !i || i === p.eu.length - 1, { angle: 90 }); });
+        p.ev.forEach((c, i) => { d.line(x1 + 1, Y(c), x1 + 2, Y(c)); d.line(x1 + 2, Y(c), x1 + 4, pv[i]); tx(nr(c), x1 + 4.5, pv[i] + .8, 6.5, !i || i === p.ev.length - 1); }); d.setTextColor(30);
+      };
+      /* Dois desenhos lado a lado quando ambos cabem em meia folha */
+      for (let i = 0; i < blocos.length; i++) { const a = blocos[i], b = a.meia && blocos[i + 1]?.meia ? blocos[++i] : null, h = Math.max(a.alt, b ? b.alt : 0); if (y + h > 284) { d.addPage(); cab('Planos de furação'); } d.setDrawColor(215); d.setLineWidth(.2); d.line(14, y, 196, y); desenha(a, 14, y); if (b) desenha(b, 108, y); y += h; }
+    }
     /* O resultado já está na folha 1; aqui só se houver espaço, para não gastar uma folha */
-    if (284 - y >= 55) { d.setDrawColor(215); d.setLineWidth(.2); d.line(14, y, 196, y); y += 7; titulo('Resultado final'); quadro(inteira, 50, y - 4, 110, Math.min(284 - y, 84), true); }
+    if (!PL.length && 284 - y >= 55) { d.setDrawColor(215); d.setLineWidth(.2); d.line(14, y, 196, y); y += 7; titulo('Resultado final'); quadro(inteira, 50, y - 4, 110, Math.min(284 - y, 84), true); }
     const n = d.getNumberOfPages(); for (let i = 1; i <= n; i++) { d.setPage(i); d.setTextColor(110); tx('Veio carpintaria. Projeto não ensaiado: confirma as medidas antes de cortar.', 14, 291, 8); tx(`${i} de ${n}`, 196, 291, 8, false, { align: 'right' }); }
     return d.output('arraybuffer');
   }

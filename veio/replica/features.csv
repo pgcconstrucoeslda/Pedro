@@ -1,5 +1,5 @@
 feature,area,priority,original,clone,notes
-Biblioteca de projetos passo a passo,projetos,must,yes,yes,55 projetos originais que cobrem os tipos anunciados; a app de referência anuncia centenas
+Biblioteca de projetos passo a passo,projetos,must,yes,yes,57 projetos originais que cobrem os tipos anunciados; a app de referência anuncia centenas
 Lista de peças e ferramentas por projeto,projetos,must,yes,yes,
 Medidas ajustáveis com desenho 3D explodido,projetos,must,não confirmado,yes,melhoria
 Filtro por nível e ferramentas disponíveis,projetos,should,parcial,yes,utilizador queixa-se de o filtro de ferramentas não funcionar
@@ -21,5 +21,5 @@ Planos em vídeo ou fotografia,projetos,could,yes,no,exige produzir conteúdo pr
 Várias línguas,geral,could,yes,no,só português
 Marca textos imagens e planos do original,geral,could,yes,skip,pertencem ao autor; a Veio usa conteúdo próprio
 Subscrição e pagamentos,geral,could,yes,skip,desnecessário em uso pessoal
-Instruções de montagem ilustradas em PDF,projetos,should,não confirmado,yes,Vistas com cotas e figura por passo nos 55 projetos
-Posição dos parafusos nas instruções,projetos,should,não confirmado,partial,Feito nos 53 projetos que levam parafusos; a tábua de cozinha e a torre de blocos não levam
+Instruções de montagem ilustradas em PDF,projetos,should,não confirmado,yes,Vistas com cotas e figura por passo nos 57 projetos
+Posição dos parafusos nas instruções,projetos,should,não confirmado,partial,Feito nos 55 projetos que levam parafusos; a tábua de cozinha e a torre de blocos não levam

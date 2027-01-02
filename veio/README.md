@@ -10,6 +10,6 @@ Aplicação web original, com funções equivalentes às da WoodSense (ver `repl
 - `app/madeiras.js`: fichas de espécies
 - `app/app.js`, `estilo.css`, `index.html`: interface
 
-Testes: `node testes/testar.js`, `node testes/juntar.js`, `node testes/juntar_ecra.js <saída> <pasta com xlsx.js e pdf.js>`, `node testes/ecra.js <saída>`, `node testes/clique.js`, `node testes/plataforma.js <saída> <pasta com xlsx.js e pdf.js>`.
+Testes: `node testes/testar.js` (ou em paralelo, `1/4` a `4/4`), `node testes/juntar.js`, `node testes/juntar_ecra.js <saída> <pasta com xlsx.js e pdf.js>`, `node testes/ecra.js <saída>`, `node testes/clique.js`, `node testes/plataforma.js <saída> <pasta com xlsx.js e pdf.js>`.
 
 Abrir `app/index.html` diretamente funciona, mas a identificação por foto, a exportação e a sincronização só existem na página do claude.ai.

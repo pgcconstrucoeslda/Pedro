@@ -38,6 +38,7 @@ const Montagem = (() => {
     poltrona: '1 Travessa lateral + Travessa do assento; 2 Perna traseira + Perna da frente; 3 Régua do assento; 4 Régua das costas; 5 Braço',
     horta: '1 Prumo de canto + Régua curta; 2 Régua longa; 3 Apoio do fundo; 3 Régua do fundo',
     arrumo: '2 Prumo + Apoio da prateleira; 3 Régua de costas; 4 Régua lateral; 4 Régua da prateleira; 5 Topo',
+    lenha: '2 Pilar + Viga do piso; 3 Barrote do piso; 4 Régua do piso + Régua do piso, curta; 5 Viga da frente + Viga de trás; 6 Régua de trás + Régua lateral; 7 Régua da divisória; 8 Apoio da prateleira; 8 Régua da prateleira; 9 Caibro; 10 Ripa do telhado',
     bancada: '1 Travessa curta + Travessa longa; 2 Perna; 4 Prateleira; 5 Tampo#1; 6 Tampo',
     painel: '1 Painel + Fundo da caixa + Prateleira estreita; 2 Topo da caixa; 2 Frente da caixa',
     aparafusadoras: '2 g:Montante + Aba de suspensão; 2 g:Prateleira; 3 Ilharga<x + Base e topo; 3 *g; 3 Ilharga; 3 -y Travessa de fixação; 4 Costas; 5 Porta',
@@ -57,6 +58,7 @@ const Montagem = (() => {
     estacao: '2 g:Mesa lateral + Encosto; 3 Base + Apoio; 3 *g',
     caixa: '2 Fundo + Aba; 3 Topo; 4 Pega',
     casinha: '1 Parede de trás + Lado da porta + Prumo; 2 Parede lateral; 2 Verga; 3 Ripa do teto',
+    torrinha: ({ b }) => '2 Pilar#0-3 + Prumo + Reforço + Viga do piso; 3 Barrote do piso; 3 Tábua da areia; 4 Régua do piso + Régua do piso, curta; 5 Montante da parede + Montante da parede de trás; 5 Frechal; 6 Tábua de trás + Tábua do lado; 6 Tábua da guarda + Testeira; 7 g:Caibro#0-1 + Tirante#0; 7 ~h:Caibro#0-1 + Tirante#0; 7 ~i:Caibro + Tirante; 7 *g + *h + *i; 8 Tábua do telhado; 9 e:Montante da escada + Degrau; 9 +y *e' + (b ? '; 10 Pilar do baloiço; 10 c:Perna do cavalete + Chapuz do cavalete + Travessa do cavalete; 10 *c; 10 Viga do baloiço' : ''),
     arvore: '2 Base + Prumo; 3 Ripa', lanterna: '2 Base e tampa<z + Coluna; 2 Base e tampa',
     prenda: '2 Topo + Lado; 3 Tábua do fundo; 5 g:Tábua da tampa + Travessa da tampa; 6 *g',
   };

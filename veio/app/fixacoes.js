@@ -24,6 +24,13 @@ const Fixacoes = (() => {
   const eixo = z => 219 - (z - 315) * Math.tan(Math.PI / 12); // eixo das costas da poltrona de corda, como em projetos.js
   /* Prumo da casinha: para dentro, para os parafusos das duas faces do canto não se encontrarem */
   const canto = k => (a, b, de, para) => [para[k] < 20 ? a + 30 : b - 30];
+  const TG = Math.tan(Math.PI / 6);
+  /* Pilares de 70 × 100 com réguas nas duas faces do canto: as laterais aparafusam-se para dentro, para não encontrarem as da frente e as de trás */
+  const DENTRO = { y: (a, b, de, para, par) => [meio(para, 'y') < par.D / 2 ? b - 15 : a + 15], z: (a, b) => b - a < 80 ? [(a + b) / 2] : [a + 25, b - 25] }, FORA = (a, b, de, para, par) => [meio(para, 'x') < par.W / 2 ? b - 18 : a + 18];
+  /* Só aparafusa a tábua a um montante se o apanhar em 50 mm ou mais */
+  const APANHA = (de, para) => Math.min(de.z + de.dz, para.z + para.dz) - Math.max(de.z, para.z) >= 50;
+  const ESTRADO = (i, j, k) => [[i, 'Viga do piso', 'P', 'p6120', { x: FORA, z: [25, 50] }], [j, 'Barrote do piso', 'Viga do piso', 'p6120', { diag: 22 }], [k, 'Régua do piso', 'Barrote do piso', 'p560', { y: [25, 70] }]];
+  const num = (q, par) => typeof q === 'function' ? q(par) : q;
   const FIX = {
     bancada: { l: [
       [1, 'Travessa curta', 'Travessa longa', 'p6120', { z: [18, 34] }],
@@ -152,7 +159,24 @@ const Fixacoes = (() => {
     arrumo: { l: [
       [2, 'Prumo', 'Apoio', 'p6120', { y: (a, b) => [b - 18], z: [18, 34] }], [3, 'Régua de costas', 'Prumo', 'p560', { diag: 25 }], [4, 'Régua lateral', 'Prumo', 'p560', { pts: () => [[85, 30], [85, 90]] }],
       [4, 'Régua da prateleira', 'Apoio', 'p560', { x: [25, 70], y: a => [a + 15] }], [5, 'Topo', 'Prumo', 'p450', { pts: () => [[20, 60], [50, 75]] }]] },
+    lenha: { l: [
+      ...ESTRADO(2, 3, 4), [5, 'Viga da frente', 'Pilar', 'p6120', { diag: 25 }], [5, 'Viga de trás', 'Pilar', 'p6120', { diag: 25 }],
+      [6, 'Régua de trás', 'Pilar', 'p560', { diag: 25 }], [6, 'Régua lateral', 'Pilar', 'p560', DENTRO], [7, 'Régua da divisória', 'Pilar', 'p560', DENTRO],
+      [8, 'Apoio da prateleira', 'Pilar', 'p560', DENTRO], [8, 'Régua da prateleira', 'Apoio', 'p560', { y: [25, 70] }]],
+      extra: [{ q: p => 2 * P.abrigo(p).n, art: 'p6120', txt: 'Caibros: um parafuso de 120 mm na vertical em cada apoio, a 50 mm da aresta de trás da viga, com furo prévio de 4 mm em toda a altura do caibro.' }, { q: p => 8 * P.abrigo(p).n, art: 'p430', txt: 'Esquadros dos caibros: 4 parafusos de 30 mm em cada um.' }, { q: p => P.abrigo(p).n * (Math.ceil(((p.D + 300) / P.abrigo(p).c - 40) / 380) + 1), art: 'p560', txt: 'Ripas do telhado: um parafuso de 60 mm em cada cruzamento, ao centro da ripa e do caibro.' }] },
     /* Jogos, crianças e festas */
+    torrinha: { l: [
+      [2, 'Reforço', 'Pilar', 'p6120', { x: FORA, z: [90, 260] }], [2, 'Reforço', 'Prumo', 'p6120', { x: [25, 30], z: [90, 260] }], ...ESTRADO(2, 3, 4),
+      [3, 'Tábua da areia, frente', 'P', 'p560', { diag: 25 }], [3, 'Tábua da areia, lado', 'Pilar', 'p560', DENTRO],
+      [5, 'Régua do piso', 'Montante', 'p560', { x: (a, b, de, para, par) => [a < 1 ? 52 : par.W - 52] }, { se: (de, para) => para.dx < 90 }], [5, 'Frechal', 'Pilar', 'p6120', { x: FORA, y: (a, b, de, para, par) => meio(para, 'y') < par.D / 2 ? [a + 50, a + 75] : [b - 75, b - 50] }], [5, 'Frechal', 'Montante', 'p6120', { x: FORA, y: [30, 50] }],
+      [6, 'Tábua de trás', 'Pilar', 'p560', { diag: 25 }], [6, 'Tábua de trás', 'Montante', 'p560', { diag: 25 }, { se: APANHA }], [6, 'Tábua do lado', 'Pilar', 'p560', DENTRO], [6, 'Tábua do lado', 'Montante', 'p560', { diag: 25 }, { se: APANHA }],
+      [6, 'Tábua da guarda, lado', 'Pilar', 'p560', DENTRO], [6, 'Tábua da guarda, lado', 'Montante', 'p560', { diag: 25 }], [6, 'Tábua da guarda, frente', 'P', 'p560', { diag: 25 }], [6, 'Testeira', 'Pilar', 'p560', { pts: () => [[25, 25], [45, 50]] }],
+      ...[0, 1].map(d => [7, 'Tirante', 'Caibro', 'p560', { abs: p => [100, 140].map(z => { const x = (z - 35 / Math.cos(Math.PI / 6) + 70 * TG) / TG; return [d ? p.W - x : x, p.P + p.H + 70 + z]; }) }, { se: (de, para) => (para.x > 1) === !!d }]),
+      [9, 'Montante da escada', 'Degrau', 'p6120', { y: (a, b, de, para) => [meio(para, 'y')], z: (a, b, de, para) => [para.z + 18, para.z + 52] }, { cola: 1 }],
+      [10, 'Tábua da guarda, lado', 'Pilar do baloiço', 'p560', { diag: 25 }, { quando: p => !!p.b }], [10, 'Tábua da areia, lado', 'Pilar do baloiço', 'p560', { diag: 25 }, { quando: p => !!p.b }],
+      ...['Chapuz', 'Travessa do'].map(n => [10, n, 'Perna', 'p560', { y: (a, b, de, para, par) => { const Y = P.baloico(par.D), d = 50 / Math.cos(Math.PI / 12) + (1920 - meio(de, 'z')) * Math.tan(Math.PI / 12); return [meio(para, 'y') > Y ? Y + d : Y - d]; }, z: (a, b, de, para) => de.x < para.x && de.nome.startsWith('Chapuz') ? [a + 30, b - 30] : [a + 50, b - 50] }, { quando: p => !!p.b }]),
+      [10, 'Viga do baloiço', 'Pilar', 'p6120', { pts: () => [[52, 25], [52, 75]] }, { quando: p => !!p.b }], [10, 'Viga do baloiço', 'Perna', 'p6120', { x: [20, 40], y: (a, b, de, para, par) => [P.baloico(par.D) + (meio(para, 'y') > P.baloico(par.D) ? 32 : -32)] }, { quando: p => !!p.b }]],
+      extra: [{ q: 3, art: 'p560', txt: 'Cumeeira: um parafuso de 60 mm em diagonal por par de caibros.' }, { q: 24, art: 'p430', txt: 'Esquadros dos caibros: um por apoio, do lado de dentro, com 4 parafusos de 30 mm.' }, { q: p => 12 * Math.ceil(p.W / 2 / Math.cos(Math.PI / 6) / 120), art: 'p560', txt: 'Tábuas do telhado: dois parafusos de 60 mm em cada cruzamento com um caibro, a 25 mm das arestas da tábua.' }, { q: 4, art: 'p6120', txt: 'Topo da escada: dois parafusos de 120 mm por montante, na horizontal, a 40 e 80 mm abaixo do piso e a meio da largura, para dentro do pilar.' }] },
     velas: { l: [[3, 'Base', 'Bloco', 'p330', { diag: 18 }]] },
     vaso: { l: [[3, 'Ripa', 'Fundo', 'p330', {}, { cola: 1, se: (de, para) => para.z !== 12 }]], extra: [{ q: 8, art: 'p330', txt: 'O plano mostra duas das seis ripas. As outras quatro furam-se nas mesmas cotas, sempre perpendiculares à face do fundo.' }] },
     relogio: { l: [[2, 'Travessa', 'Tábua', 'p330', { z: [20, 60] }, { cola: 1 }]] },
@@ -195,7 +219,7 @@ const Fixacoes = (() => {
     }); }); });
     memo.set(t, { ch, l }); return l;
   }
-  const contar = (t, par) => { const c = {}; parafusos(t, par).forEach(s => c[s.art] = (c[s.art] || 0) + 1); (FIX[t.id].extra || []).filter(x => x.art).forEach(x => c[x.art] = (c[x.art] || 0) + x.q); return c; };
+  const contar = (t, par) => { const c = {}; parafusos(t, par).forEach(s => c[s.art] = (c[s.art] || 0) + 1); (FIX[t.id].extra || []).filter(x => x.art).forEach(x => c[x.art] = (c[x.art] || 0) + num(x.q, par)); return c; };
   for (const t of P.lista) if (FIX[t.id]) { const antes = t.hw; t.hw = par => [...Object.entries(contar(t, par)).sort((a, b) => b[0].localeCompare(a[0])).map(([a, q]) => P.ferragem(a, q)), ...antes(par)]; }
 
   /* Plano de furação: cada face furada, vista de fora. u cresce para a direita do papel e v para cima */

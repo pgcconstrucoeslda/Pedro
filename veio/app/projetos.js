@@ -24,6 +24,18 @@ const Projetos = (() => {
   const costas = z => 219 - (z - 315) * Math.tan(Math.PI / 12); // eixo das costas da poltrona, a 15° da vertical
   const vagas = W => Math.floor((W - 36 - 75) / 120);
   const calcos = (b, W, D, r = 0) => { for (const x of [r, W - 120 - r]) for (const y of [r, D - 120 - r]) b('Calço do rodízio', 'CP18', x, y, 0, 120, 120, 18, 'x'); };
+  /* Estrado de exterior: vigas encostadas por dentro aos pilares de 70 × 100, barrotes deitados por cima e réguas de deck. P é a cota do piso;
+     F e T são as posições dos pilares da frente e de trás. Cada vão tem barrotes encostados aos pilares, para as réguas curtas apoiarem nas pontas. */
+  const estrado = (b, W, D, P, F, T, folga) => {
+    for (const y of [100, D - 170]) b('Viga do piso', 'B100', 0, y, P - 191, W, 70, 100, 'x');
+    const u = [...new Set([...F, ...T])].sort((p, q) => p - q);
+    for (let i = 1; i < u.length; i++) { const a = u[i - 1] + 70, e = u[i] - 100, n = e - a < 100 ? 0 : Math.ceil((e - a) / 480); for (let k = 0; k <= n; k++) b('Barrote do piso', 'B100', n ? a + (e - a) * k / n : a, 0, P - 91, 100, D, 70, 'y'); }
+    for (const [l, y] of [[F, D - 120], [T, 0]]) for (let i = 1; i < l.length; i++) b('Régua do piso, curta', 'D120', l[i - 1] + 70, y, P - 21, l[i] - l[i - 1] - 70, 120, 21, 'x');
+    fila(120 + folga, D - 120 - folga, 120, folga, y => b('Régua do piso', 'D120', 0, y, P - 21, W, 120, 21, 'x'));
+  };
+  /* Abrigo para lenha: telhado a 12° a cair para trás; a viga de trás fica à cota que dá essa inclinação */
+  const abrigo = ({ W, D, H, N }) => { const a = Math.PI / 15, t = Math.tan(a); return { P: 191, xm: W - 140 - N, t, c: Math.cos(a), Zb: Math.ceil(H - (D - 100) * t), n: Math.ceil((W - 8) / 600) + 1 }; };
+  const baloico = D => D / 2 + 100; // eixo da viga do baloiço, ao lado do montante da parede
   const ACAB = 'Lixa com grão 120 e depois 180, limpa o pó e aplica duas demãos de acabamento.';
   const lista = [
     { id: 'estante', cat: 'interior', nome: 'Estante aberta', nivel: 1, horas: 6, ferr: ['serra', 'berbequim', 'lixadora', 'grampos'],
@@ -365,6 +377,24 @@ const Projetos = (() => {
       },
       hw: ({ n, H }) => [h('oleo', 3), h('buchas', 4)],
       passos: ['Confirma que o sítio é coberto e que o chão está nivelado.', 'Corta tudo e trata os topos. Marca nos quatro prumos a altura das prateleiras.', 'Aparafusa os apoios entre os prumos, com parafusos de 120 mm e furo prévio.', 'Levanta o conjunto, confere o prumo e reveste as costas com calços de 6 mm. São elas que travam o móvel.', 'Reveste as laterais e monta as réguas das prateleiras de baixo para cima, para teres espaço para a aparafusadora.', 'Aparafusa o topo e aplica duas demãos de óleo em todas as faces.', 'Fixa o móvel à parede em dois pontos antes de o carregar.'] },
+    { id: 'lenha', cat: 'jardim', nome: 'Abrigo para lenha', nivel: 2, horas: 14, ferr: ['esquadria', 'berbequim', 'grampos'],
+      desc: 'Estrado arejado, paredes de réguas com folga, telhado a cair para trás e nicho para gravetos.',
+      par: [['W', 'Largura', 2000, 1500, 2300], ['D', 'Profundidade', 800, 650, 900], ['H', 'Altura dos pilares da frente', 1900, 1600, 2100], ['N', 'Largura do nicho', 450, 400, 600]],
+      build({ W, D, H, N }, b) {
+        const { P, xm, Zb, t, c, n } = abrigo({ W, D, H, N }), xs = Math.round(xm / 2) - 35;
+        for (const x of [0, xm, W - 70]) { b('Pilar da frente', 'B100', x, D - 100, 0, 70, 100, H, 'z'); b('Pilar de trás', 'B100', x, 0, 0, 70, 100, Zb, 'z'); } b('Pilar de trás', 'B100', xs, 0, 0, 70, 100, Zb, 'z');
+        estrado(b, W, D, P, [0, xm, W - 70], [0, xs, xm, W - 70], 15);
+        for (let z = 30; z + 120 <= Zb; z += 150) { b('Régua de trás', 'D120', -21, -21, z, W + 42, 21, 120, 'x'); for (const x of [-21, W]) b('Régua lateral', 'D120', x, 0, z, 21, D, 120, 'y'); }
+        for (let z = P + 9; z + 120 <= Zb; z += 150) b('Régua da divisória', 'D120', xm - 21, 0, z, 21, D, 120, 'y');
+        for (const x of [xm + 70, W - 91]) b('Apoio da prateleira', 'D120', x, 0, P + 500, 21, D, 120, 'y'); fila(0, D, 120, 15, y => b('Régua da prateleira', 'D120', xm + 70, y, P + 620, W - 140 - xm, 120, 21, 'x'));
+        b('Viga da frente', 'B100', -21, D - 100, H, W + 42, 100, 70, 'x'); b('Viga de trás', 'B100', -21, 0, Zb, W + 42, 100, 70, 'x');
+        /* Caibros apoiados na aresta de trás de cada viga */
+        const z = y => Zb + 70 + y * t, h = 70 / c, y0 = -150, y1 = D + 150; for (let i = 0; i < n; i++) b.poli('Caibro', 'P50', 'x', -21 + i * (W - 8) / (n - 1), 50, [[y0, z(y0)], [y1, z(y1)], [y1, z(y1) + h], [y0, z(y0) + h]]);
+        const m = Math.ceil(((y1 - y0) / c - 40) / 380), s = t * c; for (let i = 0; i <= m; i++) { const d = i * ((y1 - y0) / c - 40) / m, y = y0 + d * c, q = z(y0) + h + d * s; b.poli('Ripa do telhado', 'R22', 'x', -71, W + 142, [[y, q], [y + 40 * c, q + 40 * s], [y + 40 * c - 22 * s, q + 40 * s + 22 * c], [y - 22 * s, q + 22 * c]], true); }
+      },
+      hw: p => { const { n } = abrigo(p); return [h('placa', Math.ceil((p.W + 142) / 720)), h('bloco', 2 * (Math.ceil(p.W / 600) + 1)), h('esq', 2 * n), h('estaca', 4), h('oleo', 4)]; },
+      nota: ({ W, D, H }) => ({ txt: `Conta com cerca de ${Math.round(W * D * (H - 500) / 1e9 * 450 / 50) * 50} kg de lenha quando está cheio. Assenta-o em terreno firme, sobre os blocos, que não aparecem no desenho e somam à altura. Abre para a frente: não empilhes acima de 1,2 m sem travar os topos. O telhado leva placas onduladas, que também não aparecem no desenho. É uma construção de jardim, sem cálculo estrutural.`, mau: false }),
+      passos: ['Escolhe um sítio plano, arejado e afastado de lareiras e grelhadores. Nivela duas filas de blocos, uma por baixo de cada viga do piso e respetivos pilares, com afastamento até 600 mm.', 'Corta as peças. Deixa caibros, ripas e placas do telhado para quando a estrutura estiver de pé e medida.', 'No chão, aparafusa cada viga do piso aos pilares do seu lado, com a face de baixo à face dos pilares. Confere a esquadria.', 'Põe os dois quadros de pé sobre os blocos, com escoras provisórias, e liga-os com os barrotes do piso.', 'Confere o nível e as diagonais e aparafusa as réguas do piso, com folga para o ar passar.', 'Aparafusa a viga da frente e a de trás ao topo dos pilares, com parafusos de 120 mm e furo prévio.', 'Monta as réguas de trás e dos lados, de baixo para cima, com um calço de 30 mm. São elas que travam o abrigo.', 'Monta a divisória pelo lado da lenha, para a carga encostar aos pilares.', 'Aparafusa os apoios e as réguas da prateleira do nicho.', 'Marca os caibros no sítio. Abre em cada apoio um entalhe de 10 mm de fundo, para assentarem numa faixa de 47 mm. Prende cada apoio com um parafuso de 120 mm, na vertical, e um esquadro.', 'Aparafusa as ripas do telhado aos caibros.', 'Cobre com as placas onduladas: começa pelo lado contrário ao vento dominante, sobrepõe uma onda e prende com os pregos ou parafusos indicados pelo fabricante, na crista da onda.', 'Aplica óleo nos cortes e nas peças que não são tratadas. Crava quatro estacas e prende-as aos pilares dos cantos, por causa do vento.'] },
     { id: 'bancada', cat: 'oficina', nome: 'Bancada de oficina', nivel: 2, horas: 8, ferr: ['serra', 'esquadria', 'berbequim', 'grampos'],
       desc: 'Pernas de 100 × 70, tampo duplo de 36 mm e prateleira inferior.',
       par: [['W', 'Largura', 1500, 1000, 2400], ['D', 'Profundidade', 650, 500, 800], ['H', 'Altura', 900, 750, 1000]],
@@ -569,6 +599,37 @@ const Projetos = (() => {
       hw: ({ W }) => [h('cola', 1), h('verniz', 2), h('esq', 2), h('buchas', 2)],
       passos: ['Corta os painéis. Se quiseres janelas, desenha-as com cantos redondos e corta-as com a tico-tico.', 'Aparafusa os prumos à parede de trás e aos lados da porta.', 'Junta as paredes laterais e depois a verga.', 'Fixa as ripas do teto com folgas iguais. Não servem para trepar.', 'Arredonda todas as arestas e cantos, lixa a grão 180 e tapa as cabeças dos parafusos.', 'Aplica verniz indicado para brinquedos (norma EN 71-3, no rótulo).', 'Prende a casinha à parede para não tombar.'],
       nota: () => ({ txt: 'Não é um brinquedo certificado. Verifica cantos, folgas onde caibam dedos e estabilidade, e vigia a brincadeira.', mau: false }) },
+    { id: 'torrinha', cat: 'criancas', nome: 'Casinha alta com areia e baloiço', nivel: 3, horas: 40, ferr: ['serra', 'esquadria', 'berbequim', 'lixadora', 'grampos'],
+      desc: 'Plataforma com telhado de duas águas sobre uma caixa de areia. O baloiço é facultativo e tem apoios próprios até ao chão.',
+      par: [['W', 'Largura', 1500, 1350, 1700], ['D', 'Profundidade', 1190, 1100, 1500], ['P', 'Altura da plataforma', 1000, 900, 1200], ['H', 'Altura dos pilares acima do piso', 1250, 1200, 1350], ['b', 'Baloiço (0 não, 1 sim)', 1, 0, 1, 1]],
+      build({ W, D, P, H, b: bal }, b) {
+        const Ze = P + H, Zp = Ze + 70, E = 520;
+        for (const x of [0, W - 70]) for (const y of [0, D - 100]) b('Pilar', 'B100', x, y, 0, 70, 100, Ze, 'z'); b('Prumo da entrada', 'B100', E, D - 100, 0, 70, 100, P + 750, 'z');
+        for (const [x, y] of [[0, 100], [W - 100, 100], [0, D - 170], [W - 100, D - 170], [E - 15, D - 170]]) b('Reforço do pilar', 'B100', x, y, 0, 100, 70, P - 191, 'z');
+        estrado(b, W, D, P, [0, E, W - 70], [0, W - 70], 5);
+        for (const z of [0, 126]) { b('Tábua da areia, frente', 'D120', -21, D, z, W + 42, 21, 120, 'x'); b('Tábua da areia, lado', 'D120', W, 0, z, 21, D, 120, 'y'); }
+        for (const x of [0, W - 70]) b('Montante da parede', 'B100', x, D / 2 - 50, P, 70, 100, H, 'z'); b('Montante da parede de trás', 'B100', W / 2 - 50, 0, P, 100, 70, H, 'z');
+        for (const x of [0, W - 100]) b('Frechal', 'B100', x, 0, Ze, 100, D, 70, 'y');
+        const j = Math.ceil((P + 700) / 126); for (let i = 0; i * 126 + 120 <= Zp; i++) { b('Tábua de trás', 'D120', -21, -21, i * 126, W + 42, 21, 120, 'x'); if (i !== j && i !== j + 1) b('Tábua do lado', 'D120', -21, 0, i * 126, 21, D, 120, 'y'); }
+        for (let i = 0; i < 6; i++) { b('Tábua da guarda, lado', 'D120', W, 0, P + i * 126, 21, D, 120, 'y'); b('Tábua da guarda, frente', 'D120', E, D, P + i * 126, W + 21 - E, 21, 120, 'x'); } b('Testeira', 'D120', -21, D, Ze - 120, W + 42, 21, 120, 'x');
+        /* Telhado a 30°: o caibro assenta 70 mm no frechal */
+        const t = Math.tan(Math.PI / 6), c = Math.cos(Math.PI / 6), s = .5, e = 70 / c - 70 * t, esp = p => p.map(([x, z]) => [W - x, z]), M = W / 2;
+        const ca = [[M, Zp + (M - 70) * t], [70, Zp], [0, Zp], [0, Zp + e], [M, Zp + e + M * t]], xa = z => (z - e) / t, ti = [[xa(60), Zp + 60], [W - xa(60), Zp + 60], [W - xa(180), Zp + 180], [xa(180), Zp + 180]];
+        for (const [y, yt] of [[0, 50], [D / 2 - 25, D / 2 + 25], [D - 50, D - 71]]) { b.poli('Caibro', 'P50', 'y', y, 50, ca); b.poli('Caibro', 'P50', 'y', y, 50, esp(ca)); b.poli('Tirante', 'D120', 'y', yt, 21, ti); }
+        const k = Math.ceil(M / c / 120); for (let i = 0; i < k; i++) { const p = d => [M - d * c, Zp + e + M * t - d * s], A = p(i * 120), B = p(i * 120 + 120), q = [A, B, [B[0] - 21 * s, B[1] + 21 * c], [A[0] - 21 * s, A[1] + 21 * c]]; b.poli('Tábua do telhado', 'D120', 'y', -121, D + 242, q, true); b.poli('Tábua do telhado', 'D120', 'y', -121, D + 242, esp(q), true); }
+        /* Escada a 70° do chão, com mais de 230 mm livres entre degraus */
+        const g = Math.tan(Math.PI / 9), w = 100 / Math.cos(Math.PI / 9), yi = z => D + (P - 150 - z) * g, n = Math.floor(P / 300), r = P / n;
+        for (const x of [0, E]) b.poli('Montante da escada', 'B100', 'x', x, 70, [[yi(0) + w, 0], [yi(P) + w, P], [D, P], [D, P - 150], [yi(0), 0]]); for (let i = 1; i < n; i++) b('Degrau', 'B100', 70, yi(i * r - 35) + (w - 100) / 2, i * r - 70, E - 70, 100, 70, 'x');
+        if (bal) {
+          const Y = baloico(D), T = 1920, xf = W + 1650, v = Math.tan(Math.PI / 12), o = 100 / Math.cos(Math.PI / 12), pe = [[Y + o, T], [Y + o + T * v, 0], [Y + T * v, 0], [Y, T]];
+          b('Pilar do baloiço', 'B100', W + 21, Y - 50, 0, 70, 100, T, 'z'); b.poli('Perna do cavalete', 'B100', 'x', xf, 70, pe); b.poli('Perna do cavalete', 'B100', 'x', xf, 70, pe.map(([y, z]) => [2 * Y - y, z]));
+          for (const x of [xf - 21, xf + 70]) b('Chapuz do cavalete', 'D120', x, Y - 140, T - 130, 21, 280, 120, 'y'); b('Travessa do cavalete', 'D120', xf + 70, Y - 400, T / 2, 21, 800, 120, 'y'); b('Viga do baloiço', 'B100', W + 21, Y - 50, T, 1729, 100, 70, 'x');
+        }
+      },
+      hw: ({ W, D, b }) => [...b ? [h('baloico', 1)] : [], h('estaca', b ? 6 : 4), h('esq', 6), h('geo', Math.ceil(W * D / 1e6 + 1)), h('areia', Math.ceil(W * D * .15 / 1e6 * 1600 / 25)), h('oleo', 4)],
+      nota: ({ P, b }) => ({ txt: `Queda possível de ${P} mm, mais a altura da guarda (750 mm): põe casca de pinheiro, areia ou piso amortecedor à volta e deixa 2 m livres${b ? ', também à frente e atrás do baloiço' : ''}. Para 3 crianças até 50 kg cada${b ? ', uma de cada vez no baloiço' : ''}, sempre vigiadas. Não é um brinquedo certificado nem tem cálculo estrutural: confirma-o com a norma EN 71-8 antes de o usares. Não serve para espaços públicos.`, mau: false }),
+      passos: ({ b }) => ['Escolhe terreno firme e plano, sem raízes, muros, cabos ou ramos a menos de 2 m. Marca o retângulo da base e nivela-o.', 'Corta as peças e escolhe barrotes sem nós grandes nem fendas. Boleia todas as arestas ao alcance das crianças, com raio de 3 mm ou mais.', 'No chão, aparafusa os reforços e as vigas do piso aos pilares, um quadro para a frente e outro para trás. As vigas assentam nos reforços, que levam o peso ao chão. O prumo da entrada fica a 450 mm do pilar esquerdo.', 'Levanta os dois quadros, escora-os e liga-os com os barrotes do piso. Fecha a caixa de areia à frente e à direita e confere nível, prumo e diagonais.', 'Aparafusa as réguas do piso.', 'Aparafusa os dois montantes laterais por baixo do piso. O de trás fica preso só pelas tábuas do passo seguinte. Assenta os frechais em cima dos pilares e prende-os.', 'Reveste a parede de trás e a do lado esquerdo desde o chão, com folgas de 6 mm. São elas que travam a casinha. Deixa a janela no sítio do desenho. Monta depois as tábuas da guarda e a testeira.', 'No chão, monta os três pares de caibros com o respetivo tirante e cruza um parafuso na cumeeira. Assenta-os nos frechais e prende cada apoio com um esquadro.', 'Aparafusa as tábuas do telhado, da cumeeira para baixo. Não é estanque: se quiseres, cobre-o com placa asfáltica.', 'Monta a escada no chão, com cola de exterior e dois parafusos em cada ponta dos degraus. Encosta-a aos pilares da entrada e aparafusa-a de frente.',
+        ...b ? ['Monta o cavalete do baloiço no chão. Aparafusa o pilar do baloiço às tábuas da caixa de areia e da guarda, pelo lado de dentro. Com ajuda, põe o cavalete de pé, assenta a viga nos dois apoios e prende-a com parafusos de 120 mm.'] : [], `Crava as estacas de ancoragem e prende-as aos pilares dos cantos${b ? ' e às pernas do cavalete' : ''}. Nenhum pé pode levantar. Forra a caixa com geotêxtil e deita 150 mm de areia lavada, própria para brincar.`, 'Lixa as farpas, tapa ou embute as cabeças dos parafusos e aplica óleo adequado a brinquedos. Deixa secar o tempo indicado.', `Ensaia antes da primeira brincadeira: um adulto empurra a casinha em todas as direções e carrega o piso${b ? '. Pendura o baloiço a 400 mm do chão, a meio da viga, e carrega-o com 100 kg parados' : ''}. Nada pode abanar ou estalar. Repete a verificação todos os meses e no início da primavera.`] },
     { id: 'arvore', cat: 'festas', nome: 'Árvore de Natal de ripas', nivel: 1, horas: 2, ferr: ['esquadria', 'berbequim', 'lixadora'],
       desc: 'Ripas cada vez mais curtas sobre um prumo. Desmonta-se e guarda-se direita.',
       par: [['W', 'Largura em baixo', 700, 400, 1000], ['n', 'Ripas', 9, 6, 14, 1]],
@@ -655,6 +716,6 @@ const Projetos = (() => {
   /* Obras guardadas antes de um projeto ganhar parâmetros mantêm o desenho com que foram criadas */
   const completo = (t, par) => ({ ...base(t), ...t.antes, ...par });
   const passos = (t, par) => typeof t.passos === 'function' ? t.passos(par) : t.passos;
-  return { MAT, FERR, CAT, completo, passos, faces, folgas, explodir, ordenar, lista, gerar, montar, ferragem: h, base, material, artigo, de: id => lista.find(t => t.id === id) };
+  return { MAT, FERR, CAT, abrigo, baloico, completo, passos, faces, folgas, explodir, ordenar, lista, gerar, montar, ferragem: h, base, material, artigo, de: id => lista.find(t => t.id === id) };
 })();
 if (typeof module !== 'undefined') module.exports = Projetos;

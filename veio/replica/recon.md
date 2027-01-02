@@ -118,3 +118,7 @@ Só as ideias foram aproveitadas.
 | Nightstand | Mesa de cabeceira suspensa (a de chão já existia) |
 
 Preços novos: cabide 5,75 euros (ref. 90572163), espelho à medida 124 euros/m² (ref. 16622991, indicado como esgotado no índice), cabo E27 15,50 euros (ref. 78588389). O abajur é estimativa.
+
+## Anúncios da WoodSense vistos a 02-01-2027
+
+Duas capturas do utilizador: casinha com caixa de areia e baloiço, e abrigo para lenha. Só se aproveitou o tipo de projeto; desenho, medidas, fixações e passos são próprios (`torrinha` e `lenha`).

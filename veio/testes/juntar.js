@@ -20,7 +20,7 @@ function confere(itens, limite) {
 }
 t('os 18 da oficina, medidas iniciais', () => { const { pl } = confere(of.map(p => obra(p, P.base(p)))); assert.equal(pl.planos.find(q => q.mat.id === 'CP18').compra, 6); });
 t('40 conjuntos ao acaso com medidas ao acaso', () => { for (let k = 0; k < 40; k++) { const l = P.lista.filter(() => r() < .25); if (l.length < 2) continue; confere(l.map(p => obra(p, Object.fromEntries(p.par.map(q => [q[0], Math.round(q[3] + (q[4] - q[3]) * r())]))))); } });
-t('os 55 de uma vez', () => { const h = Date.now(); confere(P.lista.map(p => obra(p, P.base(p)))); assert(Date.now() - h < 8000, 'lento'); });
+t('os 57 de uma vez', () => { const h = Date.now(); confere(P.lista.map(p => obra(p, P.base(p)))); assert(Date.now() - h < 8000, 'lento'); });
 t('material com medidas alteradas numa obra não se mistura', () => { const a = obra(of[0], P.base(of[0])), b = obra(of[1], P.base(of[1])); b.mats = b.mats.map(m => m.id === 'CP18' ? { ...m, L: 2000, W: 1200, trim: 0, preco: 20, conf: true } : m); const { o } = confere([a, b]); assert.equal(o.mats.filter(m => m.nome === 'Contraplacado 18 mm').length, 2); });
 t('preço confirmado prevalece', () => { const a = obra(of[0], P.base(of[0])), b = obra(of[1], P.base(of[1])); b.mats = b.mats.map(m => ({ ...m, preco: 50, conf: true })); assert.equal(J.unir([a, b]).mats.find(m => m.id === 'CP18').preco, 50); });
 t('artigo que já tens (quantidade zero) não entra', () => { const a = obra(of[0], P.base(of[0])), b = obra(of[1], P.base(of[1])); for (const x of [a, b]) x.ferr.forEach(f => { if (f.art === 'cola') f.q = 0; }); assert(!J.unir([a, b]).ferr.some(f => f.art === 'cola')); });
